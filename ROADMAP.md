@@ -541,11 +541,11 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   [StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md), from widths 5 to 9 by splitting a wider strip),
   and the orbit of $(11001)^\infty$ attains 2/5 for every $J$ (Lean,
   [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md)). The sharp
-  lower white densities of $J$ adjacent columns over all orbits are: $J = 1$: 0; $J = 2$: open, in $[5/18, 1/3]$;
+  lower white densities of $J$ adjacent columns over all orbits are: $J = 1$: 0; $J = 2$: open, in $[5/18, 3/10]$;
   $J = 3$: 1/3; $J = 4$: open, in $[11/28, 2/5]$ (computed); $J \ge 5$: 2/5. So a block of at least five columns
   around the center column is at least 2/5 white for the single cell, and no argument valid for every orbit gives
-  more. The sharp value for two columns lies between 5/18
-  and 1/3 (open): the minimum cycle mean with free right inputs stays 5/18 for up to 8 remembered columns (computed),
+  more. For two columns, [PairWhiteOrbit](Rule30Open/Foundations/PairWhiteOrbit.md)
+  gives a spatially periodic row of density 3/10. The minimum cycle mean with free right inputs stays 5/18 for up to 8 remembered columns (computed),
   and its minimizer is not an orbit at period 9. The center column alone has no such bound from any argument valid
   for every orbit. On every eternal orbit of the left-edge frame, the single cell's shadow included, at least
   $(2J - 4)/5$ of the first $J$ left diagonals are white on average over a period, and along the single cell's own
@@ -900,7 +900,8 @@ In order of the assessment above.
      at most one review pass, and [edge pseudo-measures](negative-results/diagonals/edge-pseudo-measures.md) rests on
      floating-point LP values.
    - *Open questions on density, the right edge and source energy.* The sharp lower white densities of two and four
-     adjacent columns, in $[5/18, 1/3]$ and $[11/28, 2/5]$ ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md),
+     adjacent columns, in $[5/18, 3/10]$ and $[11/28, 2/5]$ ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md),
+     [PairWhiteOrbit](Rule30Open/Foundations/PairWhiteOrbit.md),
      [StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md)); the classification of the
      right-edge map's periodic points for periods divisible by 64 in Lean (a checker on 64-bit masks evaluated in
      the kernel in about 26 s in a scratch run outside the repository; what is missing for period 64 is the soundness

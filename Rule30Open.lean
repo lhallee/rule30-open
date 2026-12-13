@@ -5,6 +5,7 @@ public import Rule30Open.Foundations.Official
 public import Rule30Open.Foundations.RightHalf
 public import Rule30Open.Foundations.RowWhiteDensity
 public import Rule30Open.Foundations.PairWhiteDensity
+public import Rule30Open.Foundations.PairWhiteOrbit
 public import Rule30Open.Foundations.StripWhiteDensity
 public import Rule30Open.Foundations.StripWhiteSharp
 public import Rule30Open.Seeds.SeedExtensions

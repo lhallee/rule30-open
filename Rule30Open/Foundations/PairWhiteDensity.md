@@ -1,5 +1,5 @@
 ---
-title: In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white; the sharp two-column constant lies in [5/18, 1/3] (1/3 attained by a period-12 orbit, computed)
+title: In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white
 category: foundations
 problems: [2]
 status: proved
@@ -10,7 +10,7 @@ kit_modules: [Rule30Jen]
 evidence: [computations/strip_cycle_mean.py, tests/test_strip_cycle_mean.py, computations/row_white_density.py]
 ---
 
-# In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white; the sharp two-column constant lies in [5/18, 1/3] (1/3 attained by a period-12 orbit, computed)
+# In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white
 
 Let $x_0, x_1, \dots$ be any orbit of Rule 30, from any initial row, and fix adjacent columns.
 
@@ -23,7 +23,8 @@ Let $x_0, x_1, \dots$ be any orbit of Rule 30, from any initial row, and fix adj
 2. *(Two columns.)* The columns $a, a + 1$ have $W$ white cells at the times $0, \dots, n - 1$ with $18 W \ge 10n - 18$
    (`pair_white`). So their lower white density is at least $5/18$.
 
-Both are in Lean. The sharp constant for two columns is open: it lies between $5/18$ (part 2) and $1/3$ (computed).
+Both are in Lean. The sharp constant for two columns lies between $5/18$ (part 2) and $3/10$
+([PairWhiteOrbit](PairWhiteOrbit.md), spatial period 15). Its exact value remains open.
 No spatially periodic orbit of period at most 12 has two adjacent columns below $1/3$
 (`row_white_density.periodic_strip_min`), and the minimizing cycle that the method below finds for $5/18$ does not
 come from an orbit whose columns repeat with period 9 (`strip_cycle_mean.extends_right`).
@@ -75,7 +76,7 @@ free in the graph but constrained in an orbit, so the mean only bounds the densi
 (`python -m computations.strip_cycle_mean`, about 10 s; the test checks the Lean table against the 128 cases and the
 Bellman-Ford potential.) For three columns the bound is already sharp with $k = 0$. For two columns it stops at $5/18$
 to $k = 8$, and its minimizing cycle at $k = 4$ (9 steps, 5 white cells in 18) does not extend to the right with
-period 9. No window up to $k = 8$ closes the gap to $1/3$ (computed); this suggests (heuristic) that closing it needs
+period 9. No window up to $k = 8$ closes the gap to $3/10$ (computed). This suggests that closing it needs
 a model that constrains the right input.
 
 ## Reproduce

@@ -34,7 +34,7 @@ to the right ($3/8$ with up to three), all below $2/5$ (`python -c "from computa
 print(cycle_mean(4, 0), cycle_mean(4, 4))"`; these are computed, not in Lean). Spatially periodic orbits of period at
 most 12 do not go below $2/5$ on four columns (`row_white_density.periodic_strip_min`). So the sharp constant for
 $J = 4$ lies in $[11/28, 2/5]$ and is open, as it is for two columns
-([PairWhiteDensity](PairWhiteDensity.md): $[5/18, 1/3]$). Three columns are exactly $1/3$.
+($[5/18, 3/10]$ by [PairWhiteDensity](PairWhiteDensity.md) and [PairWhiteOrbit](PairWhiteOrbit.md)). Three columns are exactly $1/3$.
 
 *Meaning.* A block of at least five columns around the center column is at least $2/5$ white in every orbit, hence in
 the single cell's orbit, and no argument valid for every orbit gives more. The center column alone gets nothing,
