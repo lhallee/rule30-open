@@ -82,7 +82,8 @@ Three adjacent columns of every orbit are at least 1/3 white, sharp, and two at 
 ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md)), and every strip of at least five adjacent columns of
 every orbit at least 2/5 white ([StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md); sharp in Lean,
 [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md)), while the sharp constants for two and four columns are open, in
-$[5/18, 1/3]$ and $[11/28, 2/5]$ (the bound 11/28 computed). Over a period at least $(2J - 2)/5$ of the single cell's first $J$ right diagonals
+$[5/18, 3/10]$ and $[11/28, 2/5]$ (the bound 11/28 computed).
+[PairWhiteOrbit](Rule30Open/Foundations/PairWhiteOrbit.md) gives a spatially periodic row attaining 3/10. Over a period at least $(2J - 2)/5$ of the single cell's first $J$ right diagonals
 are white on average ([RightEdgeDensity](Rule30Open/Frames/RightEdgeDensity.md)), and the doubling diagonals force black density
 at least $(2 + e_N)/(2(N + 1))$ on the first $N + 1$ over their period, with $e_N$ the period exponent
 ([RightEdgeBlack](Rule30Open/Frames/RightEdgeBlack.md)), which stays positive exactly when the period exponents grow
