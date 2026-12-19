@@ -9,7 +9,15 @@
  * at most that limit. With the flag `walk` it also prints the words of one deepest walk, W_2, W_3, ..., one per
  * line in hexadecimal, where (W_1, W_2) = (P, P).
  *
- *     edge_tree L [limit] [walk]      (L at most 512; limit -1 for none)
+ * With the flag `orbit` it walks one path of each orbit of the group G of even time rotations, which maps the tree to
+ * itself (the recursion commutes with rotations, and rotation by 2 fixes P). The rotations that fix every word of a
+ * path are those by the multiples of some s dividing L (s = 2 at the root). At an inner node, rotation by s fixes u and
+ * v, so it sends w to the other solution w or not w. If to w, the two children lie in different orbits and keep s; if
+ * to not w, they lie in one orbit, and the program walks (v, w) with 2s. A path with s stands for its orbit of
+ * |G| / (L / s) = s / 2 paths, so the counts are those of the whole tree; the program also prints how many paths it
+ * visited.
+ *
+ *     edge_tree L [limit] [walk] [orbit]      (L even, at most 512; limit -1 for none)
  */
 #include <stdint.h>
 #include <stdio.h>
@@ -17,7 +25,7 @@
 #include <string.h>
 
 #define NMAX 8
-#define MAXD 4000000
+#define MAXD 8000000
 
 static int L, NW;
 static uint64_t TOP; /* mask of the valid bits of the last limb */
@@ -47,75 +55,136 @@ static void solve(const Word *r, Word *out) {
     out->w[NW - 1] &= TOP;
 }
 
+static void complement(Word *x) {
+    for (int i = 0; i < NW; i++) x->w[i] = ~x->w[i];
+    x->w[NW - 1] &= TOP;
+}
+
+/* shift_down: bit t of out is bit t + s of x. shift_up: bit t of out is bit t - s of x (0 below s), cut to L bits. */
+static void shift_down(const Word *x, int s, Word *out) {
+    int q = s / 64, b = s % 64;
+    for (int i = 0; i < NW; i++) {
+        uint64_t lo = i + q < NW ? x->w[i + q] : 0, hi = i + q + 1 < NW ? x->w[i + q + 1] : 0;
+        out->w[i] = b ? (lo >> b) | (hi << (64 - b)) : lo;
+    }
+}
+
+static void shift_up(const Word *x, int s, Word *out) {
+    int q = s / 64, b = s % 64;
+    for (int i = 0; i < NW; i++) {
+        uint64_t hi = i - q >= 0 ? x->w[i - q] : 0, lo = i - q - 1 >= 0 ? x->w[i - q - 1] : 0;
+        out->w[i] = b ? (hi << b) | (lo >> (64 - b)) : hi;
+    }
+    out->w[NW - 1] &= TOP;
+}
+
+/* Bit t of out is bit t + s mod L of x, for 0 < s < L. */
+static void rotate(const Word *x, int s, Word *out) {
+    Word a, b;
+    shift_down(x, s, &a);
+    shift_up(x, L - s, &b);
+    for (int i = 0; i < NW; i++) out->w[i] = a.w[i] | b.w[i];
+}
+
+static int same(const Word *a, const Word *b) {
+    for (int i = 0; i < NW; i++)
+        if (a->w[i] != b->w[i]) return 0;
+    return 1;
+}
+
 static void print_word(const Word *x) {
     for (int i = NW - 1; i >= 0; i--) printf("%016llx", (unsigned long long)x->w[i]);
     printf("\n");
 }
 
-int main(int argc, char **argv) {
-    if (argc < 2) { fprintf(stderr, "usage: edge_tree L [limit] [walk]\n"); return 2; }
-    L = atoi(argv[1]);
-    long limit = argc > 2 ? atol(argv[2]) : -1;
-    int want_walk = argc > 3 && strcmp(argv[3], "walk") == 0;
-    if (L < 2 || L > 64 * NMAX) { fprintf(stderr, "L out of range\n"); return 2; }
-    NW = (L + 63) / 64;
-    TOP = (L % 64 == 0) ? ~0ULL : ((1ULL << (L % 64)) - 1);
+static int orbit;
+static long limit;
+static Word *U, *V;
+static unsigned char *next_child, *both;
+static int *S;
+static unsigned long long nodes, leaves, inner, odd, bad, visited;
+static int depth;
 
-    Word P; memset(&P, 0, sizeof P);
-    for (int t = 1; t < L; t += 2) P.w[t / 64] |= 1ULL << (t % 64);
+/* the number of paths a visited path stands for: its orbit under G, or itself without `orbit` */
+static unsigned long long weight(int d) { return orbit ? (unsigned long long)(S[d] / 2) : 1ULL; }
 
-    Word *U = malloc(sizeof(Word) * MAXD), *V = malloc(sizeof(Word) * MAXD);
-    Word *best = want_walk ? malloc(sizeof(Word) * MAXD) : NULL;
-    unsigned char *next_child = malloc(MAXD);
-    if (!U || !V || !next_child || (want_walk && !best)) { fprintf(stderr, "out of memory\n"); return 1; }
-
+/* Walks the tree depth first from (P, P). With stop >= 0 it returns as soon as the stack reaches depth stop, leaving
+ * that walk on the stack; it returns the stack size then, and 0 when the walk is complete. */
+static int walk_tree(const Word *P, int stop) {
     int sp = 1;
-    U[0] = P; V[0] = P; next_child[0] = 0;
-    unsigned long long nodes = 1, leaves = 0, inner = 0, odd = 0, bad = 0;
-    int depth = 0, best_len = 1;
-    if (want_walk) best[0] = P;
+    U[0] = *P; V[0] = *P; next_child[0] = 0; S[0] = 2;
+    nodes = weight(0); leaves = inner = odd = bad = 0; visited = 1; depth = 0;
+    if (stop == 0) return sp;
     while (sp) {
         int d = sp - 1;
         Word r;
         memset(&r, 0, sizeof r);
         for (int i = 0; i < NW; i++) r.w[i] = U[d].w[i] | V[d].w[i];
         if (next_child[d] == 0 && (parity(&r) || d == limit)) {
-            if (parity(&r)) leaves++;
+            if (parity(&r)) leaves += weight(d);
             sp--;
             continue;
         }
-        if (next_child[d] == 2) { sp--; continue; }
+        if (next_child[d] == 2 || (next_child[d] == 1 && !both[d])) { sp--; continue; }
         Word w;
         memset(&w, 0, sizeof w);
         solve(&r, &w);
-        if (next_child[d] == 0) { /* an inner node, seen for the first time: the counts of Lemma 3 */
-            Word a, b;
-            memset(&a, 0, sizeof a);
-            memset(&b, 0, sizeof b);
-            for (int i = 0; i < NW; i++) {
-                a.w[i] = V[d].w[i] | w.w[i];
-                b.w[i] = V[d].w[i] | (~w.w[i] & (i == NW - 1 ? TOP : ~0ULL));
-            }
+        if (next_child[d] == 0) { /* an inner node, seen for the first time */
+            Word a = w, b = w; /* the counts of Lemma 3 */
+            complement(&b);
+            for (int i = 0; i < NW; i++) { a.w[i] |= V[d].w[i]; b.w[i] |= V[d].w[i]; }
             int fertile_a = !parity(&a), fertile_b = !parity(&b);
-            inner++;
-            if (parity(&V[d])) { odd++; bad += fertile_a + fertile_b != 1; }
-            else bad += fertile_a != fertile_b;
+            inner += weight(d);
+            if (parity(&V[d])) { odd += weight(d); bad += (fertile_a + fertile_b != 1) * weight(d); }
+            else bad += (fertile_a != fertile_b) * weight(d);
+            both[d] = 1;
+            if (orbit && S[d] < L) { /* does rotation by S[d] send w to w or to not w? */
+                Word turned, other = w;
+                rotate(&w, S[d], &turned);
+                complement(&other);
+                if (same(&turned, &other)) both[d] = 0;
+                else if (!same(&turned, &w)) { fprintf(stderr, "a rotation fixing (u, v) moved w off its two values\n"); exit(1); }
+            }
         }
-        if (next_child[d] == 1) {
-            for (int i = 0; i < NW; i++) w.w[i] = ~w.w[i];
-            w.w[NW - 1] &= TOP;
-        }
+        if (next_child[d] == 1) complement(&w);
         next_child[d]++;
-        if (sp >= MAXD) { fprintf(stderr, "depth cap %d reached\n", MAXD); return 1; }
-        U[sp] = V[d]; V[sp] = w; next_child[sp] = 0; sp++;
-        nodes++;
-        if (sp - 1 > depth) {
-            depth = sp - 1;
-            if (want_walk) { memcpy(best, V, sizeof(Word) * sp); best_len = sp; }
-        }
+        if (sp >= MAXD) { fprintf(stderr, "depth cap %d reached\n", MAXD); exit(1); }
+        U[sp] = V[d]; V[sp] = w; next_child[sp] = 0; S[sp] = both[d] ? S[d] : 2 * S[d]; sp++;
+        nodes += weight(sp - 1);
+        visited++;
+        if (sp - 1 > depth) depth = sp - 1;
+        if (sp - 1 == stop) return sp;
     }
-    printf("nodes %llu leaves %llu depth %d inner %llu odd %llu violations %llu\n", nodes, leaves, depth, inner, odd, bad);
-    if (want_walk)
-        for (int d = 0; d < best_len; d++) print_word(&best[d]);
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    if (argc < 2) { fprintf(stderr, "usage: edge_tree L [limit] [walk] [orbit]\n"); return 2; }
+    L = atoi(argv[1]);
+    limit = argc > 2 ? atol(argv[2]) : -1;
+    int want_walk = 0;
+    for (int a = 3; a < argc; a++) {
+        if (strcmp(argv[a], "walk") == 0) want_walk = 1;
+        else if (strcmp(argv[a], "orbit") == 0) orbit = 1;
+        else { fprintf(stderr, "unknown flag %s\n", argv[a]); return 2; }
+    }
+    if (L < 2 || L % 2 || L > 64 * NMAX) { fprintf(stderr, "L out of range\n"); return 2; }
+    NW = (L + 63) / 64;
+    TOP = (L % 64 == 0) ? ~0ULL : ((1ULL << (L % 64)) - 1);
+
+    Word P; memset(&P, 0, sizeof P);
+    for (int t = 1; t < L; t += 2) P.w[t / 64] |= 1ULL << (t % 64);
+
+    U = malloc(sizeof(Word) * MAXD); V = malloc(sizeof(Word) * MAXD);
+    next_child = malloc(MAXD); both = malloc(MAXD); S = malloc(sizeof(int) * MAXD);
+    if (!U || !V || !next_child || !both || !S) { fprintf(stderr, "out of memory\n"); return 1; }
+
+    walk_tree(&P, -1);
+    printf("nodes %llu leaves %llu depth %d inner %llu odd %llu violations %llu visited %llu\n", nodes, leaves, depth,
+           inner, odd, bad, visited);
+    if (want_walk) { /* the same walk again, stopped at the first path of the full depth */
+        int target = depth, sp = walk_tree(&P, target);
+        for (int d = 0; d < sp; d++) print_word(&V[d]);
+    }
     return 0;
 }

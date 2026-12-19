@@ -177,6 +177,7 @@ item 3 is the same isometry argument measured against the periodic orbit, and it
 python -m computations.edge_periodic_points --k-max 6    # items 2 to 4, L = 2, ..., 64: about 5 s
 python -m computations.edge_tree --periods 2,4,8,16,32,64,128    # items 2 and 3 at k = 7 by the tree: a few seconds
 python -m computations.edge_tree --walk 128              # the deepest walk of T_128, checked by applying Phi
+python -m computations.edge_tree --periods 128 --orbit   # the same tree by orbits of the even rotations: under a second
 python -m pytest tests/test_edge_periodic_points.py      # the graph against direct iteration of Phi: under a second
 python -m pytest tests/test_edge_tree.py                 # the C tree against the Python tree: a few seconds
 ```
@@ -192,4 +193,6 @@ largest value of (the largest $n$ with $\Phi^{32}(y) \equiv y \pmod{2^n}$) $- m$
 five live states and the nodes of two trees of 85,887 nodes. For $L = 128$ (item 2 at $k = 7$ and $T_7 = 2{,}032$) the C
 program is tested against the Python tree on whole trees for $L \le 64$ and $L = 96, 160$ and on the first levels for
 $L = 128, 192, 320$; the Python tree run to the end at $L = 128$, `branch_tree(128, limit=10**9)`, gives the same
-71,690,879 nodes and depth 2,032 in about ten minutes; and the deepest walk is checked against $\Phi$ itself.
+71,690,879 nodes and depth 2,032 in about ten minutes; the walk by orbits of the even rotations gives the same counts,
+compared with the whole walk on whole trees to $L = 160$ and on the first levels to $L = 512$; and the deepest walk
+is checked against $\Phi$ itself.
