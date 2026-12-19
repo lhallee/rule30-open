@@ -18,16 +18,25 @@ counts are the same (the tests compare the two), and at L = 128 it visits 1,121,
   80,191 within 10^9, far beyond the depth 2,032 of T_128.
 * `walk_point`: the odd y modulo 2^n that the walk W_0 = 1...1, W_1 = P, W_2, ..., W_(n-1) spells, and whether
   Phi^L(y) = y modulo 2^n with bit e of Phi^t(y) equal to W_e(t), checked by applying Phi (independent of the tree).
+* `doubling_subtrees`: the subtrees of T_L that start at a period doubling (a word that is not L/2-periodic under a
+  state whose two words are), with their sizes, depths and numbers of roots; with T_(L/2) they make up T_L.
+* `critical_tail`, `critical_tail_exact`: P(size >= s) for a critical binary Galton-Watson tree, in which each node has
+  two children or none with probability 1/2: about sqrt(2 / (pi s)), and exactly from the Catalan numbers.
+* `predicted_size`: a quantile of the size of T_(2L) if its doubling subtrees, one per orbit, were independent critical
+  binary Galton-Watson trees (a heuristic): T_L plus L times the sum over the 2 leaves(T_L) / L orbits, whose sum of
+  n sizes is about n^2 times a Levy variable of scale 1 (the stable law of index 1/2).
 
     python -m computations.edge_tree --periods 2,4,8,16,32,64,128   # the trees to L = 128: a few seconds
     python -m computations.edge_tree --walk 128                      # the deepest walk of T_128, checked by Phi
     python -m computations.edge_tree --periods 128 --orbit           # the same tree by orbits: under a second
     python -m computations.edge_tree --walk 256 --orbit --budget 1000000000   # T_256 within 10^9 paths: about 40 s
+    python -m computations.edge_tree --doublings 32,64,128          # doubling subtrees against the model: under a second
 """
 
 from __future__ import annotations
 
 import argparse
+import math
 import subprocess
 import sys
 
@@ -47,10 +56,11 @@ def _binary() -> Path:
 
 
 @cache
-def _run(L: int, limit: int, walk: bool, orbit: bool, budget: int = 0) -> tuple[str, ...]:
+def _run(L: int, limit: int, walk: bool, orbit: bool, budget: int = 0, doublings: bool = False) -> tuple[str, ...]:
     """The output lines of the C program; with budget > 0 it stops after visiting that many paths."""
     args = [str(_binary()), str(L), str(limit)] + (["walk"] if walk else []) + (["orbit"] if orbit else [])
     args += [f"budget={budget}"] if budget else []
+    args += ["doublings"] if doublings else []
     run = subprocess.run(args, stdout=subprocess.PIPE, text=True, check=True)
     return tuple(run.stdout.split("\n"))
 
@@ -91,6 +101,48 @@ def alternating(L: int) -> int:
     return sum(1 << t for t in range(1, L, 2))
 
 
+def doubling_subtrees(L: int, orbit: bool = True) -> list[tuple[int, int, int]]:
+    """(size, depth, roots) for the subtrees of T_L, L divisible by 4, that start at a period doubling: the nodes whose
+    word is not L/2-periodic while both words of the parent are. One entry stands for `roots` such subtrees, an orbit
+    of the even rotations with `orbit`, a single one without."""
+    lines = _run(L, -1, False, orbit, 0, True)
+    return [(int(f[1]), int(f[2]), int(f[3])) for f in (line.split() for line in lines) if f and f[0] == "D"]
+
+
+def critical_tail(s: float) -> float:
+    """About P(size >= s) for a critical binary Galton-Watson tree, each node with two children or none with
+    probability 1/2: sqrt(2 / (pi s)) for large s."""
+    return math.sqrt(2 / (math.pi * s))
+
+
+def critical_tail_exact(s: int) -> float:
+    """P(size >= s) exactly for the same tree: its size is 2k + 1 with probability C_k / 2^(2k + 1), C_k the k-th
+    Catalan number."""
+    total, term = 0.0, 0.5  # term = C_k / 2^(2k + 1), from k = 0; the sizes 2k + 1 < s are those with k < s // 2
+    for k in range(s // 2):
+        total += term
+        term *= 2 * (2 * k + 1) / (k + 2) / 4  # C_(k+1) = C_k 2 (2k + 1) / (k + 2)
+    return 1.0 - total
+
+
+def levy_quantile(q: float) -> float:
+    """The q-quantile of the Levy law of scale 1, whose distribution function is erfc(1 / sqrt(2 y))."""
+    lo, hi = 0.0, 10.0  # bisection on z = 1 / sqrt(2 y), where erfc(z) = q and erfc decreases
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if math.erfc(mid) > q else (lo, mid)
+    return 1 / (2 * lo * lo)
+
+
+def predicted_size(L: int, q: float) -> float:
+    """The q-quantile of the size of T_(2L) under the heuristic of independent critical binary subtrees: T_L, copied,
+    plus L times the sum of the sizes of the 2 leaves(T_L) / L orbits of doubling subtrees. A sum of n independent
+    sizes with tail sqrt(2 / (pi s)) is about n^2 Y with Y of the Levy law of scale 1."""
+    nodes, leaves, _ = tree(L, orbit=True)
+    n = 2 * leaves / L
+    return nodes + L * n * n * levy_quantile(q)
+
+
 def walk_point(L: int, words: list[int]) -> tuple[int, int, bool]:
     """(y, n, ok) for the walk W_0 = 1...1, W_1 = P, then `words` (W_2 first): y has bit e equal to W_e(0), n is the
     number of words, and ok says that bit e of Phi^t(y) is W_e(t) for every e < n and t < L and that Phi^L(y) = y
@@ -118,7 +170,20 @@ def main() -> None:
     parser.add_argument("--walk", type=int, default=0, help="print and check the deepest walk for this L")
     parser.add_argument("--orbit", action="store_true", help="walk one path of each orbit of the even rotations")
     parser.add_argument("--budget", type=int, default=0, help="with --walk and --orbit: stop after this many paths")
+    parser.add_argument("--doublings", type=str, default="", help="comma-separated L: doubling subtrees and the model")
     args = parser.parse_args()
+    for L in [int(x) for x in args.doublings.split(",") if x]:
+        subtrees = doubling_subtrees(L)
+        roots = sum(m for _, _, m in subtrees)
+        largest = max(subtrees)
+        print(f"L = {L}: {roots:,} doubling subtrees in {len(subtrees):,} orbits, {sum(z * m for z, _, m in subtrees):,} "
+              f"nodes in all; the largest has {largest[0]:,} nodes and depth {largest[1]:,}")
+        for s in (11, 101, 1001, 10001, 100001):
+            share = sum(m for z, _, m in subtrees if z >= s) / roots
+            print(f"  share of size >= {s:>7,}: {share:.4f}, times sqrt(s) {share * math.sqrt(s):.3f}; critical binary "
+                  f"tree {critical_tail_exact(s):.4f}, times sqrt(s) {critical_tail_exact(s) * math.sqrt(s):.3f}")
+        low, mid, high = (predicted_size(L, q) for q in (0.25, 0.5, 0.75))
+        print(f"  heuristic size of T_{2 * L}: quartiles {low:.2e}, {mid:.2e}, {high:.2e} nodes")
     for L in tqdm([int(x) for x in args.periods.split(",") if x], desc="periods", file=sys.stderr):
         nodes, leaves, depth = tree(L, orbit=args.orbit)
         inner, odd, bad = fertility(L, orbit=args.orbit)

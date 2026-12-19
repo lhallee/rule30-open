@@ -1,8 +1,11 @@
 """Tests of computations.edge_tree: the C tree walk against the Python tree of `light_return_words`, whole for small
-periods and level by level on several limbs, and the deepest walk, of the whole tree or within a budget of paths,
-against Phi applied to the number it spells."""
+periods and level by level on several limbs, the deepest walk, of the whole tree or within a budget of paths, against
+Phi applied to the number it spells, and the subtrees at period doublings against a walk in Python and the model's
+laws against exact values."""
 
 from __future__ import annotations
+
+import math
 
 from computations import edge_tree as module
 from computations.light_return_words import alternating, branch_tree, children, fertility_counts
@@ -77,3 +80,45 @@ def test_walk_within_a_budget() -> None:
     for _ in range(256):
         z = (z ^ ((z << 1) | (z << 2))) & mask
     assert z == y
+
+
+def python_doublings(L: int) -> list[tuple[int, int]]:
+    """(size, depth) of each subtree of T_L that starts at a word that is not L/2-periodic under a state whose two words
+    are, by a recursive walk in Python with `children`."""
+    N, P = L // 2, alternating(L)
+
+    def periodic(x: int) -> bool:
+        return x >> N == x & ((1 << N) - 1)
+
+    def size_depth(state: tuple[int, int]) -> tuple[int, int]:
+        size, depth = 1, 0
+        for child in children(state, L):
+            s, d = size_depth(child)
+            size, depth = size + s, max(depth, d + 1)
+        return size, depth
+
+    found: list[tuple[int, int]] = []
+
+    def walk(state: tuple[int, int]) -> None:
+        for child in children(state, L):
+            if periodic(child[1]):
+                walk(child)
+            else:
+                found.append(size_depth(child))
+
+    walk((P, P))
+    return found
+
+
+def test_doubling_subtrees() -> None:
+    """At L = 32 the subtrees at period doublings are those of a walk in Python; at L = 64 the walk by orbits gives the
+    subtrees of the walk of every node, and with the copy of T_32 they hold every node of T_64; the model's tail, the
+    exact law of the critical binary tree, and the median of the Levy law agree with known values."""
+    assert sorted((z, d) for z, d, m in module.doubling_subtrees(32, orbit=False)) == sorted(python_doublings(32))
+    by_orbit = sorted((z, d) for z, d, m in module.doubling_subtrees(64) for _ in range(m))
+    assert by_orbit == sorted((z, d) for z, d, _ in module.doubling_subtrees(64, orbit=False))
+    assert sum(z for z, _ in by_orbit) + module.tree(32)[0] == module.tree(64)[0]
+    assert module.critical_tail_exact(1) == 1.0 and module.critical_tail_exact(3) == 0.5
+    assert math.isclose(module.critical_tail_exact(5), 3 / 8)
+    assert math.isclose(module.critical_tail_exact(10001), module.critical_tail(10001), rel_tol=1e-3)
+    assert math.isclose(module.levy_quantile(0.5), 2.19811, rel_tol=1e-4)

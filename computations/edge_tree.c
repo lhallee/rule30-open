@@ -21,7 +21,13 @@
  * prints the first walk of the largest depth reached. The walk is recorded during the one pass: when the depth grows,
  * the levels of the stack that changed since the last record are copied, so the copying costs at most the walk.
  *
- *     edge_tree L [limit] [walk] [orbit] [budget=N]      (L even, at most 512; limit -1 for none)
+ * With the flag `doublings` (L divisible by 4, N = L / 2) it also prints, after the counts, one line `D size depth
+ * mult` for each subtree that starts at a period doubling: a node whose word is not N-periodic while both words of its
+ * parent are. Every node above such a node has N-periodic words, so these subtrees are disjoint and hold every node of
+ * the tree outside the copy of T_N. `size` and `depth` are those of one such subtree, and `mult` is the number of its
+ * roots that the line stands for (its orbit under the rotations with `orbit`, 1 without).
+ *
+ *     edge_tree L [limit] [walk] [orbit] [budget=N] [doublings]      (L even, at most 512; limit -1 for none)
  */
 #include <stdint.h>
 #include <stdio.h>
@@ -110,9 +116,33 @@ static unsigned char *next_child, *both;
 static int *S;
 static unsigned long long nodes, leaves, inner, odd, bad, visited;
 static int depth;
+static int doublings, root = -1, root_depth; /* root: stack level of the current doubling subtree's root, or -1 */
+static unsigned char *periodic; /* both words of the state at this level are N-periodic */
+static unsigned long long root_size, n_out, cap_out, *out_size, *out_mult;
+static int *out_depth;
 
 /* the number of paths a visited path stands for: its orbit under G, or itself without `orbit` */
 static unsigned long long weight(int d) { return orbit ? (unsigned long long)(S[d] / 2) : 1ULL; }
+
+/* whether x(t + L/2) = x(t) for every t */
+static int half_periodic(const Word *x) {
+    Word turned;
+    rotate(x, L / 2, &turned);
+    return same(&turned, x);
+}
+
+/* the doubling subtree at stack level `root` is complete: keep its size, depth and number of roots */
+static void close_root(void) {
+    if (n_out == cap_out) {
+        cap_out = cap_out ? 2 * cap_out : 1024;
+        out_size = realloc(out_size, sizeof *out_size * cap_out);
+        out_mult = realloc(out_mult, sizeof *out_mult * cap_out);
+        out_depth = realloc(out_depth, sizeof *out_depth * cap_out);
+        if (!out_size || !out_mult || !out_depth) { fprintf(stderr, "out of memory\n"); exit(1); }
+    }
+    out_size[n_out] = root_size; out_depth[n_out] = root_depth; out_mult[n_out] = weight(root); n_out++;
+    root = -1;
+}
 
 /* Walks the tree depth first from (P, P), until it is complete or `budget` paths are visited (then `stopped` is set).
  * With `record` it keeps in `best` the first walk of the largest depth: `low` is the lowest level of the stack that may
@@ -120,6 +150,7 @@ static unsigned long long weight(int d) { return orbit ? (unsigned long long)(S[
 static void walk_tree(const Word *P) {
     int sp = 1;
     U[0] = *P; V[0] = *P; next_child[0] = 0; S[0] = 2;
+    if (doublings) periodic[0] = half_periodic(P);
     nodes = weight(0); leaves = inner = odd = bad = 0; visited = 1; depth = 0; stopped = 0;
     if (record) { best[0] = V[0]; best_len = 1; low = 1; }
     while (sp) {
@@ -131,11 +162,13 @@ static void walk_tree(const Word *P) {
             if (parity(&r)) leaves += weight(d);
             sp--;
             if (sp < low) low = sp;
+            if (sp == root) close_root();
             continue;
         }
         if (next_child[d] == 2 || (next_child[d] == 1 && !both[d])) {
             sp--;
             if (sp < low) low = sp;
+            if (sp == root) close_root();
             continue;
         }
         Word w;
@@ -164,6 +197,14 @@ static void walk_tree(const Word *P) {
         U[sp] = V[d]; V[sp] = w; next_child[sp] = 0; S[sp] = both[d] ? S[d] : 2 * S[d]; sp++;
         nodes += weight(sp - 1);
         visited++;
+        if (doublings) {
+            periodic[sp - 1] = periodic[d] && half_periodic(&w);
+            if (periodic[d] && !periodic[sp - 1]) { root = sp - 1; root_size = 0; root_depth = 0; }
+            if (root >= 0) {
+                root_size += weight(sp - 1) / weight(root);
+                if (sp - 1 - root > root_depth) root_depth = sp - 1 - root;
+            }
+        }
         if (sp - 1 > depth) {
             depth = sp - 1;
             if (record) {
@@ -184,9 +225,11 @@ int main(int argc, char **argv) {
         if (strcmp(argv[a], "walk") == 0) record = 1;
         else if (strcmp(argv[a], "orbit") == 0) orbit = 1;
         else if (strncmp(argv[a], "budget=", 7) == 0) budget = strtoull(argv[a] + 7, NULL, 10);
+        else if (strcmp(argv[a], "doublings") == 0) doublings = 1;
         else { fprintf(stderr, "unknown flag %s\n", argv[a]); return 2; }
     }
     if (L < 2 || L % 2 || L > 64 * NMAX) { fprintf(stderr, "L out of range\n"); return 2; }
+    if (doublings && L % 4) { fprintf(stderr, "doublings needs L divisible by 4\n"); return 2; }
     NW = (L + 63) / 64;
     TOP = (L % 64 == 0) ? ~0ULL : ((1ULL << (L % 64)) - 1);
 
@@ -196,6 +239,8 @@ int main(int argc, char **argv) {
     U = malloc(sizeof(Word) * MAXD); V = malloc(sizeof(Word) * MAXD);
     next_child = malloc(MAXD); both = malloc(MAXD); S = malloc(sizeof(int) * MAXD);
     best = record ? malloc(sizeof(Word) * MAXD) : NULL;
+    periodic = doublings ? malloc(MAXD) : NULL;
+    if (doublings && !periodic) { fprintf(stderr, "out of memory\n"); return 1; }
     if (!U || !V || !next_child || !both || !S || (record && !best)) { fprintf(stderr, "out of memory\n"); return 1; }
 
     walk_tree(&P);
@@ -203,5 +248,6 @@ int main(int argc, char **argv) {
            leaves, depth, inner, odd, bad, visited, stopped);
     if (record)
         for (int d = 0; d < best_len; d++) print_word(&best[d]);
+    for (unsigned long long i = 0; i < n_out; i++) printf("D %llu %d %llu\n", out_size[i], out_depth[i], out_mult[i]);
     return 0;
 }

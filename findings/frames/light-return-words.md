@@ -127,6 +127,24 @@ outcomes of the even case to be equally frequent. That stays a heuristic; it is 
 finite one has a tail of order one over the depth, so the trees grow without a bound that a computation could follow.
 A proof has to find structure the coin model lacks.
 
+The sizes fit the model. By Lemma 4, $\mathcal{T}_L$ is a copy of $\mathcal{T}_{L/2}$ and the subtrees that start at a
+period doubling, two under each leaf of the copy (`doubling_subtrees`). In a critical binary Galton-Watson tree, where
+each node has two children or none with probability 1/2, the size $S$ has $P(S \ge s) \approx \sqrt{2/(\pi s)}$, so
+$\sqrt{s}\,P(S \ge s) \to 0.798$. Over the 85,888 doubling subtrees of $\mathcal{T}_{128}$ (1,342 orbits of 64) the
+measured $\sqrt{s}\,P(S \ge s)$ is 0.690, 0.711, 0.754 and 0.820 at $s = 11$, 101, 1,001 and 10,001, against 0.816,
+0.800, 0.798 and 0.798 for the model; the largest subtree has 492,797 nodes and depth 1,982. With independent
+subtrees, one per orbit, the sum of $n$ sizes with this tail is about $n^2 Y$ with $Y$ of the Lévy law of scale 1 (the
+stable law of index 1/2), and $\mathcal{T}_{2L}$ has $|\mathcal{T}_L| + L\,n^2 Y$ nodes with $n = 2\,\#\text{leaves}
+(\mathcal{T}_L)/L$ orbits (`predicted_size`). The quartiles this gives for $\mathcal{T}_{64}$ from $\mathcal{T}_{32}$
+are $2.7 \times 10^4$, $7.8 \times 10^4$ and $3.4 \times 10^5$ nodes, against 85,887, and for $\mathcal{T}_{128}$ from
+$\mathcal{T}_{64}$ they are $8.7 \times 10^7$, $2.5 \times 10^8$ and $1.1 \times 10^9$, against 71,690,879. For
+$\mathcal{T}_{256}$ they are $3.0 \times 10^{13}$, $8.8 \times 10^{13}$ and $4.0 \times 10^{14}$ nodes, so the model
+puts $\mathcal{T}_{256}$ near $10^{14}$ nodes, about $10^{12}$ paths by orbits. Since $2\,\#\text{leaves}
+(\mathcal{T}_L)$ is about $|\mathcal{T}_L|$, the model gives $|\mathcal{T}_{2L}| \approx |\mathcal{T}_L|^2 Y / L$: the
+size about squares at each doubling. Under the model every $\mathcal{T}_L$ is finite with probability 1, which is the
+conjecture that rain is all; it gives no proof, and it predicts that no computation of this kind decides the
+conjecture beyond $L = 256$.
+
 ## Where it stops
 
 After the first doubling the half-differences $W_e(t) \oplus W_e(t + N)$ start all 1s (by Lemma 4 and
@@ -146,5 +164,6 @@ python -m computations.edge_tree --periods 2,4,8,16,32,64,128    # the same to L
 python -m computations.edge_tree --walk 128             # the deepest walk of T_128, checked by applying Phi
 python -m computations.edge_tree --periods 128 --orbit  # T_128 by orbits of the even rotations: under a second
 python -m computations.edge_tree --walk 256 --orbit --budget 1000000000   # T_256 within 10^9 paths: about 40 s
+python -m computations.edge_tree --doublings 32,64,128   # doubling subtrees against the critical model: under a second
 python -m pytest tests/test_light_return_words.py tests/test_edge_tree.py
 ```
