@@ -1,5 +1,5 @@
 ---
-title: The finite game excludes 197 of the 8,800 blocks up to period 16
+title: The finite game at up to 14 cells excludes 197 of the 8,800 blocks up to period 16
 category: columns
 problems: [1]
 status: computed
@@ -7,7 +7,7 @@ formalization: partial
 evidence: [computations/game.py]
 ---
 
-# The finite game excludes 197 of the 8,800 blocks up to period 16
+# The finite game at up to 14 cells excludes 197 of the 8,800 blocks up to period 16
 
 [The finite game](../../Rule30Open/Columns/FiniteGame.md) was run on every primitive block of period at most 16, at
 widths 6, 10 and 14 in turn. It excludes 197 of the 8,800 blocks as the eventual period of any column of any row with a
@@ -15,7 +15,8 @@ leftmost 1, the center column of the single cell included. The kit excludes 61 o
 136 are new. Lean checks all 136 by kernel computation: [the game in bit masks](../../Rule30Open/Columns/GameBlocks.md)
 for 32 of period at most 14 and [its sequel](../../Rule30Open/Columns/GameBlocksLong.md) for 97 of period 15 and 16 from
 stored certificates, and [the game decided in the kernel](../../Rule30Open/Columns/BitGame.md) for the other seven from
-the block alone. That these 197 are all the game excludes up to period 16 rests on the computation.
+the block alone. That the game at up to 14 cells excludes no other block of period at most 16 rests on the
+computation.
 
 ## Result
 
@@ -72,7 +73,8 @@ that `GameBlocks.lean` and `GameBlocksLong.lean` check.
 
 ## Open
 
-Every one of the 197 exclusions is kernel-checked, here or in the kit. At periods 17 and 18 the game excludes 261 more
-blocks, all with a run of at least six equal values ([the game blocks of period 17 and 18](game-blocks-18.md)). For
-blocks with only short runs it fails at every width tried, so it does not reach the typical blocks of large period;
-rings explain that failure only for $01$ ([ring orbits](../../negative-results/columns/ring-orbits.md)).
+Every one of the 197 exclusions is kernel-checked, here or in the kit. At periods 17 and 18 the game at up to 14 cells
+excludes 261 more blocks, all with a run of at least six equal values ([the game blocks of period 17 and
+18](game-blocks-18.md)). For blocks with only short runs it fails at every width tried, so it does not reach the typical
+blocks of large period; rings explain that failure only for $01$ ([ring
+orbits](../../negative-results/columns/ring-orbits.md)).

@@ -16,8 +16,8 @@ contradicted. Each reduces its block to entry, the statement that every finitely
 block enters the trap, as the kit reduces $001$ to entry into `t001` and the words of period four to entry into its
 ether-and-wall family. For those, computation supports entry: every right half of up to 20 cells enters the period-four
 family within 1,959 steps ([the absorption census](../../findings/columns/absorption-census.md)), and every half of up
-to ten cells enters `t001`, a median of about 16,000 steps in ([the census for
-001](../../findings/columns/t001-census.md)). Some small halves enter the two walls of period 9 of
+to 20 cells enters `t001`, from each phase, a median of about 16,000 steps in and the latest at step 300,980 ([the
+census for 001](../../findings/columns/t001-census.md)). Some small halves enter the two walls of period 9 of
 [NineTraps](../../Rule30Open/Columns/NineTraps.md). Do right halves driven by the new blocks enter their traps, or any
 trap?
 

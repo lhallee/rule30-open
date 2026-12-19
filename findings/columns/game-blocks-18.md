@@ -1,5 +1,5 @@
 ---
-title: The finite game excludes 261 of the 22,242 blocks of period 17 and 18
+title: The finite game at up to 14 cells excludes 261 of the 22,242 blocks of period 17 and 18
 category: columns
 problems: [1]
 status: computed
@@ -7,7 +7,7 @@ formalization: partial
 evidence: [computations/game.py, computations/bit_game.py, computations/wall_segments.py]
 ---
 
-# The finite game excludes 261 of the 22,242 blocks of period 17 and 18
+# The finite game at up to 14 cells excludes 261 of the 22,242 blocks of period 17 and 18
 
 [The finite game](../../Rule30Open/Columns/FiniteGame.md), run on every primitive block of period 17 and 18 at widths
 6, 10 and 14 in turn, excludes 261 of the 22,242 blocks as the eventual period of any column of any row with a leftmost
@@ -43,8 +43,8 @@ the 14 that need 13 or 14 cells in one check per phase ([BitPhases](../../Rule30
 kit excludes: 17 whose runs of 1s all last at least nine steps, 6 padded words ($0^q 1$, $0^r 11$, $0^q 10111$) and 3
 of its white-padding certificate families, $0^{13} 1011$ and $0^{14} 1011$ of family I ($r \ge 13$) and $0^{14} 1101$ of
 family B ($r \ge 14$), which reach these periods for the first time. Its other families, Theorem B′ ($1^r u$ with
-$r \ge 18$), the white-padding families A and C to H, the tails of at most six cells after at least 69 white cells and
-its suffix families, start at period 19 or later. The game excludes all 26.
+$r \ge 18$), the white-padding families A and C to H, the tails of at most four, five and six cells after at least 49,
+69 and 74 white cells and its suffix families, start at period 19 or later. The game excludes all 26.
 
 ## The 14 that need 13 or 14 cells
 

@@ -74,11 +74,11 @@ For these four words the right half alone settles the small cases, whatever the 
 period two and three it does not: column 1 of the white right half, read at the white times, has no period up to 400
 times the word's length over steps 100,000 to 200,000 beside $01$ or $011$, while beside $001$ it repeats with period
 21 (`right_half.locked_period`). For the alternating center the one left half that could keep the center on its word
-against a white right half looks random to depth $2^{20}$
-([the white right half](../../findings/period-two/white-right-half.md)), and the ether-and-wall family catches almost
-none of the right halves ([the absorption route](../../negative-results/period-two/absorption-route.md)). Against a
-white right half and a word of period four, that left half is periodic from depth at most 34, repeating a row of the
-ether or a row that becomes one within 10 steps.
+against a white right half looks random, to depth $2^{24}$ for the kit's phase $1, 0, 1, \dots$ and to depth $2^{20}$
+for the other ([the white right half](../../findings/period-two/white-right-half.md)), and the ether-and-wall family
+catches almost none of the right halves ([the absorption route](../../negative-results/period-two/absorption-route.md)).
+Against a white right half and a word of period four, that left half is periodic from depth at most 34, repeating a row
+of the ether or a row that becomes one within 10 steps.
 
 The statements concern configurations whose right half is small when the repetition starts. They say nothing about the
 single seed's orbit, whose right half at time $T$ has $T$ cells. The kit's open pull request #17 claims the white right

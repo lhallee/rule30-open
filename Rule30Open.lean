@@ -31,6 +31,8 @@ public import Rule30Open.Columns.BitPhases
 public import Rule30Open.Columns.BitPhases19
 public import Rule30Open.Columns.BitPhases20
 public import Rule30Open.Columns.BitPhases21
+public import Rule30Open.Columns.LocalPhases
+public import Rule30Open.Columns.BitBlocksLocal
 public import Rule30Open.Columns.LockWord
 public import Rule30Open.Columns.LockBlocks
 public import Rule30Open.Columns.LockBlocks11
@@ -44,6 +46,10 @@ public import Rule30Open.Columns.EmptyRight
 public import Rule30Open.Columns.WhiteRightHalf011
 public import Rule30Open.Columns.WhiteGap
 public import Rule30Open.Columns.SparseRight
+public import Rule30Open.Columns.SparseGaps
+public import Rule30Open.Columns.SparseOnes
+public import Rule30Open.Columns.SparseZeros
+public import Rule30Open.Columns.SparsePeriods
 public import Rule30Open.Columns.EtherPrefix
 public import Rule30Open.Columns.EtherPrefixSix
 public import Rule30Open.Columns.HighThree
@@ -83,8 +89,11 @@ public import Rule30Open.Columns.ReachRefuted
 public import Rule30Open.Columns.NineWhite
 public import Rule30Open.Columns.PeriodFourCertificate
 public import Rule30Open.Columns.Traps001
+public import Rule30Open.Columns.SmallHalf001
+public import Rule30Open.Columns.NarrowTrap001
 public import Rule30Open.Columns.ThreeRuns
 public import Rule30Open.Columns.ConstrainedLeft001
+public import Rule30Open.Columns.PhaseZero001
 public import Rule30Open.Columns.Runs00001
 public import Rule30Open.Columns.ReadingWords
 public import Rule30Open.Columns.ClassGame
@@ -169,6 +178,7 @@ public import Rule30Open.PeriodTwo.HeldClasses
 public import Rule30Open.PeriodTwo.FewBlack
 public import Rule30Open.PeriodTwo.FewBlackLong
 public import Rule30Open.PeriodTwo.GapMass
+public import Rule30Open.PeriodTwo.GapSlope
 public import Rule30Open.Diagonals.LeftMemory
 public import Rule30Open.Diagonals.SettledRuns
 public import Rule30Open.Diagonals.SettledSlope
@@ -226,6 +236,9 @@ public import Rule30Open.Complexity.LetterWords
 public import Rule30Open.Complexity.ParityLift
 public import Rule30Open.Complexity.BinomialDuality
 public import Rule30Open.Complexity.PairReading
+public import Rule30Open.Complexity.GammaDomain
+public import Rule30Open.Complexity.PackedCone
+public import Rule30Open.Complexity.CenterRung18
 
 /-! The whole library. Each module's path names its category, and each has its natural-language argument beside it,
 a Markdown file of the same name. -/

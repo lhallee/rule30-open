@@ -43,8 +43,9 @@ do enter are absorbed at once rather than after a wait.
 **What it means.** For period two the right half keeps sending fresh information into column 1, and the left half has
 to absorb it: the kit's `Q01` and `CQ01`. The first case of the coupled question shows the split. Against a white right
 half, absorption settles the words of period four outright ([EmptyRight.md](../../Rule30Open/Columns/EmptyRight.md)),
-while for the alternating center the one candidate left half looks random to depth $2^{20}$
-([the white right half](../../findings/period-two/white-right-half.md)).
+while for the alternating center the one candidate left half looks random, to depth $2^{24}$ for the kit's phase
+$1, 0, 1, \dots$ and to depth $2^{20}$ for the other ([the white right
+half](../../findings/period-two/white-right-half.md)).
 
 **Evidence.** `python -m computations.absorption census --cells 14 --words 0101` (about 3 min) and
 `python -m computations.absorption census --cells 0 --steps 20000 --words 0101`, in

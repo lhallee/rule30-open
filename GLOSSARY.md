@@ -15,6 +15,12 @@ is false ([ApartTraps](Rule30Open/Columns/ApartTraps.md)).
 **Background.** A configuration of Rule 30 on the whole line in which every column repeats with a period dividing $P$.
 Every background is also periodic in space ([space-time backgrounds](findings/columns/space-time-backgrounds.md)).
 
+**Binomial transform.** For $f : \mathbb{N} \to \{0, 1\}$, $\zeta f(n) = \sum_{t \subseteq n} f(t) \bmod 2$, the sum
+over the $t$ with $t \mathbin{\&} n = t$, whose binary 1s are all 1s of $n$ (`BinomialDuality.zeta`). It is an
+involution, and $\gamma = \zeta c$ is the transform of the center column
+([BinomialDuality](Rule30Open/Complexity/BinomialDuality.md)). Applied in time to every column it gives `gammaCol`
+([GammaDomain](Rule30Open/Complexity/GammaDomain.md)).
+
 **Block.** A finite word that a column repeats forever from some time on, with its length as its period. A block is
 excluded when no column of a row with a leftmost 1 repeats it from any time and in any rotation
 ([FiniteGame](Rule30Open/Columns/FiniteGame.md)).
@@ -38,6 +44,10 @@ columns ([FarWalls](Rule30Open/Columns/FarWalls.md), [lock chains](findings/colu
 **Chain.** For a lock of a block $s$ in column $m$, the blocks that columns $m - 1$, $m - 2$, and so on then repeat,
 each determined by the one to its right and the lock's values. The block at distance $d$ has a locked window $d$ cells
 wider ([lock chains](findings/columns/lock-chains.md)).
+
+**Chain of rare times.** For a column and a value $v$, times $x_0 < \dots < x_L$ at which it reads $v$, with the other
+value strictly between consecutive ones and any two consecutive gaps together at least $M$ steps (`SparseGaps.Chain`).
+It is not the chain of a lock ([SparseGaps](Rule30Open/Columns/SparseGaps.md)).
 
 **Driven half.** A right half run under Rule 30 with the center replaced by a given periodic word from a given phase,
 the kit's `drv` ([absorption census](findings/columns/absorption-census.md)). The driven left half is the left half as
@@ -67,6 +77,11 @@ the ether family, and ether-and-wall family is the term to use.
 the cells far to the right only through one unknown cell per step. Treating that cell as an adversary gives a finite
 game, and a certificate that every play makes the column on the left eventually periodic excludes the block by Jen's
 theorem ([FiniteGame](Rule30Open/Columns/FiniteGame.md)).
+
+**Gap class.** The columns $y$ (the column $-1$ of a zero-boundary left half) that from some double step $s_1$ on are
+black at the even times and white at $2s_1 + 1$, and whose complement of the free bits follows the gap law of the kit's
+main branch, `GapOK` (each black cell followed by the next 3 or 5 steps later). It is the class of the open `Q01Gap` of
+the kit's main branch ([GapSlope](Rule30Open/PeriodTwo/GapSlope.md)).
 
 **Gap trap.** Beside an alternating center, a closed set of windows of columns 1 to 16 on which the black cells of
 column 1, at the white steps of the center, come 3 or 5 white steps apart. It is the setting of the kit's open
@@ -104,8 +119,15 @@ words mean the same thing.
 **Natural trap.** A trap found where a sampled driven right half settles, as the closure of its window under both values
 of the cell beyond ([natural traps](findings/columns/natural-traps.md)).
 
-**Onset.** The onset of a left diagonal is the least time from which it repeats
-([seed-uniform onsets](findings/diagonals/seed-uniform-onsets.md)).
+**Onset.** The onset of a left diagonal is the least time from which it repeats ([seed-uniform
+onsets](findings/diagonals/seed-uniform-onsets.md)). The onset of a property of column 1 of the driven halves at the
+steps of some phases, such as the kit's skeleton beside a block of period three, is the least such step from which every
+half in question has the property at every such step: for the kit's `skeleton_001` and every right half, step 24, 23 or
+25 from the start phases 0, 1 and 2 ([PhaseZero001](Rule30Open/Columns/PhaseZero001.md)).
+
+**OR-convolution.** $(F \circledast G)(n) = \sum_{u \vee v = n} F(u)\,G(v) \bmod 2$, the sum over the pairs whose
+bitwise OR is $n$ (`GammaDomain.orConv`). The binomial transform turns it into the pointwise product
+([GammaDomain](Rule30Open/Complexity/GammaDomain.md)).
 
 **Q01.** The pinned kit's `Rule30PeriodTwo.Q01`. It says that no start of the zero-driven left half (Rule 30 on the
 columns left of 0, with column 0 held white) whose leftmost black cell is at $-m$, $m \ge 1$, keeps column $-1$ black at
@@ -120,6 +142,12 @@ no hypothesis on where the right half goes, and the kit's `Q01` implies it
 **(R).** Every rational 2-adic number in $K$ has an eventually periodic itinerary
 ([the shift model](findings/period-two/shift-model.md)).
 
+**Rung.** The first rung of Problem 3 at level $k$: some $m \ge 2^{k-1}$ has $c(m) \ne c(m + 2^k)$. Then the center
+column is not $2^k$-periodic from $2^{k-1}$, and every one-tape machine that computes it takes more than $k$ steps on
+some input of every window of $2^k$ inputs above $2^{k-1}$. The second rung: every such machine takes at least
+$\lfloor \log_2 n \rfloor + 2$ steps on every $n \ge 1$, so it reads every digit of $n$ and one more cell ([restricted
+models](negative-results/complexity/restricted-models.md)).
+
 **RW.** The rotated form of BWH on the kit's main branch, with a hard-core guard (no 1 after a 1 from position
 $n$), lengths $2n + r + 2$ for $r \le 2$, and two fixed symbols. `BWH` with `SmallRW` excludes an eventual period two,
 and [WedgeSmall](Rule30Open/PeriodTwo/WedgeSmall.md) proves `SmallRW`
@@ -132,6 +160,23 @@ diagonals, a seed is a row white left of a black cell, with any cells right of i
 ([seed-uniform onsets](findings/diagonals/seed-uniform-onsets.md)). Among locks, a seed is a block with a bottom
 component of its game in which column 1 is not a function of the phase, the start of a chain
 ([lock chains](findings/columns/lock-chains.md)).
+
+**Skeleton.** Beside $0001$, column 1 reading $0\,b\,1\,1$ on every block of four steps, with one free bit $b$ per block
+(column 1 at phase 1), and no two free bits 1 in a row: the column-1 part of the kit's `skel0001` together with its
+`no11_0001` (`Rule30PeriodFourSkeleton`); `skel0001` also fixes cells of columns 2 and 3. Once column 1 shows a block
+$0011$ it stays in the skeleton ([SkeletonLock](Rule30Open/Columns/SkeletonLock.md)). The window games of [the channel
+ladder](negative-results/columns/channel-ladder.md), [periodic free bits](findings/columns/periodic-free-bits.md) and
+[crossing the ether](negative-results/columns/ether-crossing.md) hold column 1 to the skeleton language, the column-1
+part of `skel0001` alone: white at phase 0 and black at phases 2 and 3. Beside $001$ the kit's skeleton is column 1
+white at the first white step of every period, from some time on (`Rule30EtherThreeSkeleton.skeleton_001`,
+[PhaseZero001](Rule30Open/Columns/PhaseZero001.md)). The term is unrelated to the settled skeletons of rows white left
+of a black cell ([SkeletonTree](Rule30Open/Diagonals/SkeletonTree.md),
+[DrivenSkeleton](Rule30Open/Diagonals/DrivenSkeleton.md)).
+
+**Slope hypothesis.** `GapSlope.FirstSlope GapOK`: for every $C$ there is a depth $k$ at which the sideways column $k$
+of every column of the gap class has a black cell among the first $k - C$ times from each block start. It implies
+`Q01Gap`, and with the gap law of the kit's main branch for the white right half `CQ01Empty`. It is open; for the class
+with no law of the free bits it is false ([GapSlope](Rule30Open/PeriodTwo/GapSlope.md)).
 
 **Stripe.** The alternating background. With white and the kit's ether it is one of the three kinds of background
 under whose edge the column was eventually periodic, among the rows white on the right with a period word of up to 9
@@ -158,7 +203,9 @@ of a background a wall ([FarWalls](Rule30Open/Columns/FarWalls.md),
 
 **White phase, white step.** A white phase of a block $b$ is a phase $q$ with $b_q = 0$
 ([ReadingWords](Rule30Open/Columns/ReadingWords.md)). Beside an alternating center that is black at the even steps, the
-white steps are the odd times ([ChannelLanguage](Rule30Open/PeriodTwo/ChannelLanguage.md)).
+white steps are the odd times ([ChannelLanguage](Rule30Open/PeriodTwo/ChannelLanguage.md)). The first and second white
+steps of a period are the steps at the first and second white phases of the block; beside $001$ they are the steps of
+phases 0 and 1 ([ThreeRuns](Rule30Open/Columns/ThreeRuns.md), [PhaseZero001](Rule30Open/Columns/PhaseZero001.md)).
 
 **Window.** The $W$ cells right of a column that repeats a block, taken at a phase of the block
 ([window locks](negative-results/columns/window-locks.md)).

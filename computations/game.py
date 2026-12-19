@@ -312,8 +312,8 @@ def kit_blocks(max_period: int) -> dict[str, str]:
     (`Rule30BlackRuns.not_eventuallyPeriodic_of_long_one_runs`, the constant blocks included), a padded word of
     `Rule30PaddedWords`: 0^q 1 with q >= 9, 0^r 11 with r >= 8, or 0^q 10111 with q >= 9, a white-padding certificate
     family (`PADDING_FAMILIES`), or Theorem B' (`BLACK_RUN_BLOCKS`). The kit's other families, its tails of at most
-    six cells after at least 69 white cells, its suffix families and its mixtures, need periods above 21. The result is
-    kept for the periods asked again; callers read it and do not change it."""
+    four, five and six cells after at least 49, 69 and 74 white cells, its suffix families and its mixtures, need
+    periods above 21. The result is kept for the periods asked again; callers read it and do not change it."""
     found = {word: "strip certificate" for word in KIT_WORDS if len(word) <= max_period}
     for period in range(1, max_period + 1):
         padded = {least_rotation("0" * (period - len(tail)) + tail)

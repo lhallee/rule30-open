@@ -22,7 +22,12 @@ holds the settings and the fixtures that several files share.
   list of entries with `monkeypatch` and checks that the text it writes is text of the module's file. The generator is
   exercised, the file is not regenerated. The gap modules work the same way: `lean_ten_gap` and `lean_gap` take a tuple
   of phases, the test generates one phase and reads every entry of the other phases from the Lean file, and
-  `test_bit_blocks` builds the last block of each module.
+  `test_bit_blocks` builds the last block of each module. `test_local_phases` reads the images and rounds of every phase
+  from BitBlocksLocal.lean, prints the checks from them with `lean_block`, checks with `reach_at` that at each phase of
+  $1\,0^8\,1\,0^{15}$ the images show one value of the left column exactly when the module gives the phase no rounds,
+  and runs `phase_parameters` only on games of 6 cells. `test_center_rung.py` runs the generator of CenterRung18 on a
+  certificate of apex 2,048 against rows stepped one at a time, and prints the level-18 module from the literals in its
+  own file instead of recomputing the cone. `test_rung_witnesses.py` checks `center_cells.c` on short columns.
 - **Small games.** Games of at most 16 cells, one or two blocks per module, short runs. The claims at 20 and 22 cells
   have a small analog that runs the same function (the natural trap of 0001111110011 at 17 cells for the walls and the
   unreached nodes) and are left to the entries' reproduce commands.
@@ -34,18 +39,18 @@ holds the settings and the fixtures that several files share.
   `game.game_moves`, `coin_lock.certificate`, `defect_potential.closed_strips`, `absorption.family_terms`,
   `absorption.kit_wall`, `locks.back_table`, `locks.locked_nodes`, `locks.mixed_nodes`, `game.bad_pairs`,
   `period_three.trap_keys`, `tail_census.closed_strips`, `lock_certificate.jen_sets`, `lock_chain.t001_states`,
-  `wall_segments.necklaces` and `sheaf_sections.linear_limit` keep their results for the arguments asked again, as
-  read-only arrays or tuples (a caller that may change a list gets its own copy), with a cap on count and bytes where
-  the results are large (`locks.KEPT_BYTES`, `lock_chain.REACHED_BYTES`); the certificates of the coin finding are
-  module-scoped fixtures, and `test_class_certificate.py` builds each certificate once and changes copies of it
-  (`dataclasses.replace`) in `test_rejects`. A module fixture in `conftest.py`, `certificate`, the core certificate of
-  0001 at width 16, serves `test_lock_certificate.py` and `test_absorption.py`. Two session fixtures in `conftest.py`
-  serve several files: `center_rows`,
-  the first 65,536 digits of the center column and the rows at 16,384, 32,768 and 49,152 steps, stepped one row at a
-  time (for `test_long_window`, `test_wide_window` and the long window of `test_lean_statements.py`), and
-  `deep_diagonals`, the stream of `settled_slope` to depth 10,000 over 15,600 steps (for `test_settled_slope.py`,
-  `test_front_walker.py`, `test_onset_heuristics.py` and `test_settled_words.py`). No test calls
-  `lock_chain.block_traps` (about 570 s for its 1,648 traps) or builds every trap.
+  `wall_segments.necklaces`, `sheaf_sections.linear_limit`, `skeleton_onset.cones` and `narrow_traps.n111` keep their
+  results for the arguments asked again, as read-only arrays or tuples (a caller that may change a list gets its own
+  copy), with a cap on count and bytes where the results are large (`locks.KEPT_BYTES`, `lock_chain.REACHED_BYTES`); the
+  certificates of the coin finding are module-scoped fixtures, and `test_class_certificate.py` builds each certificate
+  once and changes copies of it (`dataclasses.replace`) in `test_rejects`. A module fixture in `conftest.py`,
+  `certificate`, the core certificate of 0001 at width 16, serves `test_lock_certificate.py` and `test_absorption.py`.
+  Two session fixtures in `conftest.py` serve several files: `center_rows`, the first 65,536 digits of the center column
+  and the rows at 16,384, 32,768 and 49,152 steps, stepped one row at a time (for `test_long_window`, `test_wide_window`
+  and the long window of `test_lean_statements.py`), and `deep_diagonals`, the stream of `settled_slope` to depth 10,000
+  over 15,600 steps (for `test_settled_slope.py`, `test_front_walker.py`, `test_onset_heuristics.py` and
+  `test_settled_words.py`). No test calls `lock_chain.block_traps` (about 570 s for its 1,648 traps) or builds every
+  trap.
 - **Reverse search and vectorized stepping.** `locks.back_closure` runs a breadth-first search on the reversed graph
   (`locks.reverse_graph`), `locks.back_search` sorts a small frontier instead of scanning the game, and
   `locks.predecessors` reads 11 cells at a time from a table. `locks.locked_search` skips the second search of a phase
@@ -128,8 +133,11 @@ them (the command is in `computations/README.md`):
 
 ## Measured
 
-On Linux, with the `topology` and `sat` extras and a C compiler installed, `python -m pytest` collected 859 tests in
-one file per module and all of them passed, on November 14, 2026. The timings in this section were measured earlier,
+On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 962 tests in one
+file per module on December 19, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 960 passed.
+Serially, on a machine with four cores shared with other jobs, at load averages of 4 to 6, a run took 51 to 65 s of wall
+time, and one of 53.6 s took 52.8 s of processor time. The timings in the rest of this section, except in its last
+paragraph, were measured earlier,
 when the tests of the computations were one file, `test_computations.py`. With 824 tests, in an environment without
 `pysat` and `ripser`, where the 2 tests that need them were skipped, the suite took 47 s of wall time. Serially on an
 idle machine with four cores the 737 tests it had before took about 38 s of wall time. With 647 tests, on one core of a
@@ -160,6 +168,13 @@ a tenth of its time; and `long_window.simulate` on shifted rows in place of its 
 44 s would take smaller samples in the tests of 0.4 s and more, or running the suite on worker processes with
 pytest-xdist, which this file's rule of no worker processes excludes.
 
-The tests of other collaborators in this folder count toward the limit like the others; among them no test takes over
-0.5 s apart from `test_class_blocks_wide.py::test_certificate_checks` (0.5 to 0.7 s), on some runs `test_no_k_tails.py`
-and `test_ether_descent.py` (about 0.5 s), and the setup of the shared fixture `deep_diagonals` (0.4 to 0.6 s).
+Every test in this folder counts toward the limit. In one of the runs of December 19, of 53 s at a load average of about
+4.5, these calls took over 0.5 s, in seconds: `test_column_curves.py::test_radius_one_criterion` 0.98,
+`test_edge_tree.py::test_whole_trees_against_python` 0.96, `test_block_algebra.py::test_simple_divisors_separate_rule90`
+0.87, `test_catalog.py::test_repository` 0.85, `test_entry001.py::test_census_against_quoted_counts` 0.84,
+`test_column_curves.py::test_radius_two_criterion` 0.76, `test_edge_tree.py::test_levels_on_several_limbs` 0.76,
+`test_column_curves.py::test_certificates` 0.73, `test_lock_word.py::test_lock_avoid_growth` 0.72,
+`test_local_phases.py::test_phase_parameters` 0.71, `test_coin_lock.py::test_period_rate` 0.69,
+`test_source_energy.py::test_cyclotomic_and_gauss_periods` 0.62, `test_gap_mass.py::test_tree_counts` 0.60 and
+`test_game.py::test_game_survey` 0.55. The setups of the shared fixtures `deep_diagonals` and `center_rows` took 0.36
+and 0.32 s.

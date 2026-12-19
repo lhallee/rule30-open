@@ -35,7 +35,8 @@ every correlation that three values or sets of windows forget.
   seven 1s or of at least nine 0s.
 - **The game excludes all of them.** [The finite game](../../Rule30Open/Columns/FiniteGame.md) excludes each of the 21
   at width 6, and the kit excludes seven of them, by strip certificates and one padded word. Up to period 16 the forcing
-  words of length 20 exclude 91 blocks, the game 197 ([the game blocks](../../findings/columns/game-blocks.md)).
+  words of length 20 exclude 91 blocks, and the game at up to 14 cells excludes 197 ([the game
+  blocks](../../findings/columns/game-blocks.md)).
 
 **What it means.** A forcing word fixes the cell beside the column against every start, including starts that a right
 half which has run beside the repeating column for a long time can no longer reach. The game's recurrent components

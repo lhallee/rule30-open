@@ -83,7 +83,7 @@ out for 1,000,000 steps, as about one run in nine would at the rate above; under
 steps 91,086 from phase 7, 169,098 from phase 2 and 659,740 from phase 4, and the run from phase 8 stays out. In Lean,
 [NineWhite](NineWhite.md) carries these entries, all but the one at step 659,740, to every right half white on enough
 cells, from 91,129 to 201,172. So entry for every finite half has partial support. Entry under $001$ into the kit's
-`t001` is faster: about 91% of the halves of up to ten cells by step 50,000 ([the census for
+`t001` is faster: in each phase about 90% of the halves of up to 20 cells by step 50,000 ([the census for
 001](../../findings/columns/t001-census.md)). The other 34 blocks of period 9 have no trap found. Entry for every finite
 right half stays open, as for the kit's traps.
 

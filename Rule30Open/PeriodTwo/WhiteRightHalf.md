@@ -60,7 +60,7 @@ are never 13 or more apart, which settles the milestone for every configuration 
 `white_literals` in [computations/coupled.py](../../computations/coupled.py) computes the two literals and agrees with
 `psi` there, which rebuilds the row beside the alternating center instead of the white wall. Up to depth 32,768 the
 longest white run of `Psi empty` is 12, first at depth 16,529; [the white-right-half
-finding](../../findings/period-two/white-right-half.md) follows it to depth $2^{20}$, where the longest run is 20. The
+finding](../../findings/period-two/white-right-half.md) follows it to depth $2^{24}$, where the longest run is 24. The
 module builds in about 40 seconds with a peak below 2 GB; depth 65,536 would need the computation in chunks.
 
 ## What it covers

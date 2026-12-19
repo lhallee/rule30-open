@@ -11,18 +11,27 @@ left half can outlast its own width against R.
 
 `empty` computes Psi of the empty right half for the alternating center, whose black cells the kit's open milestone
 `CQ01Empty` asks to be infinitely many, and for the three period-four words, where it is eventually periodic. `all` does
-the alternating center for every right half of at most `--cells` cells.
+the alternating center for every right half of at most `--cells` cells. `deep` computes Psi of the empty right half for
+the alternating center with the C program `coupled_psi.c`, which steps the driven right half and then rebuilds the left
+half column by column on 64-bit words cut to the light cone, and compares its white runs with those of a fair coin.
 
     python -m computations.coupled empty --depth 1048576   # about 2.5 min
     python -m computations.coupled all --cells 14 --depth 4096   # about 2 min
+    python -m computations.coupled deep --depth 16777216   # about 30 min on one core
 """
 
 from __future__ import annotations
 
 import argparse
+import math
+import subprocess
 import sys
+import tempfile
 import time
+import numpy as np
 
+from functools import cache
+from pathlib import Path
 from tqdm.auto import tqdm
 
 from computations.absorption import ETHER
@@ -121,9 +130,93 @@ def ether_after(word: str, max_steps: int = 32) -> int | None:
     return None
 
 
+@cache
+def _psi_program() -> Path:
+    """computations/coupled_psi.c, compiled once and kept for later processes (`c_programs.compiled`)."""
+    from computations.c_programs import compiled
+    return compiled("coupled_psi", ("-O3", "-march=native", "-w"))
+
+
+def deep_empty(depth: int, progress: bool = False) -> tuple[np.ndarray, np.ndarray]:
+    """Column -1 of the row that keeps the center alternating 1, 0, 1, ... against the white right half at the times
+    0 .. depth - 1, and Psi(empty) at the depths 0 .. depth (depth 0 is the wall, white), as arrays of 0 and 1, computed
+    by `coupled_psi.c`. With `progress`, a bar over each of its two loops goes to stderr."""
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder) / "psi.bin"
+        command = [str(_psi_program()), str(depth), str(out)]
+        proc = subprocess.Popen(command, stdout=subprocess.PIPE, text=True)
+        assert proc.stdout is not None
+        bars = {name: tqdm(total=depth, desc=desc, file=sys.stderr, disable=not progress, leave=False)
+                for name, desc in (("right", "right half"), ("side", "sideways"))}
+        for line in proc.stdout:
+            name, _, step = line.partition(" ")
+            if name in bars:
+                bars[name].update(int(step) - bars[name].n)
+        for bar in bars.values():
+            bar.close()
+        if proc.wait() != 0:
+            raise subprocess.CalledProcessError(proc.returncode, command)
+        raw = np.fromfile(out, dtype=np.uint8)  # (ceil(depth / 8) + ceil((depth + 1) / 8),)
+    head = (depth + 7) // 8
+    y = np.unpackbits(raw[:head], bitorder="little")[:depth]  # (depth,)
+    row = np.unpackbits(raw[head:], bitorder="little")[:depth + 1]  # (depth + 1,)
+    return y, row
+
+
+def run_lengths(row: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The white runs of a row read from depth 1 outward that end in a black cell: their lengths and their first
+    depths, in order. `row[d]` is the cell at depth d, and `row[0]`, the wall, is not read."""
+    # row: (depth + 1,)
+    blacks = np.flatnonzero(row[1:]) + 1  # (b,), the black depths
+    lengths = np.diff(blacks, prepend=0) - 1  # (b,), the white run that ends at each black depth
+    return lengths, blacks - lengths  # (b,), (b,)
+
+
+def record_runs(lengths: np.ndarray, starts: np.ndarray) -> list[tuple[int, int]]:
+    """The runs longer than every run before them, as (length, first depth), as `white_runs` gives them."""
+    # lengths, starts: (b,)
+    before = np.concatenate(([-1], np.maximum.accumulate(lengths)[:-1]))  # (b,), the longest run before each run
+    return [(int(lengths[i]), int(starts[i])) for i in np.flatnonzero(lengths > before)]
+
+
+def coin_counts(lengths: np.ndarray) -> list[tuple[int, int, float, float]]:
+    """For each length L up to the longest run, (L, the runs of length L, the count nb 2^-(L + 1) that a fair coin
+    gives over the same number nb of runs, and the z-score of the difference with the binomial deviation)."""
+    # lengths: (b,)
+    counts = np.bincount(lengths)  # (longest + 1,)
+    table = []
+    for length, count in enumerate(counts.tolist()):
+        p = 2.0 ** -(length + 1)
+        expected = len(lengths) * p
+        table.append((length, count, expected, (count - expected) / math.sqrt(expected * (1 - p))))
+    return table
+
+
+def report_deep(depth: int, progress: bool = False) -> None:
+    """Print the black cells, the record white runs and the comparison with a fair coin of Psi(empty) to `depth`."""
+    _, row = deep_empty(depth, progress)
+    lengths, starts = run_lengths(row)
+    last = int(starts[-1] + lengths[-1])
+    black = len(lengths)
+    print(f"01 phase 1 (the center 1, 0, 1, ...): {black:,} black cells at depths 1 to {depth:,} (density "
+          f"{black / last:.5f} up to the last), the last at {last:,}; record white runs (length, first depth): "
+          f"{record_runs(lengths, starts)}")
+    long_runs = [(int(lengths[i]), int(starts[i])) for i in np.flatnonzero(lengths >= 20)]
+    print(f"white runs of length at least 20 (length, first depth): {long_runs}")
+    table = coin_counts(lengths)
+    worst = max(table[:19], key=lambda entry: abs(entry[3]))
+    print(f"runs of each length L against a fair coin over {black:,} runs: |z| is largest at L = {worst[0]} among "
+          f"L <= 18, z = {worst[3]:.2f}")
+    print("runs of length at least L, observed and the fair coin's nb 2^-L: "
+          + ", ".join(f"{L}: {int((lengths >= L).sum())} and {black * 2.0 ** -L:.2f}" for L in range(16, len(table))))
+    longest = int(lengths.max())
+    print(f"so up to depth {last:,} every black cell is followed by another within {longest + 1} depths, and some "
+          f"black cell is not followed by another within {longest}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("mode", choices=["empty", "all"])
+    parser.add_argument("mode", choices=["empty", "all", "deep"])
     parser.add_argument("--depth", type=int, default=65536, help="depths of Psi computed")
     parser.add_argument("--cells", type=int, default=8, help="all: every right half of up to this many cells")
     args = parser.parse_args()
@@ -143,6 +236,8 @@ def main() -> None:
                 runs = white_runs(row, args.depth)
                 print(f"{word} phase {phase}: {row.bit_count()} black cells at depths 1 to {args.depth}, the last at "
                       f"{row.bit_length()}; record white runs (length, first depth): {runs}")
+    elif args.mode == "deep":
+        report_deep(args.depth, progress=True)
     else:
         for phase in range(2):
             longest, last = (0, 0), args.depth

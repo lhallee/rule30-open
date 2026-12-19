@@ -112,7 +112,7 @@ few hundred to a few thousand cells, and then leaves it; 15 is also the spatial 
 temporal period 7 ([space-time backgrounds](space-time-backgrounds.md)), though the census does not check that the
 stretches are such backgrounds. A repeating stretch at depth 1,024 is therefore no evidence of a trap.
 
-For $001$ no case locks, although every right half of at most ten cells enters the kit's trap `t001` ([the t001
+For $001$ no case locks, although every right half of at most 20 cells enters the kit's trap `t001` ([the t001
 census](t001-census.md)) and the white one is excluded in Lean ([EmptyRight](../../Rule30Open/Columns/EmptyRight.md)):
 in `t001` what repeats is column 1 at the center's white times, which need not make $\Psi$ repeat, and
 $\Psi_{001}(\emptyset)$ shows no repetition to depth 32,768 either.

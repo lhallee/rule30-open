@@ -17,8 +17,8 @@ periodic in the end. [GameBlocks](GameBlocks.md) and [GameBlocksLong](GameBlocks
 by node; seven blocks of period at most 16 were left out, because at widths 12 to 14, with 65,536 to 262,144 nodes,
 their certificates would add megabytes of hexadecimal. Here the kernel decides the question from the block alone. A set
 of nodes is one number with one bit per node, and one step of the game acts on all of them at once through masked
-shifts. The seven blocks are excluded this way, so each of the 197 blocks of period at most 16 that the game excludes is
-excluded in Lean, here or in the kit.
+shifts. The seven blocks are excluded this way, so each of the 197 blocks of period at most 16 that the game excludes at
+up to 14 cells is excluded in Lean, here or in the kit.
 
 ## Statement
 

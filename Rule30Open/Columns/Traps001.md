@@ -90,13 +90,13 @@ cells, 240 have one and none has $001$ (`--scan001-wider`).
 ## What it means
 
 The kit's route for $001$ needs more than one trap, and more than three. Small halves enter `t001`: every one of at most
-ten cells, from each phase ([the census for 001](../../findings/columns/t001-census.md)), at the rate a fair coin beyond
-the trap predicts, so none of them starts in another trap; the test of reach for `t001` passes in every game up to 26
-cells ([reach of the kit's conjectures](../../findings/columns/kit-absorption-reach.md)), games too narrow to hold any
-of the other three. Entry into one of the four traps is open, and a fifth trap apart from all four would refute it in
-turn; the chains of the seeds tried hold none. Entry into some trap of $001$, which no further trap can refute, is the
-statement this route can rest on, and the weaker `Lock` that the kit's pull request #65 proposes follows from it ([the
-kit's pull requests](../../literature/kit-pull-requests.md)).
+20 cells, from each phase ([the census for 001](../../findings/columns/t001-census.md)), at about the pace that, by a
+heuristic, a fair coin beyond the trap gives, so none of them starts in another trap; the test of reach for `t001`
+passes in every game up to 26 cells ([reach of the kit's conjectures](../../findings/columns/kit-absorption-reach.md)),
+games too narrow to hold any of the other three. Entry into one of the four traps is open, and a fifth trap apart from
+all four would refute it in turn; the chains of the seeds tried hold none. Entry into some trap of $001$, which no
+further trap can refute, is the statement this route can rest on, and the weaker `Lock` that the kit's pull request #65
+proposes follows from it ([the kit's pull requests](../../literature/kit-pull-requests.md)).
 
 ## Relation to the kit
 

@@ -1,13 +1,13 @@
 ---
-title: The finite game excludes 434 of the 99,858 blocks of period 21
+title: The finite game at up to 14 cells excludes 434 of the 99,858 blocks of period 21
 category: columns
 problems: [1]
 status: computed
 formalization: partial
-evidence: [computations/game.py, computations/bit_game.py, computations/wall_segments.py]
+evidence: [computations/game.py, computations/bit_game.py, computations/wall_segments.py, computations/local_phases.py]
 ---
 
-# The finite game excludes 434 of the 99,858 blocks of period 21
+# The finite game at up to 14 cells excludes 434 of the 99,858 blocks of period 21
 
 [The finite game](../../Rule30Open/Columns/FiniteGame.md), run on every primitive block of period 21 at widths 6, 10 and
 14 in turn, excludes 434 of the 99,858 blocks as the eventual period of any column of any row with a leftmost 1. The kit
@@ -29,6 +29,11 @@ phase ([BitPhases21](../../Rule30Open/Columns/BitPhases21.md)).
   9, 14 need 10, 20 need 11, 14 need 12, 15 need 13 and 20 need 14.
 - **The bit check.** `criterion` in [computations/bit_game.py](../../computations/bit_game.py) decides each of the 303
   at its least width, with at most 198 images, 3 rounds and closures of 123 steps.
+- **Beyond 14 cells.** The survey stops at 14 cells, and the game excludes more blocks at more cells. At 16 cells it
+  excludes $000000000000000100001$, that is $1\,0^4\,1\,0^{15}$, which it leaves open at 15 cells (2 pairs of a
+  component and a phase still show both values of the left column), and
+  [BitBlocksLocal](../../Rule30Open/Columns/BitBlocksLocal.md) excludes it in Lean. The other blocks of period 21 that
+  the game first excludes at 15 or 16 cells are not listed.
 - **Runs.** As at periods 17 to 20 ([the game blocks of period 19 and 20](game-blocks-20.md)), every excluded block has
   a run of at least six equal values. The least are $000000101110011111011$, $000000101111100111011$,
   $000000101111100111111$, $000000101111110000011$, $000000101111110110011$ and $000001011100111111011$.
@@ -41,9 +46,9 @@ phase ([BitPhases21](../../Rule30Open/Columns/BitPhases21.md)).
 ## What it means
 
 The share of blocks the game excludes keeps falling with the period: 0.79% at period 19, 0.56% at period 20 and 0.43% at
-period 21. Every exclusion still rests on a run of six or more equal values. With these, the game excludes 1,400 blocks
-of period at most 21, every one of them excluded in Lean, by the kit or here, and the share it reaches shrinks with each
-period, as [the game blocks of period 19 and 20](game-blocks-20.md) found.
+period 21. Every exclusion still rests on a run of six or more equal values. With these, the game at up to 14 cells
+excludes 1,400 blocks of period at most 21, every one of them excluded in Lean, by the kit or here, and the share it
+reaches shrinks with each period, as [the game blocks of period 19 and 20](game-blocks-20.md) found.
 
 ## Reproduce
 
@@ -56,3 +61,5 @@ The first takes about 96 minutes with three processes and prints the 434 blocks 
 each; `kit_blocks(21)`, `wall_segments.in_set_family`, `game.least_width` and `bit_game.criterion` give the other
 columns and the parameters of the Lean checks. The second prints the phase checks of
 [BitPhases21](../../Rule30Open/Columns/BitPhases21.md), in about two and a half minutes.
+`python -m computations.local_phases` prints, in about 45 seconds, the least width of $1\,0^4\,1\,0^{15}$ and its
+pairs at 15 cells.

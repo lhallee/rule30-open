@@ -18,11 +18,11 @@ and in any rotation (`center_not_blocks21Wide`); `not_eventually_blocks21Wide` s
 
 ## Statement
 
-Of the 99,858 primitive blocks of period 21, [the finite game](FiniteGame.md) excludes 434 ([the game blocks of period
-21](../../findings/columns/game-blocks-21.md)). The kit excludes 20 of them, WallSets 111 more, and 303 are new. Of the
-new ones, 268 need a width of at most 12 and 35 need 13 or 14 cells, which [BitPhases21](BitPhases21.md) checks one
-phase at a time. This module checks the 62 that need 9 to 12 cells: 14 at width 9, 14 at 10, 20 at 11, 14 at 12;
-[BitBlocks21](BitBlocks21.md) and [BitBlocks21Mid](BitBlocks21Mid.md) hold the others of width at most 12.
+Of the 99,858 primitive blocks of period 21, [the finite game](FiniteGame.md) at up to 14 cells excludes 434 ([the game
+blocks of period 21](../../findings/columns/game-blocks-21.md)). The kit excludes 20 of them, WallSets 111 more, and 303
+are new. Of the new ones, 268 need a width of at most 12 and 35 need 13 or 14 cells, which [BitPhases21](BitPhases21.md)
+checks one phase at a time. This module checks the 62 that need 9 to 12 cells: 14 at width 9, 14 at 10, 20 at 11, 14 at
+12; [BitBlocks21](BitBlocks21.md) and [BitBlocks21Mid](BitBlocks21Mid.md) hold the others of width at most 12.
 
 ## Argument
 

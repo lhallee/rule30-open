@@ -4,7 +4,7 @@ category: complexity
 problems: [3, 1]
 status: negative
 kind: barrier
-evidence: [computations/restricted_models.py, tests/test_restricted_models.py]
+evidence: [computations/restricted_models.py, tests/test_restricted_models.py, computations/rung_witnesses.py, tests/test_rung_witnesses.py]
 ---
 
 # Restricted models give the center cell no new lower bound for every n; past reading the digits they imply Problem 1, and spacetime bounds hold for Rule 90
@@ -36,8 +36,8 @@ crossing sequences. For one tape the rungs are, for every machine that computes 
 
 | Lower bound on the time $T(n)$ | Relation to the problems | Status |
 |---|---|---|
-| $T$ unbounded | equivalent to: $c$ has no eventual period that is a power of two; implied by Problem 1 | open; for $k \le 13$ the kit proves $T > k$ infinitely often, the period $2^k$ from $2^{k-1}$ is excluded in Lean here for $k \le 17$, computed here for $k \le 20$ |
-| $T(n) \ge \lfloor \log_2 n \rfloor + 2$ for every $n \ge 1$ | implies the first rung; not a consequence of Problems 1 and 2 | open; the kit proves it for $n < 16$, computed here for $n < 2^{16}$ |
+| $T$ unbounded | equivalent to: $c$ has no eventual period that is a power of two; implied by Problem 1 | open; for $k \le 13$ the kit proves $T > k$ infinitely often, the period $2^k$ from $2^{k-1}$ is excluded in Lean here for $k \le 18$, computed here for $k \le 23$ |
+| $T(n) \ge \lfloor \log_2 n \rfloor + 2$ for every $n \ge 1$ | implies the first rung; not a consequence of Problems 1 and 2 | open; the kit proves it for $n < 16$, computed here for $n < 2^{19}$ |
 | $T(n) - \ell(n)$ unbounded | implies Problem 1 (the lemma) | open |
 | $T$ not $o(\ell \log \ell)$ | equivalent to: $c$ is not 2-automatic (the kit's `OneTapeRegular`, `OneTapeGap`) | open |
 | $T(n) \ge C n$ infinitely often, every $C$ | the kit's `Problem3` | open |
@@ -50,39 +50,43 @@ $2^{k-1}$ on (`period_of_eventually_time_le`), and time at most $k$ on the $2^k$
 does the same (`period_of_canon_window_time_le`). The converse is the lemma's power-of-two case. So unbounded time is
 equivalent to excluding eventual periods $2^a$, and for each $k$ it needs one pair $m \ge 2^{k-1}$ with
 $c(m) \ne c(m + 2^k)$: a finite check, with a transient fixed in advance, unlike Problem 1. The least such $m$, for
-$k = 1, \dots, 20$, is $2^{k-1}$ plus
+$k = 1, \dots, 23$, is $2^{k-1}$ plus
 
-| $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| offset | 1 | 1 | 0 | 1 | 5 | 0 | 4 | 0 | 0 | 3 | 2 | 4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| offset | 1 | 1 | 0 | 1 | 5 | 0 | 4 | 0 | 0 | 3 | 2 | 4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 3 | 3 |
 
-so for every $k \le 20$ every machine computing $c$ takes more than $k$ steps on some input of the window and on
+so for every $k \le 23$ every machine computing $c$ takes more than $k$ steps on some input of the window and on
 infinitely many inputs (the kit's own bound stops at $k = 13$, from `Rule30FactorWindow`). For $k \le 17$ the rung is in
 Lean: the window bound $T + P \ge 262{,}125$ of [WideWindow](../../Rule30Open/Columns/WideWindow.md) excludes the period
 $2^k$ from $2^{k-1}$, since $3 \cdot 2^{16} < 262{,}125$ (`center_rung_le_seventeen` in
 [BinomialDuality](../../Rule30Open/Complexity/BinomialDuality.md)), so every machine computing $c$ takes more than $k$
-steps on some input of every window of $2^k$ inputs above $2^{k-1}$, hence on infinitely many inputs, for $k \le 17$,
-in Lean (`center_window_time_le_seventeen` of [PairReading](../../Rule30Open/Complexity/PairReading.md), which proves
-the locality behind the kit's `period_of_eventually_time_le` again at the pinned commit). The same offsets are the
-least witnesses of the dual statement for the
-binomial transform $\gamma(n) = \sum_{t \subseteq n} c(t) \bmod 2$, that $\gamma$ is not $2^{k-1}$-periodic from
-$2^k$, at every $k$ (Lean, the same entry). The offsets show no pattern (a heuristic reading, not a
-test): the first pair already differs for 9 of the 20 values of $k$, about half as for a random sequence, and no offset exceeds 5.
-For all $k$ this is the statement that $c$ has no eventual period $2^a$, which Problem 1 implies and nothing here
-proves. For two columns read as one sequence, $g(2t) = \mathrm{cell}(t, j)$ and $g(2t + 1) = \mathrm{cell}(t, k)$ with
-$j \ne k$, and for every single column but at most one, Jen's theorem gives the rung at every $k$ and on every window
-of $2^k$ inputs above $2^{k-1}$, in Lean ([PairReading](../../Rule30Open/Complexity/PairReading.md)).
+steps on some input of every window of $2^k$ inputs above $2^{k-1}$, hence on infinitely many inputs, for $k \le 17$, in
+Lean (`center_window_time_le_seventeen` of [PairReading](../../Rule30Open/Complexity/PairReading.md), which proves the
+locality behind the kit's `period_of_eventually_time_le` again at the pinned commit). At $k = 18$ the kernel computes
+the witness pair, $c(131{,}072) = 0$ and $c(393{,}216) = 1$, from the past light cone of the second cell, so the rung
+and the window bound hold in Lean for $k \le 18$ (`center_rung_le_eighteen`, `center_window_time_le_eighteen` of
+[CenterRung18](../../Rule30Open/Complexity/CenterRung18.md)). The same offsets are the least witnesses of the dual
+statement for the binomial transform $\gamma(n) = \sum_{t \subseteq n} c(t) \bmod 2$, that $\gamma$ is not
+$2^{k-1}$-periodic from $2^k$, at every $k$ (Lean, the same entry). The offsets show no pattern (a heuristic reading,
+not a test): the first pair already differs for 10 of the 23 values of $k$, about half as for a random sequence, and no
+offset exceeds 5. For all $k$ this is the statement that $c$ has no eventual period $2^a$, which Problem 1 implies and
+nothing here proves. For two columns read as one sequence, $g(2t) = \mathrm{cell}(t, j)$ and
+$g(2t + 1) = \mathrm{cell}(t, k)$ with $j \ne k$, and for every single column but at most one, Jen's theorem gives the
+rung at every $k$ and on every window of $2^k$ inputs above $2^{k-1}$, in Lean
+([PairReading](../../Rule30Open/Complexity/PairReading.md)).
 
 *Second rung.* The kit's `computes_const_on_dyadic_ray` makes $c$ constant on the ray
 $\{m \ge 2^{k-1} : m \equiv n \pmod{2^k}\}$ when a machine halts within $k$ steps on one input $n \ge 2^{k-1}$ of it. So
 if every ray modulo $2^k$ has both colors, every machine takes at least $k + 1$ steps on every $n \ge 2^{k-1}$, and if
 this holds for every $k \le K$, then $T(n) \ge \lfloor \log_2 n \rfloor + 2$ for every $n < 2^K$: the machine reads
-every digit and one more cell. In the first $3 \cdot 2^{19} + 64$ cells every ray has both colors for every
-$k \le 16$ (the deepest first change is at ray element 17, for $k = 15$), so every machine takes at least
-$\lfloor \log_2 n \rfloor + 2$ steps on every $n < 2^{16}$ and at least 17 steps on every $n \ge 2^{15}$; beyond $k = 16$
-the data hold too few elements of each ray (at $k = 17$, 130,955 of the 131,072 rays change color within them). For every $n$ the
-statement says that $c$ is constant on no progression $\{n + i\,2^{\ell(n)} : i \ge 0\}$. It is not a consequence of
-Problems 1 and 2: a sequence with density $1/2$ and no eventual period can still be constant on such a progression.
+every digit and one more cell. In the first $3 \cdot 2^{22} + 64$ cells every ray has both colors for every $k \le 19$
+(the deepest first change is at ray element 22, for $k = 18$), so every machine takes at least
+$\lfloor \log_2 n \rfloor + 2$ steps on every $n < 2^{19}$ and at least 20 steps on every $n \ge 2^{18}$; beyond
+$k = 19$ the data hold too few elements of each ray (at $k = 20$, 1,047,549 of the 1,048,576 rays change color within
+them). For every $n$ the statement says that $c$ is constant on no progression $\{n + i\,2^{\ell(n)} : i \ge 0\}$. It is
+not a consequence of Problems 1 and 2: a sequence with density $1/2$ and no eventual period can still be constant on
+such a progression.
 
 ## 2. Models confined to the spacetime diagram
 
@@ -160,9 +164,14 @@ in which periodicity of $c$ would not help.
 
 ```bash
 python -m computations.restricted_models --max-w 150 --right-max 300 --max-cert 64 --max-lazy 800 --max-k 20
+python -m computations.rung_witnesses --max-k 23
 ```
 
-It takes about ten minutes, nearly all of it to compute the first $3 \cdot 2^{19} + 64$ cells of $c$; with the default
-`--max-k 16` it takes seconds. `tests/test_restricted_models.py` checks the strip evolution against a cell-by-cell
-evolution from the rule number, Theorem 1 for $w < 30$, the certificate minima against exhaustive searches, the Rule 90
-closure for minimality, and the dyadic offsets and ray counts against direct scans.
+The first takes about ten minutes, nearly all of it to compute the first $3 \cdot 2^{19} + 64$ cells of $c$; with the
+default `--max-k 16` it takes seconds. The second gives the offsets for $k \le 23$, on both sides of the binomial
+transform, and the rays of the second rung from the first $3 \cdot 2^{22} + 64$ cells, which
+`computations/center_cells.c` computes in about 20 minutes; `tests/test_rung_witnesses.py` checks that program against
+rows stepped one at a time, and its offsets and ray counts against direct scans of short columns.
+`tests/test_restricted_models.py` checks the strip evolution against a cell-by-cell evolution from the rule number,
+Theorem 1 for $w < 30$, the certificate minima against exhaustive searches, the Rule 90 closure for minimality, and the
+dyadic offsets and ray counts against direct scans.

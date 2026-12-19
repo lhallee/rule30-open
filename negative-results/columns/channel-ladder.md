@@ -4,7 +4,7 @@ category: columns
 problems: [1]
 status: negative
 kind: no-signal
-evidence: [computations/channel_ladder.py]
+evidence: [computations/channel_ladder.py, computations/skeleton_ladder.py]
 ---
 
 # The exact channel from a free column into column 1 keeps positive entropy at every width up to 30 beside the three words of period four
@@ -27,7 +27,9 @@ $0001$ it does not fire: the fall over two cells is 0.015 at width 30, nearly co
 does not level off above growth 1. The free column makes every entropy here an upper bound for the channel beside a
 real right half, so the ladder neither excludes the words nor shows that the real channel has positive entropy; a
 straight-line extrapolation (a heuristic) would bring $0001$ to entropy 0 near width 60, where the limit set would
-hold some $10^{11}$ windows per phase.
+hold some $10^{11}$ windows per phase. For $0001$ the class test alone, computed in C, still fails at every width up to
+35, and holding column 1 to the skeleton of [SkeletonLock](../../Rule30Open/Columns/SkeletonLock.md) leaves the failing
+component whole (the section on the skeleton below).
 
 ## The ladder
 
@@ -123,6 +125,33 @@ words.
   component that fails the class test with growth 1.09207 per period, 0.127 bit per white step, the same at each
   width; the channel as a whole has 0.185 bit at width 18 and 0.137 at 22.
 
+## Column 1 in the skeleton, to width 35 for $0001$
+
+Beside $0001$, a right half whose column 1 shows one block $0011$ keeps column 1 in the skeleton from then on: it reads
+$0\,b\,1\,1$ on every block, with one free bit $b$ and no two $b = 1$ in a row
+([SkeletonLock](../../Rule30Open/Columns/SkeletonLock.md)). Every such half plays the window game with column 1 in the
+skeleton language (white at phase 0, black at phases 2 and 3), so holding the game to that language removes only plays
+that no such half makes, and the class test might pass on what is left. It does not. `skeleton_ladder` computes the
+same ladder in C, widened by the prefix lemma, with the components and the class test of `classes`:
+
+- Without a limit on column 1 it gives the same limit sets and components as `channel_ladder` at every width from 10 to
+  30 (the size at each phase, and each component with its cyclic period, its class test and whether it is terminal), and
+  it carries the ladder to 35 cells in 4 to 7 minutes and 2.4 GB. At every width from 10 to 35 exactly one component
+  fails the class test, with 264,663 windows at width 25, 398,980 at 26, 1,938,448 at 30 and 13,400,906 at 35, where the
+  limit set holds 48,435,451. Every window of that component is in the skeleton language.
+- With column 1 in the skeleton language, from all windows of 5 cells, the set at every width from 5 to 35 has exactly
+  one component that fails the class test, of cyclic period 4, and from width 10 on it is the component above, whole.
+  At width 35 the set holds 36,944,401 windows; its other components with a move, of 1,436,899, 51,764 and 1,594
+  windows, pass the class test with cyclic period 8, are terminal, and have $b = 0$ throughout.
+- Holding column 1 to the kit's `skel0001` instead (`Rule30PeriodFourSkeleton`), or keeping a window only when both
+  of its successors are kept, gives the same set at every width from 5 to 30 (the same sizes and the same sum of
+  64-bit hashes of the windows; the tests compare the sets themselves at widths 5 to 9).
+
+So the skeleton does not change the outcome of the class test, which for $0001$ fails at every width up to 35. The
+free bit can still be asked about word by word: [periodic free bits](../../findings/columns/periodic-free-bits.md) uses
+the same game to show that, in a half whose column 1 reaches the skeleton, the free bit is eventually 0 whenever it is
+eventually periodic with a period of at most 18 blocks.
+
 ## Where it stops
 
 Each width costs about 1.5 times the last in windows and 1.3 to 1.55 times in automaton states; within 4 GB the
@@ -144,10 +173,17 @@ python -m computations.channel_ladder --block 0111 --widths 10-30           # ab
 python -m computations.channel_ladder --block 0111 --widths 16,20,24 --reads all   # column 1 at every phase
 python -m computations.channel_ladder --block 000000001011 --widths 16 --base 16  # control: the class test passes
 python -m computations.channel_ladder --block 01 --widths 18-22             # control: period two
+python -m computations.channel_ladder --block 0001 --widths 10-30 --no-entropy   # the class test alone: 30 s, 1.3 GB
+python -m computations.skeleton_ladder ladder --mode 0 --widths 10-35       # the same in C: 4 to 7 min, 2.4 GB
+python -m computations.skeleton_ladder ladder --widths 5-35 --period 12     # in the skeleton: 5 to 11 min, 2.0 GB
+python -m computations.skeleton_ladder closures --widths 5-30               # skel0001 and both closures: 1 to 2 min
 ```
 
 Each run prints the components of every width, the fall over two cells and the fit over the last six widths.
 `tests/test_channel_ladder.py` checks the widened limit sets at widths 6 to 8 against `limit_windows.limit_sets` from
 all windows, the counts of distinct reading words of 1 to 8 periods from the limit set at width 6 against a brute-force
 count, the components and the class test against `game.component_periods`, the growth at width 10 against a plain
-subset construction with dense eigenvalues, and the wall component at width 16.
+subset construction with dense eigenvalues, and the wall component at width 16. `tests/test_skeleton_ladder.py`
+checks the C program without a limit on column 1 against `channel_ladder` at widths 6 to 9 (the sets and every
+component), and with column 1 in the skeleton language or in `skel0001`, with either closure, against a greatest-set
+computation in Python from all windows at widths 5 to 9.

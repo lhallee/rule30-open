@@ -20,10 +20,10 @@ of the 220.
 
 ## Statement
 
-Of the 99,858 primitive blocks of period 21, [the finite game](FiniteGame.md) excludes 434 ([the game blocks of period
-21](../../findings/columns/game-blocks-21.md)). The kit excludes 20 of them, WallSets 111 more, and 303 are new. Of the
-new ones, 268 need a width of at most 12 and 35 need 13 or 14 cells, which [BitPhases21](BitPhases21.md) checks one
-phase at a time. This module checks the 109 that need 5 or 6 cells: 1 at width 5 and 108 at 6;
+Of the 99,858 primitive blocks of period 21, [the finite game](FiniteGame.md) at up to 14 cells excludes 434 ([the game
+blocks of period 21](../../findings/columns/game-blocks-21.md)). The kit excludes 20 of them, WallSets 111 more, and 303
+are new. Of the new ones, 268 need a width of at most 12 and 35 need 13 or 14 cells, which [BitPhases21](BitPhases21.md)
+checks one phase at a time. This module checks the 109 that need 5 or 6 cells: 1 at width 5 and 108 at 6;
 [BitBlocks21Mid](BitBlocks21Mid.md) and [BitBlocks21Wide](BitBlocks21Wide.md) hold the others of width at most 12.
 
 ## Argument

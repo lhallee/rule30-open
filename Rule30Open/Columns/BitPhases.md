@@ -20,7 +20,7 @@ excludes only at 13 or 14 cells, and that neither the kit nor [WallSets](WallSet
 period 17 and 18](../../findings/columns/game-blocks-18.md)). [BitGame](BitGame.md) checks a block in one declaration,
 and at these widths the kernel holds 2 to 12 GB for one block, or more. Here each phase of a block is its own
 declaration. With [BitPhases19](BitPhases19.md) and [BitPhases20](BitPhases20.md), every one of the 966 blocks of period
-at most 20 that the game excludes is excluded in Lean, by the kit or in this repository.
+at most 20 that the game excludes at up to 14 cells is excluded in Lean, by the kit or in this repository.
 
 ## Statement
 

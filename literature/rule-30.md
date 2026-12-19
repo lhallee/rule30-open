@@ -120,6 +120,35 @@ None of the following is refereed, and the prize site lists no winner.
   theorem](../Rule30Open/Columns/AdjacentColumns.md), `no_constant_column`), and the kit proves it for every
   configuration with a leftmost black cell (`Rule30FiniteConfigs.no_column_eventually_constant`). The same unique left
   half is the object of [the white right half](../findings/period-two/white-right-half.md) for the alternating center.
+- **Condrey (2026), repository.** [dcondrey/rule30](https://github.com/dcondrey/rule30) at commit
+  [3bf7ccf](https://github.com/dcondrey/rule30/tree/3bf7ccfb07807e80ab111d501e198134505c856f) of December 8, 2026 (code
+  under Apache-2.0, documents and data under CC BY 4.0; its citation file asks that it be cited through the paper
+  above): experiments on Rule 30 with a register of findings, `findings/rule30-findings.jsonl`, whose results are
+  reported here as its claims. Its finding `r30-w3-001-phase-zero-forcing`, a theorem marked proved, with its written
+  proof in `experiments/rule30/walls-period-3-4/RESULTS.md`, states that under a center repeating $001$ from phase 0
+  every right row, finite or not, has $x_1(3k) = 0$ and $x_1(3k + 1) = x_2(3k)$ for every $k \ge 8$, with 8 least: the
+  proof finds $x_1(24) = 0$ on all $2^{25}$ rows of cells 1 to 25 and $x_1(21) = 1$ on some, and carries the first to
+  every $k \ge 8$ by a shift in time. The same finding states that the rotations $010$ and $100$ carry the same forcing
+  at the matching phase, with the least onsets 23 and 25 in its cone files, and gives the values of column $-1$ in a
+  finite row whose center repeats $001$, which its finding `r30-tp3-001-forced-schedule`, also marked proved, derives
+  from the rule at column 0. Section 3.2 of the same results file reports, as measurements, that of the $2^{20}$ right
+  halves of at most 20 cells driven by $001$ from phase 0 and run 12,288 steps, the 140,054 that settle all settle onto
+  one word, with $x_1(3k + 1)$ repeating $0000011$, and that the share of the halves of at most 16 cells not yet settled
+  falls at a constant rate of about $6.9 \cdot 10^{-5}$ per reading from reading 2,000 to reading 6,553, which at two
+  readings in three steps is $4.6 \cdot 10^{-5}$ per step; the repository's finding
+  `r30-w3-001-census-removal-rests-on-horizon` records the second, at about $7 \cdot 10^{-5}$ per reading. *Here:*
+  [PhaseZero001](../Rule30Open/Columns/PhaseZero001.md) checks in Lean the theorem with the onsets of all three start
+  phases, for every right half, the sharpness of the bound, and the values of column $-1$ for every row whose center
+  repeats $001$. The word is the one of the kit's trap `t001` (`free_word` of
+  [computations/backward_entry.py](../computations/backward_entry.py)), and [the census for
+  001](../findings/columns/t001-census.md) finds by computation that every right half of at most 20 cells, from each
+  phase, enters `t001`, the latest at step 300,980, and that from step 3,000 to step 9,829, the steps of the readings
+  2,000 to 6,553, the halves of at most 16 cells from phase 0 enter `t001` at $4.41 \cdot 10^{-5}$ per step. What is new
+  here beyond the repository is the formalization in Lean, with the onsets and their sharpness; the right half of 25
+  cells of [SmallHalf001](../Rule30Open/Columns/SmallHalf001.md), which never enters `t001` (in Lean) and two steps on
+  is a right half of 27 cells driven from phase 0, in `trap001fifteen` from step 29 on, where $x_1(3k + 1)$ repeats
+  $00011$; and the trap `n111` of [NarrowTrap001](../Rule30Open/Columns/NarrowTrap001.md), which holds every half in
+  `trap001b`.
 - **Adler (2026).** [rule30-constant-column-lean](https://github.com/keithadler/rule30-constant-column-lean). A Lean 4
   proof, in core Lean with the standard axioms, that no nonzero configuration supported on $[-A, A]$ keeps its center
   column constant at every time $t \le A + 2$ (`no_const_column`). The README reports that a SAT search finds $A + 2$
@@ -147,6 +176,28 @@ None of the following is refereed, and the prize site lists no winner.
   are those of [linear settling](../findings/diagonals/settled-runs.md), whose computation finds onsets near $4j/3$
   and none above $\lceil 3j/2 \rceil$ for $j < 80{,}000$, in agreement with the issue's slopes; a lower bound on the
   onsets, which the issue asks, is the direction the run bounds there do not use.
+- **Skryl (2026).** [rule30](https://github.com/skryl/rule30), a Lean 4 repository in core Lean, with an interactive
+  simulator at the site rule30.computer and the book *Programming Rule 30* by Aleksey Skryl and Astra 6.3, read at
+  commit c6da3f0 of December 17, 2026; its Lean is not built here, and the repository has no license file, so none of
+  its code is copied here. Its README builds machines from initial rows of Rule 30, from a two-bit register to cyclic
+  tag systems of five and eight rules and a two-counter computer, with an external reader that keeps the queue of a
+  general cyclic tag system; it states a Lean result (`Rule30/TrackPairReadSnapshotTheorem.lean`) that gives a halting
+  equivalence for the cells and the reader together, and states that whether Rule 30 is universal remains open. Its
+  notes on the center column (`research/general/center` and `research/general/high_notes`) claim kernel-checked
+  necessary conditions on an eventual period of the center column from a single cell, most with a version for any column
+  of a row with a leftmost black cell: a period of 28 or more holds at least three 1s and one of 24 or more at least
+  three 0s (`center_three_ones` in `Rule30/CenterTwo.lean`, `center_three_zeros` in `Rule30/CenterZeros.lean`); a period
+  of at least $24 \cdot 3^k$ holds at least $k + 3$ 0s (`center_zeros`); a bound on the number of 1s in a period bounds
+  the period (`center_high_weight_bound`), so a bound on either count leaves finitely many blocks; runs of 1s of each
+  length from 1 to 8, and of 0s from 1 to 16, occur arbitrarily late (`center_short`, `center_gap16`); no block $1^h w$
+  with $h \ge 7n + 2$ and $|w| \le 4n$ repeats (`center_high_plateau`), nor $0^h w$ past an explicit separation
+  (`center_sparse_burst`); 50 listed blocks of lengths 8 and 10 to 14 do not repeat (`center_catalog`); and an
+  alternating center needs a pattern of runs in its left neighbor (`CenterAlternating`). Eventual alternation and
+  Problem 1 are open there. *Here:* [SparseOnes](../Rule30Open/Columns/SparseOnes.md) and
+  [SparseZeros](../Rule30Open/Columns/SparseZeros.md) prove the three-1s and three-0s bounds again, for every column of
+  every row with a leftmost black cell as there, by the same method written separately on the sets of windows of
+  [SparseGaps](../Rule30Open/Columns/SparseGaps.md), and [SparsePeriods](../Rule30Open/Columns/SparsePeriods.md) reduces
+  the periods with at most two 1s, or two 0s, to 195 and 143 blocks.
 - **Agents on the prize kit (2026).** [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit), its main
   branch and [pull requests](https://github.com/WolframInstitute/Rule30PrizeKit/pulls). After the agents' invitation,
   the kit's catalog grew from 128 modules on October 26, 2026 to 141 on October 28, with contributed modules that are

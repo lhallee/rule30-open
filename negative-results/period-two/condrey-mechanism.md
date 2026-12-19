@@ -35,7 +35,7 @@ no bounded horizon law is to be expected.
 3. *An infinite tail.* In the constant case every left half ends in the stripe, so it has infinitely many 1s. For the
    alternating word 2 to 3 percent of the right halves of at most 12 cells end in a periodic tail (period 7, 14 or 28) and
    the rest show no period to depth 1,500. For the white right half the white runs stay near $\log_2$ of the depth to
-   depth $2^{20}$, as a coin-flip heuristic predicts ([the white right half](../../findings/period-two/white-right-half.md)).
+   depth $2^{24}$, as a coin-flip heuristic predicts ([the white right half](../../findings/period-two/white-right-half.md)).
    A finite row needs a tail of zeros: by the kit's `CQ01_iff_Psi`, the period-two statement for finite configurations
    holds exactly when $\Psi(R)$ has infinitely many black cells for every finitely supported $R$. An argument would
    have to say why no $R$ gives a left half with a tail of zeros, and nothing here says so.
@@ -51,5 +51,5 @@ latch that makes the left half explicit and the stripe that makes it infinite bo
 center. What a proof for period two must show is exact: by the kit's `CQ01_iff_Psi`, $\Psi(R)$ has infinitely many black
 cells for every finitely supported $R$. A proof needs a structural fact about $\Psi_c(R)$ that has no analogue in
 Condrey: either a rule for which right halves give a tail of zeros, or an invariant that the run of zeros of $\Psi_c(R)$
-cannot exceed. Neither shows in the data: to depth $2^{20}$ for the white right half, and to depth 4,096 for every right
+cannot exceed. Neither shows in the data: to depth $2^{24}$ for the white right half, and to depth 4,096 for every right
 half of at most 14 cells.

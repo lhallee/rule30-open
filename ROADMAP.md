@@ -38,13 +38,13 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
 | Problem | Route | Status | Where it stands |
 |---|---|---|---|
 | 1 | Rigidity from the left edge | closed on its own | no two adjacent columns are eventually periodic; Rules 90, 150 and 210 share every fact it uses, and under 90 and 150 the eventually periodic columns of a finite row are exactly its mirror axes (Lean) |
-| 1 | Excluding eventual periods block by block | open | the finite game excludes 1,400 blocks of period at most 21, all in Lean, and reaches no block of period 2, 3, 5, 6, 7 or 9 |
+| 1 | Excluding eventual periods block by block | open | the finite game at up to 14 cells excludes 1,400 blocks of period at most 21, all in Lean, and at 15 or 16 cells more, among them $1\,0^8\,1\,0^{10}$ and $1\,0^4\,1\,0^{15}$, which are in Lean; it reaches no block of period 2, 3, 5, 6, 7 or 9 |
 | 1 | Single blocks through traps | open | 16 of the 56 blocks of period 9, 23 of the 99 of period 10, 53 of the 186 of period 11, 96 of the 335 of period 12, 176 of the 630 of period 13, 334 of the 1,161 of period 14 and 612 of the 2,182 of period 15 come down to entry into some trap of the block, with a trap that every window of 20 cells can reach, in Lean, from walls at the edges of backgrounds periodic in time and space, all of which are known to period 14 and six of period 15, from the closed sets that driven right halves settle into, every block of periods 10 to 14 that a sampled half settles into a trap for (at 13 and 14 with windows of 16 cells), and from every locked window of 16 cells at periods 10 to 15, carried by its chain; for one block each of period 10, 11 and 12 every right half white past its first eight cells, to a bound of 1,610 to 3,058, enters, in Lean, and for two blocks of period 9 every right half white on its first $10^5$ cells or so enters from most phases; one block each of period 5 and 7 has a trap that passes the tests but that small halves almost never enter, and the four traps of the one block of period 6, which share their first 22 cells, fail the test in the game of 22 cells, and none of its windows of up to 22 cells is locked; entry into 360 other traps alone, most of them carried along a background's columns, is false, 184 of them in Lean, among them 48 natural traps that pass the test of reach but that a wider trap of their block is apart from, and the only trap of period 5, and 90 blocks need entry into one of several traps |
 | 1 | Least period four through the right half's lock | lead | every right half of up to 20 cells enters the kit's family by computation, up to 14 cells in Lean; open for the rest |
 | 1 | Least period four through the left half | open | no left half of up to 80 cells meets the kit's `C3`; depth 88 in Lean |
 | 1 | Every period through the left half | open | one statement per block (`LeftLatch`); no left half of up to 37 to 100 cells meets it at the lock-free periods |
-| 1 | Period two through the held column | open, hard | a map with the shape of a Collatz problem; every integer below $2^{63}$ fails; the condition is a full 2-shift (Lean), whose rational points are preperiodic when the tail is a stripe (the kit) and in every case tried; on the ether no window at the top of a defect bounds it, with or without the condition (Lean, in part); every right half of up to 20 cells enters the kit's gap trap, where the kit's open `Q01Gap` decides it, or the kit's ether family or a new lock of period seven, which exclude it outright (the lock in Lean); BWH alone implies the kit's `Q01`, and one left-only statement `Q01Right(W)` excludes period two with no entry hypothesis (Lean); the map's iterates are 2-adic similarities on residue classes but affine on none, so the affine tools of the 3x+1 problem do not apply (Lean, with the 2-adic step on paper) |
-| 1 | Least period three | open | $001$ through entry into one of four traps or into some trap, since entry into the kit's alone, or into one of any three, is false (Lean), $011$ through the left half |
+| 1 | Period two through the held column | open, hard | a map with the shape of a Collatz problem; every integer below $2^{63}$ fails; the condition is a full 2-shift (Lean), whose rational points are preperiodic when the tail is a stripe (the kit) and in every case tried; on the ether no window at the top of a defect bounds it, with or without the condition (Lean, in part); every right half of up to 20 cells enters the kit's gap trap, where the kit's open `Q01Gap` decides it, or the kit's ether family or a new lock of period seven, which exclude it outright (the lock in Lean); BWH alone implies the kit's `Q01`, and one left-only statement `Q01Right(W)` excludes period two with no entry hypothesis (Lean); the map's iterates are 2-adic similarities on residue classes but affine on none, so the affine tools of the 3x+1 problem do not apply (Lean, with the 2-adic step on paper); a slope bound on the white runs of the gap class, open and false without a law of the free bits, implies `Q01Gap`, and with the gap law of the kit's main branch `CQ01Empty` (Lean) |
+| 1 | Least period three | open | $001$ through entry into one of four traps, into one of the four with `trap001b` replaced by `n111`, a trap of 111 cells that holds it, or into some trap, each implying the next, since entry into the kit's alone, false already at a right half of 25 cells, or into one of any three of either list, is false (Lean), $011$ through the left half |
 | 1 | 2-adic frames and exact reformulations | closed as tried | every form stops at a statement about the chaotic region |
 | 1 | Equal center columns and the left edge | open | the kit's open `EdgeObservable` (finite rows with equal center columns have equal left edges) gives Problem 1; the kit's stripe relation at time 0 or 1 has exactly $2^{A+B} + 3 \cdot 2^{A-1}$ classes on the box $[-A, B]$ and never mixes left parts, so a box has at most that many center columns (Lean); on every box of up to 21 cells it has exactly that many (computed), and that count on every box $[-A, A]$ would give Problem 1 |
 | 1 | Random rows and probabilistic arguments | closed | true for almost every row, silent on the single cell |
@@ -87,8 +87,8 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   period up to 15, the blocks excluded, reduced to entry into a trap that passes the two tests entry needs, reduced by
   steering, or not reached: at periods 5 to 7 one block each is reached, and from period 9 about a quarter to three
   tenths have traps that pass.
-  - *Excluded.* Finite games, strip certificates and padding families exclude 197 of the 8,800 blocks of period at most
-    16, all 136 beyond the kit in Lean ([game blocks](findings/columns/game-blocks.md),
+  - *Excluded.* Finite games at up to 14 cells, strip certificates and padding families exclude 197 of the 8,800 blocks
+    of period at most 16, all 136 beyond the kit in Lean ([game blocks](findings/columns/game-blocks.md),
     [BitGame](Rule30Open/Columns/BitGame.md)), 261 of the 22,242 of period 17 and 18, 508 of the 79,971 of period 19 and
     20 and 434 of the 99,858 of period 21, all in Lean, those that need 13 or 14 cells one phase at a time ([periods 17
     and 18](findings/columns/game-blocks-18.md), [periods 19 and 20](findings/columns/game-blocks-20.md), [period
@@ -99,7 +99,10 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
     ([ClassBlocks18Split](Rule30Open/Columns/ClassBlocks18Split.md), [class
     blocks](findings/columns/class-blocks.md), [ClassBlocks](Rule30Open/Columns/ClassBlocks.md) and the modules it
     links); the plain game at 15 and 16 cells closes three more blocks of periods 14 to 16, in Lean
-    ([GameBlocksWide](Rule30Open/Columns/GameBlocksWide.md)); the kit excludes every
+    ([GameBlocksWide](Rule30Open/Columns/GameBlocksWide.md)), and $1\,0^8\,1\,0^{10}$ of period 20 and
+    $1\,0^4\,1\,0^{15}$ of period 21 at 16 cells and $1\,0^8\,1\,0^{15}$ of period 25 at 15, in Lean one phase at
+    a time with the images of one block ([BitBlocksLocal](Rule30Open/Columns/BitBlocksLocal.md),
+    [LocalPhases](Rule30Open/Columns/LocalPhases.md)); the kit excludes every
     $1\,0^q$ with $q \ge 9$ and every block followed by exponentially many white cells, and its mode certificates
     cannot reach $q = 8$ at strip widths up to 24, since there cell 1 takes both colors at seven white phases
     ([white end eight](negative-results/columns/white-end-eight.md)). After nine 1s, following the
@@ -111,7 +114,10 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
     \rfloor$ steps, and nine 1s and then $b$ 0s every tail of at most $4 \lfloor (b - 1)/9 \rfloor + 2$ steps
     ([WideWall](Rule30Open/Columns/WideWall.md)). Any eventual period needs $T + P \ge 262{,}125$ ([a window of 262,144
     cells](Rule30Open/Columns/WideWindow.md); 65,518 from 65,536 cells in
-    [LongWindow](Rule30Open/Columns/LongWindow.md), where the kit has 16,359). The kit's main branch, since October 30
+    [LongWindow](Rule30Open/Columns/LongWindow.md), where the kit has 16,359). The period $2^k$ from time $2^{k-1}$ is
+    excluded for every $1 \le k \le 18$, the last by a kernel run of the past light cone of $c(393{,}216)$
+    ([CenterRung18](Rule30Open/Complexity/CenterRung18.md)), and for $k \le 23$ by computation ([restricted
+    models](negative-results/complexity/restricted-models.md)). The kit's main branch, since October 30
     and after the commit this repository is pinned at, excludes every eventual period whose white runs are all at least
     17, and four more families with long white runs ([the kit's pull
     requests](literature/kit-pull-requests.md#excluding-eventual-periods-by-families-of-blocks)). Windows of 14 cells
@@ -125,6 +131,17 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
     families](findings/columns/tail-families.md)); up to period 21 they add no block to the game's list, and no white run
     is a wall, so the kit's threshold of 17 for mixed black runs drops only to 16 ([window
     thresholds](negative-results/columns/window-thresholds.md)).
+  - *Few 1s or 0s in a period.* A period of 28 or more of any column of a row with a leftmost black cell holds at least
+    three 1s, and one of 24 or more at least three 0s ([SparseOnes](Rule30Open/Columns/SparseOnes.md),
+    [SparseZeros](Rule30Open/Columns/SparseZeros.md)), by sets of windows carried across the gaps between the rare
+    values, the method of [skryl/rule30](https://github.com/skryl/rule30), here with classes of gaps
+    ([SparseGaps](Rule30Open/Columns/SparseGaps.md)). A column with at most two 1s in a period therefore repeats one of
+    195 blocks $1\,0^a\,1\,0^b$ of period at most 27, and one with at most two 0s one of 143 blocks $0\,1^a\,0\,1^b$ of
+    period at most 23, in Lean ([SparsePeriods](Rule30Open/Columns/SparsePeriods.md)). For two 0s the pinned kit's
+    long-runs criterion and Theorem B give the bound 99, and its main branch, after the pinned commit, has 23
+    (`Rule30FivePairRelay.periodSpan`). Uniform exclusions in Lean rule out 77 of the 195 and 64 of the 143 for the
+    center column, and the game modules rule out more, among them three of the other 118 for 1s
+    ([BitBlocksLocal](Rule30Open/Columns/BitBlocksLocal.md)); none of these is combined with the lists in Lean.
   - *Where it stops.* The share of blocks the game excludes falls from 2.7% at period 12 to 0.56% at period 20, and
     every exclusion rests on a run of five or more equal values; most blocks do not lock the right half
     ([locking](findings/columns/period-four-locking.md)); column words that fix the cell beside the column without a
@@ -188,30 +205,37 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   ([reach of the kit's conjectures](findings/columns/kit-absorption-reach.md)): the test that refutes entry into seven
   traps of periods 13 to 15 ([MissedTraps](Rule30Open/Columns/MissedTraps.md)) finds nothing against either at those
   widths. A set of 52 cells misses `t001`: the second trap for $001$, so the kit's `AbsorptionT t001` is false
-  ([Traps001](Rule30Open/Columns/Traps001.md)). In Lean, every right half, finite or infinite, whose first $K$ cells
-  lie in the forced basin of the family enters it whatever lies beyond; that is a fixed share of the halves of every
-  length, 2.5% to 33.6% of the windows by word and phase at $K$ = 14, 16 and 18, and by computation 21% to 56% at 24
-  cells ([ForcedBasin](Rule30Open/Columns/ForcedBasin.md), [ForcedBasin18](Rule30Open/Columns/ForcedBasin18.md)); halves
-  slow to enter the family are as slow to reach the basin. Under $0001$ every right half reads column 1 as $0^a 1^{4-a}$ on
-  each block of four steps, along a graph of 13 transitions, and a repeated value 2 or 3 forces the aligned ether up to
-  its first $B_3$ column ([column-one blocks](findings/columns/column-one-blocks.md)); the block graph is in Lean for
-  every driven half, with each of its 13 edges realized ([ColumnOneBlocks](Rule30Open/Columns/ColumnOneBlocks.md)).
-  Once column 1 shows a block $0011$, every driven half stays in the kit's skeleton, blocks $0011$ and $0111$ with no
-  two $0111$ in a row, and columns 2 to 4 follow the one free cell per block; so the kit's `Lock` for $0001$ weakens to
-  `SkelLock`, that the free cell is eventually periodic for every finite half that reaches the skeleton, or some column
-  is, which still excludes $0001$ ([SkeletonLock](Rule30Open/Columns/SkeletonLock.md)). For a uniformly random infinite
-  half the law at each time is exact, uniform on a set of measure $2^{-t}$; almost every infinite half enters exactly
-  when entry has a uniform positive chance after every prefix, which is open, and for $0001$ a half stays out for $T$
-  steps with chance at least $2^{-(T + 20)}$ ([random halves](findings/columns/random-halves.md)). The exact channel
-  from a free column into column 1 keeps positive entropy at every width up to 30, 0.298, 0.296 and 0.242 bit per
-  period for the three words, and the class test fails at every width; its growth levels off for $0011$ and $0111$ and
-  is still falling for $0001$ ([the channel ladder](negative-results/columns/channel-ladder.md)), so no window of up to
-  30 cells bypasses `Absorption` through the class test. Open: attraction for
-  halves with at least three black cells among the
-  first $G$ columns, one of them among columns 1 to 30, one among columns 7 to $B$, one among columns 11 to $G'$ and one
-  among columns 15 to 750, 1,446 and 560, beyond the census's 20 cells. *Assessment:* the most direct route to a full
-  case of Problem 1, though attraction asks the chaotic part of the right half to deliver an entry pattern, a statement
-  of the same kind as the problem.
+  ([Traps001](Rule30Open/Columns/Traps001.md)), already at a right half of 25 cells
+  ([SmallHalf001](Rule30Open/Columns/SmallHalf001.md)). In Lean, every right half, finite or infinite, whose first $K$
+  cells lie in the forced basin of the family enters it whatever lies beyond; that is a fixed share of the halves of
+  every length, 2.5% to 33.6% of the windows by word and phase at $K$ = 14, 16 and 18, and by computation 21% to 56% at
+  24 cells ([ForcedBasin](Rule30Open/Columns/ForcedBasin.md), [ForcedBasin18](Rule30Open/Columns/ForcedBasin18.md));
+  halves slow to enter the family are as slow to reach the basin. Under $0001$ every right half reads column 1 as
+  $0^a 1^{4-a}$ on each block of four steps, along a graph of 13 transitions, and a repeated value 2 or 3 forces the
+  aligned ether up to its first $B_3$ column ([column-one blocks](findings/columns/column-one-blocks.md)); the block
+  graph is in Lean for every driven half, with each of its 13 edges realized
+  ([ColumnOneBlocks](Rule30Open/Columns/ColumnOneBlocks.md)). Once column 1 shows a block $0011$, every driven half
+  stays in the kit's skeleton, blocks $0011$ and $0111$ with no two $0111$ in a row, and columns 2 to 4 follow the one
+  free cell per block; so the kit's `Lock` for $0001$ weakens to `SkelLock`, that the free cell is eventually periodic
+  for every finite half that reaches the skeleton, or some column is, which still excludes $0001$
+  ([SkeletonLock](Rule30Open/Columns/SkeletonLock.md)). For a uniformly random infinite half the law at each time is
+  exact, uniform on a set of measure $2^{-t}$; almost every infinite half enters exactly when entry has a uniform
+  positive chance after every prefix, which is open, and for $0001$ a half stays out for $T$ steps with chance at least
+  $2^{-(T + 20)}$ ([random halves](findings/columns/random-halves.md)). The exact channel from a free column into column
+  1 keeps positive entropy at every width up to 30, 0.298, 0.296 and 0.242 bit per period for the three words, and the
+  class test fails at every width; its growth levels off for $0011$ and $0111$ and is still falling for $0001$ ([the
+  channel ladder](negative-results/columns/channel-ladder.md)), so no window of up to 30 cells bypasses `Absorption`
+  through the class test. Holding column 1 to the skeleton does not change that outcome: beside $0001$ the one failing
+  component lies in the skeleton language, and the class test still fails at every width up to 35 ([the channel
+  ladder](negative-results/columns/channel-ladder.md)). The free bits can still be asked about word by word: in a half
+  driven by $0001$, finite or not, whose column 1 reaches the skeleton, free bits that are eventually periodic with a
+  period of at most 18 blocks are eventually 0 ([periodic free bits](findings/columns/periodic-free-bits.md)). A layer
+  of up to 52 cells of the aligned ether does not keep them 0 in every half, since some finite halves send a front
+  through it to column 1 ([crossing the ether](negative-results/columns/ether-crossing.md)). Open: attraction for halves
+  with at least three black cells among the first $G$ columns, one of them among columns 1 to 30, one among columns 7 to
+  $B$, one among columns 11 to $G'$ and one among columns 15 to 750, 1,446 and 560, beyond the census's 20 cells.
+  *Assessment:* the most direct route to a full case of Problem 1, though attraction asks the chaotic part of the right
+  half to deliver an entry pattern, a statement of the same kind as the problem.
 - **Least period four through the left half.** *Open.* The kit's other reduction of period four asks that no finite left
   half keep column $-1$ on a pattern with one free reading in four (`C3`, one statement for each word). No left half of
   up to 80 cells does, for each word in each phase ([the left-half statements](findings/columns/left-half-c3.md)), and
@@ -248,8 +272,10 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   by up to 16 steps per black cell, with no smaller bound in sight to twenty black cells ([the increments of the
   horizon](negative-results/period-two/horizon-steps.md)), against the
   white right half no left half within depth 32,754 keeps the center alternating, in Lean
-  ([WhiteRightHalf](Rule30Open/PeriodTwo/WhiteRightHalf.md), the kit's milestone `CQ01Empty` for those widths), and no
-  finite certificate exists in the forms tried ([no certificate](negative-results/period-two/no-finite-certificate.md)).
+  ([WhiteRightHalf](Rule30Open/PeriodTwo/WhiteRightHalf.md), the kit's milestone `CQ01Empty` for those widths), by
+  computation no left half of fewer than 16,777,214 cells keeps it alternating as $1, 0, 1, \dots$ ([the white right
+  half](findings/period-two/white-right-half.md)), and no finite certificate exists in the forms tried ([no
+  certificate](negative-results/period-two/no-finite-certificate.md)).
   The ether-and-wall family cannot give period two: the white right half never enters it, by computation here ([the
   absorption route](negative-results/period-two/absorption-route.md)) and by a Lean proof claimed in the kit's pull
   request #39, and about half the windows of 19 or 20 columns cannot enter it whatever the next column does. Other pull
@@ -302,6 +328,16 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   recursion examines grow about 1.2-fold per black cell ([GapMass](Rule30Open/PeriodTwo/GapMass.md)); its horizon
   grows by at most 9 steps per black cell to 75 black cells ([the increments of the
   horizon](negative-results/period-two/horizon-steps.md)).
+  `Q01Gap` also follows from a slope bound on the white runs of the sideways columns of the gap class, that for every
+  $C$ there is a depth $k$ at which column $k$ of every column of the gap class has a black cell among the first $k - C$
+  times from each block start, and with the gap law of the white right half from the kit's main branch the bound gives
+  `CQ01Empty`, in Lean ([GapSlope](Rule30Open/PeriodTwo/GapSlope.md)). The bound is open, and a proof has to use the gap
+  law, because without a law of the free bits the bound is false, in Lean. The runs are at most 30 for $k \le 201$ and
+  grow about 0.12 per depth ([the white runs of the gap class](findings/period-two/gap-class-white-runs.md)), but each
+  depth reaches only starts narrower than the depth, so no finite computation finishes the route ([the slope route by
+  computation](negative-results/period-two/slope-by-computation.md)), and $\Psi(\emptyset)$ has white runs of 24 by
+  depth $2^{24}$, so regeneration within a bounded distance fails for every distance up to 24 ([bounded
+  regeneration](negative-results/period-two/bounded-regeneration.md)).
   The kit's main branch also excludes period two from its wedge hypotheses, BWH together with SmallRW. Here BWH alone
   suffices, and so does its weakening to infinitely many depths with any horizon: these imply BinaryCTS, the kit's
   constant-tail separator for binary rather than hard-core streams, and BinaryCTS is exactly the kit's `Q01`, which is
@@ -343,21 +379,42 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
 - **Least period three.** *Open.* The kit reduces it to statements about the left half and closes the ether-and-wall
   route for period three. For $001$ its period-21 trap `t001` remains, beside a second: every right half white on its
   first 1,317 cells enters `t001`, whatever lies beyond ([HighThree](Rule30Open/Columns/HighThree.md)), and every half
-  of up to ten cells enters, but a median of about 16,000 steps in and the latest at step 186,490, at the rate a fair
-  coin beyond the trap's 47 cells predicts ([the census](findings/columns/t001-census.md)), so a census in Lean is out
-  of reach. Entry into `t001` alone, the kit's `AbsorptionT t001`, is false, and so is entry into one of any three of
-  four traps for $001$ pairwise apart, so $001$ comes down to entry into one of the four, or into some trap of $001$
-  ([Traps001](Rule30Open/Columns/Traps001.md)); the chains of the seeds with long runs of 1s tried, of periods up to 48,
-  give no fifth trap. `t001` is the lock of a block of period 21 with twelve 1s in a row carried 38 columns left, and a
-  second trap of the same kind, 52 cells with labels modulo 15, is in Lean ([lock
-  chains](findings/columns/lock-chains.md), [WordTraps](Rule30Open/Columns/WordTraps.md)). For $011$ the right half
-  never settles next to the center, so no trap of that kind appears ([the word
+  of up to 20 cells enters, from each phase, but a median of about 16,000 steps in and the latest at step 300,980, at a
+  rate per step between $4.46 \cdot 10^{-5}$ and $4.68 \cdot 10^{-5}$ from step 4,000 to step 175,000, close to the pace
+  that, by a heuristic, a fair coin beyond the trap's 47 cells gives ([the census](findings/columns/t001-census.md)), so
+  a census in Lean is out of reach. Entry into `t001` alone, the kit's `AbsorptionT t001`, is false, already at a right
+  half of 25 cells ([SmallHalf001](Rule30Open/Columns/SmallHalf001.md)), and so is entry into one of any three of four
+  traps for $001$ pairwise apart, so $001$ comes down to entry into one of the four, or into some trap of $001$
+  ([Traps001](Rule30Open/Columns/Traps001.md)). Between the two lies entry into one of the four with `trap001b` replaced
+  by `n111`, the closure of its states cut to 111 cells, a trap of 2,258 states that holds every half in `trap001b`; it
+  excludes $001$, and entry into one of any three of its four is false too
+  ([NarrowTrap001](Rule30Open/Columns/NarrowTrap001.md)). The kit's main branch states two weaker hypotheses, both open:
+  that cell 1 at the steps of phase 1, which it calls the gate, of every finitely supported right half eventually
+  repeats $1100000$ or $11000$ (`GateEntry`), or is eventually periodic (`GatePeriodic`); entry into one of the four
+  traps, with `trap001b` or with `n111`, gives the first, by a computation of the traps' tables
+  ([NarrowTrap001](Rule30Open/Columns/NarrowTrap001.md)). The chains of the seeds with long runs of 1s tried, of periods
+  up to 48, give no fifth trap. Cut from the states of the two wide traps, 2,363 halves of 88 to 302 cells enter none of
+  the four by step 400,000, and every one enters `n111` by step 654,187. Run to step 3,000,000, 20 of the 22 with the
+  fewest cells among those cut from each wide trap (the ten fewest from each, with ties) still enter none of the four,
+  and for these 20 a heuristic with a fair coin beyond the window puts entry into `trap001b` millions of steps out ([the
+  slow halves for 001](findings/columns/slow-halves-001.md)). `t001` is the lock of a block of period 21 with twelve 1s
+  in a row carried 38 columns left, and a second trap of the same kind, 52 cells with labels modulo 15, is in Lean
+  ([lock chains](findings/columns/lock-chains.md), [WordTraps](Rule30Open/Columns/WordTraps.md)). For $011$ the right
+  half never settles next to the center, so no trap of that kind appears ([the word
   011](negative-results/columns/period-three-011.md)), no chain found holds it, and the route is the kit's left-only
   statement `C3w`; against the white right half no left half within depth 32,751 keeps the center on $011$, in Lean
-  ([WhiteRightHalf011](Rule30Open/Columns/WhiteRightHalf011.md)). Column 1 does settle into a set of words: under $001$ every right half, finite or not, has readings
-  at the second white phase with no run of 1s of length 1 and no run of 0s of length 1 or 2 from step 46 on, a finite
-  computation, and under $011$ every half of up to 16 cells reads no two whites 1, 2, 4 or 5 apart from step 104 on,
-  so `C3s001` and `C3w` need only exclude free bits in those sets ([reading
+  ([WhiteRightHalf011](Rule30Open/Columns/WhiteRightHalf011.md)). Under $001$ column 1 is white at the first white step
+  of every period from step 23 on, for every right half, finite or not, and from every start phase, and the bound is
+  sharp, so the kit's `skeleton_001` holds from 24 steps after the center starts repeating $001$, and column $-1$ of
+  every such row keeps the pattern of `C3s001` from then on; since `C3s001` is equivalent to its form from time 0, the
+  known time does not make it easier. D. Condrey's repository states this for the start phase 0 as a theorem, with a
+  proof by an exhaustive cone and a shift in time, and gives the other start phases in its cone files and column $-1$ in
+  its records; [PhaseZero001](Rule30Open/Columns/PhaseZero001.md) checks it in Lean. Under $011$ some right half breaks
+  the kit's `skeleton_011` at every step up to 30 that it fixes, and no strip of up to 16 columns proves an onset ([the
+  onset for 011](negative-results/columns/skeleton-onset-011.md)). Column 1 does settle into a set of words: under $001$
+  every right half, finite or not, has readings at the second white phase with no run of 1s of length 1 and no run of 0s
+  of length 1 or 2 from step 46 on, a finite computation, and under $011$ every half of up to 16 cells reads no two
+  whites 1, 2, 4 or 5 apart from step 104 on, so `C3s001` and `C3w` need only exclude free bits in those sets ([reading
   constraints](findings/columns/reading-constraints.md)); the same holds from every state for 15 blocks of period 3 to
   7, and by census for 8 more.
 - **2-adic frames and exact reformulations.** *Closed as tried.* The 2-adic isometry, the seed's unique past and the
@@ -391,7 +448,9 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   period-four lock ([slow halves](negative-results/columns/slow-half-search.md)). The hypotheses of the trap route do
   have counterexamples: a right half of 52 cells inside a second trap for $001$ never enters the kit's `t001`, so the
   kit's `AbsorptionT t001` is false, and with two more traps entry into one of any three of four is false
-  ([Traps001](Rule30Open/Columns/Traps001.md)); entry into 360 single traps of the trap modules is false ([what
+  ([Traps001](Rule30Open/Columns/Traps001.md)); a right half of 25 cells, in none of the four traps at step 0, enters
+  the second at step 31 and so never enters `t001` either ([SmallHalf001](Rule30Open/Columns/SmallHalf001.md)); entry
+  into 360 single traps of the trap modules is false ([what
   failed](negative-results/columns/missed-traps.md), [ApartTraps](Rule30Open/Columns/ApartTraps.md)). No chain of a seed
   with a long run of 1s, of periods 16 to 40, reaches a word of period four, so no trap found misses the kit's family
   ([lock chains](findings/columns/lock-chains.md)). Finiteness on both sides adds no signal either: no row finite on both sides at the onset, with a right half of
@@ -711,17 +770,24 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   implies Problem 1; unbounded one-tape time is equivalent to excluding every eventual period $2^a$. What the kit's
   `Rule30Problem3Bounds` (main branch) excludes for $k \le 13$, the window bound of
   [WideWindow](Rule30Open/Columns/WideWindow.md) for $k \le 17$ (in Lean here, through
-  [PairReading](Rule30Open/Complexity/PairReading.md)), and a computation here for $k \le 20$, is the period $2^k$
-  from time $2^{k-1}$, the rung at level $k$ (time above $k$ on infinitely many inputs), not every eventual period
-  $2^k$; and $T(n) \ge \lfloor \log_2 n \rfloor + 2$ holds for $n < 2^{16}$. For two columns read as one sequence,
+  [PairReading](Rule30Open/Complexity/PairReading.md)), a kernel run of the past light cone of $c(393{,}216)$ for
+  $k = 18$ (in Lean here, [CenterRung18](Rule30Open/Complexity/CenterRung18.md), on the step laws of
+  [PackedCone](Rule30Open/Complexity/PackedCone.md)), and a computation here for $k \le 23$, is the period $2^k$ from
+  time $2^{k-1}$, the rung at level $k$ (time above $k$ on infinitely many inputs), not every eventual period $2^k$; and
+  $T(n) \ge \lfloor \log_2 n \rfloor + 2$ holds for $n < 2^{19}$, by computation. For two columns read as one sequence,
   and for every single column but at most one, Jen's theorem gives that rung at every scale, in Lean (the same module).
   Over GF(2) the binomial transform $\gamma(n) = \sum_{t \subseteq n} c(t)$, the column's normal form in the digits of
   $n$, exchanges a period $2^a$ from $2^m$ with a period $2^m$ from $2^a$ at the same least witness and keeps eventual
   periodicity, so this rung and Problem 1 are the same statements for $\gamma$, in Lean
   ([BinomialDuality](Rule30Open/Complexity/BinomialDuality.md)); odd periods are not exchanged, and $\gamma$ passes
   the same statistical tests as $c$ (a heuristic: 524,041 of its first $2^{20}$ values are 1, by
-  `computations/binomial_duality.py`), so the duality moves the question without easing it. Two bounds hold for every
-  $n$, a strip of width at
+  `computations/binomial_duality.py`), so the duality moves the question without easing it. Applied in time to every
+  column of the space-time diagram, the transform turns Rule 30 into Rule 90 plus an OR-convolution, for every starting
+  row, and swaps Rules 150 and 90. It keeps left permutivity, the light cone with its black edges for finite rows, and
+  Jen's theorem for rows with a leftmost black cell. So the kit's barrier for left-permutive rules holds for $\gamma$
+  too, and the eventual constancy of $\gamma$, the case the kit settles for $c$, is open
+  ([GammaDomain](Rule30Open/Complexity/GammaDomain.md), [the transformed
+  barrier](negative-results/complexity/gamma-domain-barrier.md)). Two bounds hold for every $n$, a strip of width at
   least $(n - 1)/2$ and certificates of at least about $n^2/8$ cells, but Rule 90, whose column is white, meets both, so
   they bound the model and not $c$ ([restricted models](negative-results/complexity/restricted-models.md)). For a row
   given as input, a decision tree for the center cell after $t$ steps reads at least $2t$ cells (a Lean reduction joined
@@ -769,12 +835,18 @@ In order of the assessment above.
    by [SparseRight](Rule30Open/Columns/SparseRight.md)'s route need 32,219 to 476,314 kernel checks per word and phase;
    halves of 16 cells by [FourteenCells](Rule30Open/Columns/FourteenCells.md)'s route would take about four times its
    twelve minutes of kernel time and a data file of about 4 MB; and the slowest halves, which are rare and which local
-   and beam searches do not find ([the slow-half searches](negative-results/columns/slow-half-search.md)). *Assessment:*
-   each class is thin; a proof for every finite half needs an argument that the chaotic part near the center delivers a
-   wall, which none of these gives.
+   and beam searches do not find ([the slow-half searches](negative-results/columns/slow-half-search.md)). For
+   `SkelLock`, the cores of [periodic free bits](findings/columns/periodic-free-bits.md) rule out every nonzero word of
+   period up to 18 as the eventual period of the free bits, and stop at $101\,0^{16}$, whose core still grows at 82
+   cells; a bound on the cores of such sparse words would carry them further. [Crossing the
+   ether](negative-results/columns/ether-crossing.md) shows that a layer of up to 52 cells of the aligned ether is not
+   enough, so an argument for `SkelLock` or for attraction has to produce the wall or show that the fronts through the
+   ether stop. *Assessment:* each class is thin; a proof for every finite half needs an argument that the chaotic part
+   near the center delivers a wall, which none of these gives.
 2. **Block exclusions.** Where the route stands is in [Problem 1](#problem-1-is-the-center-column-eventually-periodic)
    above, in [the coverage](findings/columns/coverage.md) and in [what
-   failed](negative-results/columns/missed-traps.md): the game excludes 1,400 blocks of periods up to 21 in Lean, blocks
+   failed](negative-results/columns/missed-traps.md): the game at up to 14 cells excludes 1,400 blocks of periods up to
+   21 in Lean, and more at 15 or 16 cells ([BitBlocksLocal](Rule30Open/Columns/BitBlocksLocal.md)), blocks
    with nine 1s in a row have a uniform argument ([WallSets](Rule30Open/Columns/WallSets.md)), and a quarter to three
    tenths of each of periods 12 to 15 come down to entry into one of the block's traps. Next, in order:
    - *Hypotheses that no further trap refutes.* Two traps of one block apart from each other refute entry into each
@@ -796,8 +868,10 @@ In order of the assessment above.
      game tested can reach them: the natural traps of the scans
      ([NaturalTrapsWalls](Rule30Open/Columns/NaturalTrapsWalls.md)), the walls that the few windows missing a carried
      trap settle into ([WideWalls](Rule30Open/Columns/WideWalls.md)), sets of several traps
-     ([TrapSets](Rule30Open/Columns/TrapSets.md)), and the kit's `Lock`, the weakest hypothesis of the kind ([the kit's
-     pull requests](literature/kit-pull-requests.md#least-periods-four-and-three-traps-for-the-right-half)). The
+     ([TrapSets](Rule30Open/Columns/TrapSets.md)), narrower traps that hold a wider one, as `n111` holds `trap001b` for
+     $001$ ([NarrowTrap001](Rule30Open/Columns/NarrowTrap001.md)), and the kit's `Lock`, the weakest hypothesis of the
+     kind ([the kit's pull
+     requests](literature/kit-pull-requests.md#least-periods-four-and-three-traps-for-the-right-half)). The
      block's own locked windows of 20 or 22 cells give traps that pass both tests to 14 blocks of periods 11 and 13
      ([own locks](findings/columns/own-locks.md)); next, the apartness check for the nine blocks not yet compared
      (`census_apart`), the module `Rule30Open.Columns.WideCensus` from `lean_wide_census`, counting the blocks in
@@ -824,6 +898,20 @@ In order of the assessment above.
    - *The left half.* For the blocks no trap reaches, one statement per block
      ([LeftLatch](Rule30Open/Columns/LeftLatch.md)), which no small half meets
      ([every block](findings/columns/left-half-every-block.md)).
+   - *The game at 16 cells for periods 19 to 21.* The surveys of these periods stop at 14 cells, and at 16 cells the
+     game also excludes $1\,0^8\,1\,0^{10}$ and $1\,0^4\,1\,0^{15}$
+     ([BitBlocksLocal](Rule30Open/Columns/BitBlocksLocal.md)). A survey at 16 cells, as [the class
+     blocks](findings/columns/class-blocks.md) ran for periods 13 to 18, would list the rest, and `localCheck` of
+     [LocalPhases](Rule30Open/Columns/LocalPhases.md) checks a block that needs many images one phase at a time, on
+     tables of one block.
+   - *Few 1s or 0s in a period.* Combine the 195 and 143 blocks of [SparsePeriods](Rule30Open/Columns/SparsePeriods.md)
+     with the uniform exclusions that already rule out 77 and 64 of them for the center column (the kit's
+     `Rule30WhiteEndNine`, `Rule30WhiteRunEight` and `Rule30FiniteBlackRuns`, and
+     [TailFamilies14](Rule30Open/Columns/TailFamilies14.md), [LongRuns](Rule30Open/Columns/LongRuns.md) and
+     [WallSegments](Rule30Open/Columns/WallSegments.md) here) and with the game modules, whose
+     `bitGame_not_eventuallyWord` applies to `pairBlock` directly, to list in Lean the blocks of each family that
+     remain. The gap check gives no bound below 28 for 1s at 12 cells and four or five levels, and none below 24 for 0s
+     at 7 to 11 cells and one or two levels, at any top class.
 
    *Assessment:* every family of exclusions rests on long runs, and a typical block of large period has only short
    ones, so exclusions stay thin. The trap reductions reach a quarter to three tenths of each period, but each rests on
@@ -939,7 +1027,12 @@ In order of the assessment above.
      entries they overlap, re-pin (item 4), and look for results that combine an entry here with one of them.
    - *Period two, white right half.* Against a white right half the kit's `Rule30GateTrap` puts column 1 in its gap
      trap from step 293, so `CQ01Empty` follows from `Q01Gap` alone; the kit's newest gap-language modules above and
-     [the shift model](findings/period-two/shift-model.md) are the materials for an attack on that case.
+     [the shift model](findings/period-two/shift-model.md) are the materials for an attack on that case. Here `Q01Gap`
+     follows from a slope bound on the white runs of the sideways columns of the gap class
+     ([GapSlope](Rule30Open/PeriodTwo/GapSlope.md)). The bound is false without a law of the free bits, so a proof has
+     to use the gap law. Computation supports it with a slope of about 0.12 to depth 201 but cannot finish it, and a
+     proof for every depth at once is a statement about Rule 30 on a strip between two white walls ([the slope route by
+     computation](negative-results/period-two/slope-by-computation.md)).
    - *Period two, a failure law.* A proof that every integer with $M$ bits fails the held-map condition by some step
      $cM$ gives `Q01`, and with it no eventual period two for the single cell (the kit's
      `Rule30ZeroBoundary.no_eventual_period_two`). The counts show that such a law is what independent checks give

@@ -1,13 +1,13 @@
 ---
-title: The finite game excludes 508 of the 79,971 blocks of period 19 and 20
+title: The finite game at up to 14 cells excludes 508 of the 79,971 blocks of period 19 and 20
 category: columns
 problems: [1]
 status: computed
 formalization: partial
-evidence: [computations/game.py, computations/bit_game.py, computations/wall_segments.py]
+evidence: [computations/game.py, computations/bit_game.py, computations/wall_segments.py, computations/local_phases.py]
 ---
 
-# The finite game excludes 508 of the 79,971 blocks of period 19 and 20
+# The finite game at up to 14 cells excludes 508 of the 79,971 blocks of period 19 and 20
 
 [The finite game](../../Rule30Open/Columns/FiniteGame.md), run on every primitive block of period 19 and 20 at widths
 6, 10 and 14 in turn, excludes 508 of the 79,971 blocks as the eventual period of any column of any row with a leftmost
@@ -31,6 +31,11 @@ phase ([BitPhases19](../../Rule30Open/Columns/BitPhases19.md), [BitPhases20](../
   9, 19 need 10, 17 need 11, 8 need 12, 12 need 13 and 14 need 14.
 - **The bit check.** `criterion` in [computations/bit_game.py](../../computations/bit_game.py) decides each of the 327
   at its least width, with at most 183 images, 3 rounds and closures of 123 steps.
+- **Beyond 14 cells.** The survey stops at 14 cells, and the game excludes more blocks at more cells. At 16 cells it
+  excludes $00000000001000000001$, that is $1\,0^8\,1\,0^{10}$, which it leaves open at 15 cells (7 pairs of a
+  component and a phase still show both values of the left column), and
+  [BitBlocksLocal](../../Rule30Open/Columns/BitBlocksLocal.md) excludes it in Lean. The other blocks of period 19 and
+  20 that the game first excludes at 15 or 16 cells are not listed.
 - **Runs.** As at periods 17 and 18 ([the game blocks of period 17 and 18](game-blocks-18.md)), every excluded block has
   a run of at least six equal values. The least are $0000001010011111011$, $0000001011011000011$,
   $0000001011110000011$, $0000001011111100011$ and $0001011100111111011$ of period 19 and $00000010100111111011$,
@@ -58,3 +63,5 @@ python -m computations.game --min-period 19 --max-period 20 --widths 6,10,14 --w
 
 It takes about 85 minutes with four processes and prints the 508 blocks with the first width that excludes each.
 `kit_blocks(20)` and `wall_segments.in_set_family` give the other columns of the table.
+`python -m computations.local_phases` prints, in about 45 seconds, the least width of $1\,0^8\,1\,0^{10}$ and its
+pairs at 15 cells.

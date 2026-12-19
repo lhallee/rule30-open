@@ -78,13 +78,13 @@ $2^{a-1}$, from the window bound of [WideWindow](../Columns/WideWindow.md), so i
 In the rungs that [the restricted models](../../negative-results/complexity/restricted-models.md) list for one-tape
 machines that read the digits of $n$, the first, more than $a$ steps on some input of each window of $2^a$ inputs, is
 equivalent to excluding the period $2^a$ from $2^{a-1}$ on. For the center column it is known for $a \le 13$ on the
-kit's main branch, for $a \le 17$ in Lean here (item 5) and for $a \le 20$ by computation, and at every scale it is
-part of Problem 1. For two columns it holds at every scale and on every window of that length above $2^{a-1}$, not
-only the kit's canonical window $[2^{a-1}, 2^{a-1} + 2^a)$. So the model does not stand in the way of the rung: for $c$
-what is missing is a form of Jen's theorem for one column. The next rungs are open for $\mathrm{pair}_{j,k}$ as for
-$c$: time $\lfloor \log_2 n \rfloor + 2$ on every input says that the sequence is constant on no progression
-$\{n + i \, 2^{\ell(n)}\}$, and $T(n) - \ell(n)$ unbounded, with $\ell(n)$ the number of digits, says that it is not
-2-automatic, which Jen's theorem does not decide.
+kit's main branch, for $a \le 17$ in Lean here (item 5), for $a \le 18$ in Lean with [CenterRung18](CenterRung18.md),
+and for $a \le 23$ by computation, and at every scale it is part of Problem 1. For two columns it holds at every scale
+and on every window of that length above $2^{a-1}$, not only the kit's canonical window $[2^{a-1}, 2^{a-1} + 2^a)$. So
+the model does not stand in the way of the rung: for $c$ what is missing is a form of Jen's theorem for one column. The
+next rungs are open for $\mathrm{pair}_{j,k}$ as for $c$: time $\lfloor \log_2 n \rfloor + 2$ on every input says that
+the sequence is constant on no progression $\{n + i \, 2^{\ell(n)}\}$, and $T(n) - \ell(n)$ unbounded, with $\ell(n)$
+the number of digits, says that it is not 2-automatic, which Jen's theorem does not decide.
 
 ## Relation to the kit
 

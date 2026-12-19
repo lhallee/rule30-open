@@ -80,16 +80,19 @@ enters in each of the 12 runs.
 
 ## Long ether segments
 
-A long ether segment next to the center keeps itself. Take a right half with the aligned ether on columns 1 to 120 and
-random cells beyond: in 300 such halves per word and phase, every one of the 3,600 is in a member of the family within
-497 steps, with $k$ from 49 to 128 (median 107 to 114 by word and phase), mostly past the 64 columns the census window
-sees. The first column off the ether moves toward the center by 10 to 14 columns on average and by 71 at most, then
-stops at the wall: a disturbance on the right does not eat into the ether. For the ether of period three the kit
-proves the opposite, that a finite perturbation always eats into it, at an average speed of at least 2/5 column per
-step once in its wake
+In these runs a segment of 120 cells of ether next to the center keeps itself. Take a right half with the aligned ether
+on columns 1 to 120, at the first alignment of its word above ($(5, 0)$ for $0001$, $(0, 0)$ for $0011$ and $(2, 2)$ for
+$0111$), and random cells beyond: in 300 such halves per word and phase, every one of the 3,600 is in a member of the
+family within 497 steps, with $k$ from 49 to 128 (median 107 to 114 by word and phase), mostly past the 64 columns the
+census window sees. The first column off the ether moves toward the center by 10 to 14 columns on average and by 71 at
+most, then stops at the wall: in these halves a disturbance on the right eats into the ether only so far, although
+beside $0001$, at the alignment $(6, 0)$, a layer of up to 52 cells does not stop every front ([crossing the
+ether](../../negative-results/columns/ether-crossing.md)). For the ether of period three the kit proves the opposite,
+that a finite perturbation always eats into it, at an average speed of at least 2/5 column per step once in its wake
 ([`Rule30EtherThreeErosion`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/932cf8dde039b89b1dcbe9636867bb1b2057fef0/lean/Ruliology/CellularAutomata/Rule30EtherThreeErosion.lean)),
-which is why no wall exists there. So for period four, absorption comes down to an ether segment forming next to the
-center at all; holding it is quick.
+which is why no wall exists there. So for period four, these runs reduce absorption to an ether segment forming next to
+the center: holding a segment of 120 cells is quick in each of them, though beside $0001$, at the alignment $(6, 0)$, a
+segment of up to 52 cells does not hold in every half.
 
 ## Entry times
 

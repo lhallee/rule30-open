@@ -18,10 +18,10 @@ on and in any rotation (`center_not_blocksPhases20`); `not_eventually_blocksPhas
 
 ## Statement
 
-Of the primitive blocks of period 20, [the finite game](FiniteGame.md) excludes 291 ([the game blocks of period 19 and
-20](../../findings/columns/game-blocks-20.md)). The kit and [WallSets](WallSets.md) exclude 98 of them, and of the
-193 new ones the BitBlocks modules check the 178 that need at most 12 cells. This module checks the other 15, which need
-13 or 14.
+Of the primitive blocks of period 20, [the finite game](FiniteGame.md) at up to 14 cells excludes 291 ([the game blocks
+of period 19 and 20](../../findings/columns/game-blocks-20.md)). The kit and [WallSets](WallSets.md) exclude 98 of them,
+and of the 193 new ones the BitBlocks modules check the 178 that need at most 12 cells. This module checks the other 15,
+which need 13 or 14.
 
 ## Argument
 

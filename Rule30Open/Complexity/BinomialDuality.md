@@ -7,7 +7,7 @@ lean: Rule30Open.Complexity.BinomialDuality
 headline: [binomial_eq_difs, bsub_eq_land, binomial_involutive, binomial_tail_difs, binomial_firstOne_iff, binomial_tail_iff, binomial_period_window_iff, binomial_period_iff, binomial_firstMismatch_iff, binomial_support_iff, binomial_periodic_iff, binomial_twoPow_iff, binomial_eventuallyPeriodic_iff, center_binomial_period_iff, center_binomial_rung_iff, center_binomial_firstMismatch_iff, problem1_iff_gamma, gamma_not_period_from_one, gamma_period_ge_262125, center_rung_le_seventeen, gamma_rung_le_seventeen]
 kit: refines
 kit_modules: [Rule30DifferenceOrder, Rule30Jen, Rule30Prize, Rule30Equivalents.TwoAdicPeriods, Rule30Equivalents.DiophantineGraph, Rule30Equivalents.AlgebraicDegree, Rule30Equivalents.TransformsSeeds]
-evidence: [computations/binomial_duality.py, tests/test_binomial_duality.py]
+evidence: [computations/binomial_duality.py, tests/test_binomial_duality.py, computations/rung_witnesses.py]
 ---
 
 # The binomial transform over GF(2) is an involution that exchanges a period 2^a from 2^m with a period 2^m from 2^a at the same least witness, so the first rung of Problem 3, and Problem 1, hold for the center column exactly when they hold for its transform
@@ -138,7 +138,8 @@ $\Gamma = (1 + x)^4 / (1 + x + x^4)$, of period 15.
   $2^{k-1}$" and of "$\gamma$ is not $2^{k-1}$-periodic from $2^k$" are both
   1, 1, 0, 1, 5, 0, 4, 0, 0, 3, 2, 4, 1, 0, 0, 0, 1, 0, 0, 1, the offsets of
   [restricted models](../../negative-results/complexity/restricted-models.md), as item 5 requires (the first
-  $3 \cdot 2^{19} + 64$ cells).
+  $3 \cdot 2^{19} + 64$ cells). `computations/rung_witnesses.py` continues both lists to $k = 23$ from the first
+  $3 \cdot 2^{22} + 64$ cells, with 0, 3, 3 for $k = 21, 22, 23$ on both sides.
 - **Multiples of $q$.** The transform of the indicator of the multiples of $q$ (period $q$ from 0), on $2^{14}$
   values, has least eventual period and transient:
 
@@ -179,6 +180,7 @@ of [WideWindow](../Columns/WideWindow.md) gives the rung in Lean for every $k \l
 the $k \le 13$ of the kit's main branch (`time_unbounded_le_thirteen`, from its window of 16,359); with the locality of
 one-tape machines it makes every machine computing $c$ take more than $k$ steps on some input of every window of $2^k$
 inputs above $2^{k-1}$ for $k \le 17$, in Lean ([PairReading](PairReading.md), `center_window_time_le_seventeen`).
+[CenterRung18](CenterRung18.md) adds $k = 18$ by a kernel run of the past light cone of $c(393{,}216)$.
 
 ## The kit, the repository and the literature
 

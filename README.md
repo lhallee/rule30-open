@@ -5,8 +5,8 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 226 Lean modules with 1087
-headline theorems, 78 findings and 95 negative results.
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 239 Lean modules with 1181
+headline theorems, 81 findings and 100 negative results.
 
 ## The problems
 
@@ -36,9 +36,17 @@ Proved in Lean:
 - **Long runs of 1s.** No column of a row with a leftmost black cell is eventually constant, or eventually periodic
   with every run of 1s at least nine long. Several wider families of blocks with runs of nine or more 1s are excluded
   as well ([ROADMAP](ROADMAP.md#problem-1-is-the-center-column-eventually-periodic)).
-- **Blocks one at a time.** A finite game excludes 1,400 blocks of period at most 21, hundreds of them beyond the kit
-  ([game blocks](findings/columns/game-blocks.md)). An eventual period $P$ after a transient $T$ needs
-  $T + P \ge 262{,}125$.
+- **Few 1s or 0s in a period.** A period of 28 or more of any column of a row with a leftmost black cell holds at least
+  three 1s, and one of 24 or more at least three 0s, so a column with at most two 1s in a period repeats one of 195
+  blocks and one with at most two 0s one of 143 ([SparsePeriods](Rule30Open/Columns/SparsePeriods.md)). The two bounds
+  and their method are from [skryl/rule30](https://github.com/skryl/rule30), which states them in Lean for every column
+  of every row with a leftmost black cell.
+- **Blocks one at a time.** A finite game at up to 14 cells excludes 1,400 blocks of period at most 21, hundreds of
+  them beyond the kit ([game blocks](findings/columns/game-blocks.md)), and more at 15 or 16 cells, among them
+  $1\,0^8\,1\,0^{10}$ of period 20, $1\,0^4\,1\,0^{15}$ of period 21 and $1\,0^8\,1\,0^{15}$ of period 25
+  ([BitBlocksLocal](Rule30Open/Columns/BitBlocksLocal.md)). An eventual period $P$ after a transient $T$ needs
+  $T + P \ge 262{,}125$, and the period $2^k$ from time $2^{k-1}$ is excluded for every $1 \le k \le 18$, the last by
+  a kernel run of the past light cone of $c(393{,}216)$ ([CenterRung18](Rule30Open/Complexity/CenterRung18.md)).
 - **Period two.** The kit's hypothesis BWH implies its hypothesis `Q01`
   ([WedgeLadderQ01](Rule30Open/PeriodTwo/WedgeLadderQ01.md)), and one statement about finite left halves,
   `Q01Right(W)`, excludes period two whatever the right half does
@@ -47,7 +55,18 @@ Proved in Lean:
   tools of the 3x+1 problem do not apply ([HeldSimilarity](Rule30Open/PeriodTwo/HeldSimilarity.md); Lean at integer
   points, with a one-line step on paper to the 2-adic classes). Counting black cells settles `Q01` for starts with at
   most twelve of them ([FewBlack](Rule30Open/PeriodTwo/FewBlack.md)), but starts with 117 and 232 black cells keep
-  depth 1 black to steps 1000 and 2000 ([FewBlackLong](Rule30Open/PeriodTwo/FewBlackLong.md)).
+  depth 1 black to steps 1000 and 2000 ([FewBlackLong](Rule30Open/PeriodTwo/FewBlackLong.md)). Against a white right
+  half, the kit's `CQ01Empty` follows from the gap law of the kit's main branch and an open slope bound on the white
+  runs of the sideways columns of the gap class: for every $C$ there is a depth $k$ at which column $k$ of every column
+  of the class has a black cell among the first $k - C$ times from each block start. Without the gap law the bound is
+  false ([GapSlope](Rule30Open/PeriodTwo/GapSlope.md)), and computation supports it to depth 201 but cannot finish it
+  ([the white runs of the gap class](findings/period-two/gap-class-white-runs.md)).
+- **Period three.** Under a center repeating $001$, column 1 is white at every first white step from step 23 on, for
+  every right half, finite or not, and the bound is sharp. D. Condrey's repository states this for the start phase 0 as
+  a theorem, with a proof by an exhaustive cone and a shift in time, and gives the other start phases in its cone files;
+  [PhaseZero001](Rule30Open/Columns/PhaseZero001.md) checks it in Lean, so the kit's `skeleton_001` holds from a known
+  time. $001$ still needs entry into a trap ([Traps001](Rule30Open/Columns/Traps001.md)) or, on the left, the kit's open
+  `C3s001` or the weaker `C3r001` ([ConstrainedLeft001](Rule30Open/Columns/ConstrainedLeft001.md)).
 - **Period four.** No finite row whose right half has at most 14 cells has a center repeating a word of period four,
   and no left half within depth 88 keeps the kit's left-half pattern for one. For $0001$ the kit's open lock is needed
   only for one free cell per block of column 1, on the skeleton that absorbs every right half reaching it
@@ -138,13 +157,24 @@ Proved in Lean:
 - **A dual form.** The binomial transform over GF(2) exchanges a period $2^a$ from time $2^m$ of the center column
   with a period $2^m$ from $2^a$ of its transform, at the same least witness, and keeps eventual periodicity, so Problem
   1 and the first rung of Problem 3 are the same statements for the transform
-  ([BinomialDuality](Rule30Open/Complexity/BinomialDuality.md)).
+  ([BinomialDuality](Rule30Open/Complexity/BinomialDuality.md)). Applied in time to every column, the transform turns
+  Rule 30 into Rule 90 plus an OR-convolution, for every starting row. It keeps left permutivity, the light cone with
+  its black edges for finite rows, and Jen's theorem for rows with a leftmost black cell, so the kit's barrier for
+  left-permutive rules holds for the transform as well ([GammaDomain](Rule30Open/Complexity/GammaDomain.md), [the
+  transformed barrier](negative-results/complexity/gamma-domain-barrier.md)).
+- **The first rung to level 18.** For $1 \le k \le 18$, every machine of the kit's one-tape model that computes the
+  center column takes more than $k$ steps on some input of every window of $2^k$ inputs above $2^{k-1}$. The window
+  bound of WideWindow gives $k \le 17$ ([PairReading](Rule30Open/Complexity/PairReading.md)), and a kernel run of the
+  past light cone of $c(393{,}216)$ on the step laws of [PackedCone](Rule30Open/Complexity/PackedCone.md) gives
+  $k = 18$ ([CenterRung18](Rule30Open/Complexity/CenterRung18.md)).
 - **Reading the row from the left, for every $t$.** For $a \le 13$ an ordered decision diagram that reads the row from
   the left needs $2^a$ nodes at level $a$ at every $t$ from a threshold on, since white and single black cell
   completions tell the $2^a$ settings of the $a$ leftmost cells apart
   ([LateSeedCut](Rule30Open/Complexity/LateSeedCut.md), [LateSeedCutWide](Rule30Open/Complexity/LateSeedCutWide.md)).
 
-Computed: no automaton under 131,070 states computes the column; linear complexity $n/2$; no learned shortcut.
+Computed: no automaton under 131,070 states computes the column; linear complexity $n/2$; no learned shortcut; the
+first rung holds for $k \le 23$, and every one-tape machine reads every digit and one more cell on every $n < 2^{19}$
+([restricted models](negative-results/complexity/restricted-models.md)).
 
 Where it stops: a lower bound for the single starting cell amounts to an exponential lower bound for one explicit
 function ([why it is hard](negative-results/complexity/problem-three-barrier.md)), and the route through a reduction
