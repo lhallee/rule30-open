@@ -3,7 +3,7 @@ title: Exact one-tape converters make time O(n log n) the same question for unar
 category: complexity
 problems: [3, 1]
 status: paper
-formalization: wanted
+formalization: partial
 evidence: [computations/unary_sandwich.py, tests/test_unary_sandwich.py]
 ---
 
@@ -61,7 +61,8 @@ $T(n) = O(n \log n)$ as $n \to \infty$.
    $$U_O \iff B_O \implies \texttt{Problem3} \implies \texttt{Problem3Verbal} \implies \texttt{Problem3Robust}
    \implies \text{Problem 1} \iff U_o .$$
    The implications from `Problem3` on and the last equivalence are the kit's, in Lean; $U_O \iff B_O$ and
-   $B_O \implies$ `Problem3` are proved below on paper.
+   $B_O \implies$ `Problem3` are proved below on paper and in Lean
+   ([UnaryConverter](../../Rule30Open/Complexity/UnaryConverter.md)).
 4. **Exact order.** If Problem 1 holds and $B_O$ fails, as it does if the kit's `Problem3` fails, the one-tape time of
    $L_1$ has order exactly $n \log n$: some unary machine decides it in time $O(n \log n)$, and every unary machine that
    decides it takes at least $\varepsilon n \log n$ steps for infinitely many $n$, with $\varepsilon > 0$ depending on
@@ -203,9 +204,10 @@ and 2fdb1bb) has a converter between unary and binary input, a statement in time
 The converters are the textbook constructions and the crossing-sequence counts are Hennie's method; the exact step
 counts, the sandwich and the prefix form are what this entry adds.
 
-A Lean proof of items 1 to 3 would follow [QuadraticTime](../../Rule30Open/Complexity/QuadraticTime.md): named
-states and symbols coded into the kit's types, walk lemmas, and the tape between passes written out. The unary model
-is in the kit's equivalent forms, which depend on Mathlib, and this repository builds only against the kit's core.
+[UnaryConverter](../../Rule30Open/Complexity/UnaryConverter.md) proves items 1 to 3 in core Lean: both converters as
+concrete tables with their exact step counts, $U_O \iff B_O$ and $U_O \implies$ `Problem3`. It restates the unary
+model in core Lean, which is the kit's `OneTapeGap.TM` up to renaming, since the kit's equivalent forms depend on
+Mathlib and this repository builds only against the kit's core. Items 4 to 6 are proved on paper only.
 
 ## Reproduce
 

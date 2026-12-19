@@ -5,7 +5,7 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 265 Lean modules with 1284
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 266 Lean modules with 1292
 headline theorems, 90 findings and 101 negative results.
 
 ## The problems
@@ -160,6 +160,10 @@ Proved in Lean:
 
 - **An upper bound.** A one-tape machine computes $c(n)$ in $2n^2 + 2n \log_2 n + O(n)$ steps
   ([QuadraticTime](Rule30Open/Complexity/QuadraticTime.md)).
+- **Unary input.** Two one-tape converters between the input $1^n$ and the kit's binary input run in $O(n \log n)$
+  steps, so no unary machine deciding $c(n)$ in time $O(n \log n)$ is the same statement as no binary one, and it
+  implies the kit's `Problem3` ([UnaryConverter](Rule30Open/Complexity/UnaryConverter.md), [the unary
+  sandwich](findings/complexity/unary-sandwich.md)).
 - **Lower bounds for a row given as input.** Each is linear in the cone and separates Rule 30 from the linear rules
   such as Rule 90: a decision tree reads at least $2t$ cells ([QueryDepth](Rule30Open/Complexity/QueryDepth.md)); the
   center after $t$ steps has at least $2^{2t-1}$ nonzero Walsh coefficients

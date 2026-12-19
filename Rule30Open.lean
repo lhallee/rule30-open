@@ -265,6 +265,7 @@ public import Rule30Open.Complexity.PairReading
 public import Rule30Open.Complexity.GammaDomain
 public import Rule30Open.Complexity.PackedCone
 public import Rule30Open.Complexity.CenterRung18
+public import Rule30Open.Complexity.UnaryConverter
 
 /-! The whole library. Each module's path names its category, and each has its natural-language argument beside it,
 a Markdown file of the same name. -/

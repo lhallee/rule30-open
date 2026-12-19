@@ -3,7 +3,7 @@
 Every result in this repository, by category. `python scripts/catalog.py write` generates this page from the
 front matter of the entries; edit the entries, not this page.
 
-265 Lean modules with 1284 headline theorems, 90 findings (proved on paper,
+266 Lean modules with 1292 headline theorems, 90 findings (proved on paper,
 computed or conjectured) and 101 negative results. Prize problem 1 asks whether the center column
 is eventually periodic, 2 whether its density of black cells tends to 1/2, and 3 whether computing its cell `n`
 takes effort of order `n`.
@@ -22,7 +22,7 @@ takes effort of order `n`.
 | [Random rows](#random-rows) | 3 | 2 | 2 |
 | [Statistics](#statistics) | 0 | 0 | 4 |
 | [Learned models](#learned-models) | 0 | 0 | 2 |
-| [Complexity](#complexity) | 24 | 8 | 24 |
+| [Complexity](#complexity) | 25 | 8 | 24 |
 
 ## Open work
 
@@ -50,7 +50,6 @@ approach stopped.
 - [The kit's western phase test separates the phases of 8,440 of the 8,798 primitive necklaces of period 2 to 16 at its own sizes and of all but five with a strip of 10 or 12 cells at depth 63, and for one of the five the kit's ambiguity theorem implies that no strip separates its phases](findings/columns/western-phase-classes.md): problem 1
 - [Beside a white left half, a column that repeats from time 0 a word of primitive length up to 26 with a black letter fails a black-phase check within 63 steps of its first black letter, whatever lies right of it](findings/columns/white-start-checks.md): problem 1
 - [A late seed (R, d) acts on the a leftmost cells of the cone by a permutation of the 2(R + d + 1) cells next to the cut that does not depend on a, and for even a the first two seeds give the same centers and change the white center of exactly 2^(a/2) of the 2^a settings, so late-seed separation needs a ≤ 2 Rmax for even a ≥ 4](findings/complexity/late-seed-probes.md): problem 3
-- [Exact one-tape converters make time O(n log n) the same question for unary and binary input, so on unary input the kit's Problem 3 lies between no time O(n log n) and no time o(n log n), which is Problem 1](findings/complexity/unary-sandwich.md): problems 3, 1
 - [From almost every left half every admissible driver has black cells of upper density at most d* = 0.77291, the root of h(d) = d, and the driver-density conjecture S_B is a large-deviation bound for the center column with column 1 random; from the white half the admissible words with b black cells number at most 1.35 times their mean count over random left halves for n from 20 to 150, and at most 0.69 times it when b ≥ 0.68 (n - 1)](findings/diagonals/driver-first-moment.md): problem 2
 - [A sound abstraction of the seed rows by a window of times before the onset front gives T_j at most ceil(3j/2) + 5 for every seed and every j up to 1,252, at most ceil(8j/5) up to 87,866, and the exact latest onset to depth 88; the bound's slope falls from 2.03 to about 1.52 as the window grows from 0 to 8 times](findings/diagonals/seed-window-bounds.md): problem 2
 - [Over every pair word of period P at most 16, the front walk's largest cycle mean is at most 5/2, reached only by pairs of least period 6 and 7; from the start of a regime after a doubling it exceeds slope 5/2 by at most 21.5, its largest excess anywhere is at most 88.5, between 4P and 5.6P for P from 10 to 16, and the single cell's walk to depth 87,866 is a path of these graphs](findings/diagonals/walk-eigenvalue.md): problem 2
@@ -90,6 +89,7 @@ approach stopped.
 - [The GF(2) rank of the cone across a left cut after a cells is 2 + floor(2^a / 3) for every a ≤ t - 3 and t ≤ 14, spanned by the settings without an alternating stripe ending 11, and no window of fixed width carries it to every t](findings/complexity/left-cut-rank.md): problem 3
 - [Problems 1 and 3 follow from space lower bounds for the center column, and space √(n log n) suffices](findings/complexity/space-ladder.md): problems 3, 1
 - [The center column is computed in space √(n log n), and each simulation sets a threshold that a space lower bound must pass](findings/complexity/space-thresholds.md): problems 3, 1
+- [Exact one-tape converters make time O(n log n) the same question for unary and binary input, so on unary input the kit's Problem 3 lies between no time O(n log n) and no time o(n log n), which is Problem 1](findings/complexity/unary-sandwich.md): problems 3, 1
 - [After a period doubling to period 2p the next white diagonal comes m(p) depths later; m(p) is computed for p up to 16, exceeds 49 for every p but 1, 2 and 5, grows like a minimum of fair waiting times, and no structured family of start words gives short gaps to p = 40](findings/diagonals/doubling-gaps.md): problem 2
 - [The eternal rows of rule 30 with a black frame cell in the left-edge frame form a compact set on which the step is an isometry and every orbit closure is a finite cycle or a 2-adic odometer; every row white left of a black cell converges to exactly one eternal orbit, its shadow, and for the first 22 diagonals all rows share the single cell's cycle](findings/diagonals/eternal-shadow.md): problem 2
 - [Where the left diagonals turn white, to depth 100,000](findings/diagonals/left-records.md): problem 1
@@ -737,6 +737,7 @@ Prize Problem 3, and what an answer either way would imply.
 | [The derivative of the center along the second cell of its cone is the parity of a diagonal, and the right corner repeats one step in as an AND](Rule30Open/Complexity/SecondCells.md) | [`Complexity.SecondCells`](Rule30Open/Complexity/SecondCells.lean) | `center_flip_second`, `second_derivative_flip`, `center_step_corner`, `center_second_shield`, `center_second_and` | 3 | extends a kit result |
 | [The stripe grows by two cells every nine steps, so t - 2k fixed cells make the center constant for t ≥ 9(k + 1), and the least certificate is below t - 1 for every t ≥ 18, and at t = 16, 17 by computation](Rule30Open/Complexity/StripeGrowth.md) | [`Complexity.StripeGrowth`](Rule30Open/Complexity/StripeGrowth.lean) | `stripe_grow`, `stripe_far`, `far_stripe_center`, `farStripe_constOn`, `farStripeRow_isSome` | 3 | extends a kit result |
 | [A 2-automatic array of two indices with eventually periodic rows has row periods O(j), so Rule 30's diagram of right diagonals is not 2-automatic if the right-edge cycles grow faster than linearly; Rule 90's is 2-automatic](Rule30Open/Complexity/TwoIndex.md) | [`Complexity.TwoIndex`](Rule30Open/Complexity/TwoIndex.lean) | `twoIndex_row_period_le`, `twoIndex_row_period_le_of_periodic`, `twoIndex_diag_automatic`, `rule30_twoIndex_not_recognizable`, `rule30_twoIndex_not_recognizable_of_leastExp`, `rule30_twoIndex_not_recognizable_of_white_runs`, `rule30_twoIndex_center_automatic`, `rule90_twoIndex_recognizable`, `rule90_spacetime_recognizable` | 3 | not in the kit |
+| [Both converters of the unary sandwich run in O(n log n) steps, so in core Lean no unary decider in time O(n log n) is the same as no binary one and implies the kit's Problem 3](Rule30Open/Complexity/UnaryConverter.md) | [`Complexity.UnaryConverter`](Rule30Open/Complexity/UnaryConverter.lean) | `UnaryConverter.problem3_of_uO`, `UnaryConverter.uO_iff_bO`, `UnaryConverter.decidesInTime_unaryTM`, `UnaryConverter.computes_binaryOfUnary`, `UnaryConverter.u2b_phase`, `UnaryConverter.b2u_phase`, `UnaryConverter.u2bTime_eq`, `UnaryConverter.b2uTime_eq` | 3 | connects to the kit |
 
 **Findings**
 
@@ -749,7 +750,7 @@ Prize Problem 3, and what an answer either way would imply.
 | [The right-edge cycle length L_n of the single cell doubles at 36 of the levels n ≤ 84 and reaches 2^36, about 2^(0.43 n), and two exact parities decide whether a stall of the period lasts one diagonal, two, or more; L_n / n unbounded, equivalently white runs W(2^m) = o(2^m) along a subsequence, is conjectured and would make Rule 30's diagram not 2-automatic](findings/complexity/right-edge-cycles.md) | conjecture | 3 | partial |
 | [Problems 1 and 3 follow from space lower bounds for the center column, and space √(n log n) suffices](findings/complexity/space-ladder.md) | proved on paper | 3, 1 | partial |
 | [The center column is computed in space √(n log n), and each simulation sets a threshold that a space lower bound must pass](findings/complexity/space-thresholds.md) | proved on paper | 3, 1 | partial |
-| [Exact one-tape converters make time O(n log n) the same question for unary and binary input, so on unary input the kit's Problem 3 lies between no time O(n log n) and no time o(n log n), which is Problem 1](findings/complexity/unary-sandwich.md) | proved on paper | 3, 1 | wanted |
+| [Exact one-tape converters make time O(n log n) the same question for unary and binary input, so on unary input the kit's Problem 3 lies between no time O(n log n) and no time o(n log n), which is Problem 1](findings/complexity/unary-sandwich.md) | proved on paper | 3, 1 | partial |
 
 **Negative results**
 

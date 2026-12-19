@@ -730,6 +730,8 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   On unary input the kit's Problem 3 lies between two statements about the one-tape time of $\{1^n : c(n) = 1\}$
   that differ only in $O$ against $o$ at $n \log n$: the upper one is, through exact converters, the binary statement
   for time $O(n \log n)$, and the lower one is Problem 1 ([the unary sandwich](findings/complexity/unary-sandwich.md)).
+  Both converters, their exact step counts, $U_O \iff B_O$ and "no unary decider in time $O(n \log n)$ implies the
+  kit's `Problem3`" are theorems in core Lean ([UnaryConverter](Rule30Open/Complexity/UnaryConverter.md)).
 - **The cone as a Boolean function.** *Computed, with a proof.* An alternating left half fixes the center cell for
   every right half once $t \ge 8$ or 9, so the $2^t$ left halves give at most $2^t - 2$ functions of the right half;
   reading the row from the right gives far fewer subfunctions at $t \le 10$. No lower bound follows
@@ -1149,6 +1151,6 @@ In order of the assessment above.
    - *Period two, ether tails.* (R) on ether tails, through a bound on the top of a defect in front of the ether
      (item 5).
    - *Lean.* The combinatorial core of [compact certificates](negative-results/columns/compact-certificates.md), a
-     König argument on finite windows in core Lean; and the converter from unary to binary input of [the unary
-     sandwich](findings/complexity/unary-sandwich.md), which would make "no unary decider in time $O(n \log n)$
-     implies the kit's `Problem3`" a theorem.
+     König argument on finite windows in core Lean; and items 4 to 6 of [the unary
+     sandwich](findings/complexity/unary-sandwich.md), the crossing-sequence bounds of Hennie's method, beside its
+     converters, which [UnaryConverter](Rule30Open/Complexity/UnaryConverter.md) proves.
