@@ -165,6 +165,8 @@ public import Rule30Open.PeriodTwo.WedgeLadderQ01
 public import Rule30Open.PeriodTwo.ChannelLanguage
 public import Rule30Open.PeriodTwo.HeldSimilarity
 public import Rule30Open.PeriodTwo.HeldClasses
+public import Rule30Open.PeriodTwo.FewBlack
+public import Rule30Open.PeriodTwo.GapMass
 public import Rule30Open.Diagonals.LeftMemory
 public import Rule30Open.Diagonals.SettledRuns
 public import Rule30Open.Diagonals.SettledSlope

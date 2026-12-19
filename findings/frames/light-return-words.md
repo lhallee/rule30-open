@@ -1,13 +1,13 @@
 ---
-title: Every periodic point of the right-edge map besides 0 and rain leaves rain through one state up to a time rotation, so the conjecture that rain is all is, for each even period, the finiteness of one tree; the two children of a node have children with the parity of the node's last word, the tree for period L contains the tree for L/2 with two children hung on each leaf, and it is finite to period 64 with depths 0, 1, 3, 4, 14, 103
+title: Every periodic point of the right-edge map besides 0 and rain leaves rain through one state up to a time rotation, so the conjecture that rain is all is, for each even period, the finiteness of one tree; the two children of a node have children with the parity of the node's last word, the tree for period L contains the tree for L/2 with two children hung on each leaf, and it is finite to period 128 with depths 0, 1, 3, 4, 14, 103, 2032
 category: frames
 problems: [3]
 status: paper
 formalization: wanted
-evidence: [computations/light_return_words.py]
+evidence: [computations/light_return_words.py, computations/edge_tree.py, tests/test_edge_tree.py]
 ---
 
-# Every periodic point of the right-edge map besides 0 and rain leaves rain through one state up to a time rotation, so the conjecture that rain is all is, for each even period, the finiteness of one tree; the two children of a node have children with the parity of the node's last word, the tree for period L contains the tree for L/2 with two children hung on each leaf, and it is finite to period 64 with depths 0, 1, 3, 4, 14, 103
+# Every periodic point of the right-edge map besides 0 and rain leaves rain through one state up to a time rotation, so the conjecture that rain is all is, for each even period, the finiteness of one tree; the two children of a node have children with the parity of the node's last word, the tree for period L contains the tree for L/2 with two children hung on each leaf, and it is finite to period 128 with depths 0, 1, 3, 4, 14, 103, 2032
 
 In the right-edge frame Rule 30 is $\Phi(y) = y \oplus (2y \lor 4y)$ on the 2-adic integers: bit $e$ of $\Phi(y)$ is
 $y(e) \oplus (y(e-1) \lor y(e-2))$. A nonzero point with $\Phi^L(y) = y$ is, after dividing by a power of two, an odd
@@ -22,7 +22,7 @@ the odd $y$ modulo $2^n$ with $\Phi^L(y) \equiv y$ are the walks $W_0, \ldots, W
 $\Phi$ for $L = 2, 4, 8$ and $n \le 11$). *Rain* is the two walks in which every word from $W_1$ on alternates and
 consecutive words from $W_1$ on are complementary; they are the points $2^m(\pm 1/3)$ of the conjecture under study,
 that rain and 0 are the only periodic points ([edge periodic points](edge-periodic-points.md), proved there for
-$128 \nmid L$). With $A$ alternating, the *rain states* are the four states the rain walks pass through after the
+$256 \nmid L$). With $A$ alternating, the *rain states* are the four states the rain walks pass through after the
 start: the two level-1 states $(1\cdots1, A)$ and the two states $(A, \lnot A)$, as in that finding. A node *has
 children* when its right side has even weight.
 
@@ -62,9 +62,10 @@ $L \ge 8$ ($(P, P)$ no longer dies after one step) is
 $|v \lor w| + |v \lor \lnot w| = 2|v| + (L - |v|) = |v| + L \equiv |v| \pmod 2$ for $L$ even. So if $|v|$ is odd,
 exactly one child has children; if $|v|$ is even, both have children or neither does. This is one step only and says
 nothing about whether the children's subtrees are infinite. (The identity is checked over all pairs of words of length
-$L \le 8$, and the consequence on every node of $\mathcal{T}_L$ for $L \le 64$, `fertility_counts`. The case $|v|$
-odd does not occur in $\mathcal{T}_8$ or $\mathcal{T}_{16}$; it occurs at 208 of the 527 inner nodes of
-$\mathcal{T}_{32}$ and 20,640 of the 42,943 inner nodes of $\mathcal{T}_{64}$.)
+$L \le 8$, and the consequence on every node of $\mathcal{T}_L$ for $L \le 64$, `fertility_counts`, and for $L = 128$,
+`computations/edge_tree.py`. The case $|v|$ odd does not occur in $\mathcal{T}_8$ or $\mathcal{T}_{16}$; it occurs at
+208 of the 527 inner nodes of $\mathcal{T}_{32}$, 20,640 of the 42,943 inner nodes of $\mathcal{T}_{64}$ and 17,912,832
+of the 35,845,439 inner nodes of $\mathcal{T}_{128}$.)
 
 **4. Doubling embeds $\mathcal{T}_{L/2}$ in $\mathcal{T}_L$.** Let $N = L/2$ be even and extend words on
 $\mathbb{Z}/N$ periodically to $\mathbb{Z}/L$ (this sends $P$ to $P$). For a state $(u, v)$ on $\mathbb{Z}/N$, the
@@ -80,16 +81,20 @@ $\mathcal{T}_N$ for $N = 2, 4, 8, 16$, `tests/test_light_return_words.py`.)
 
 ## Computed
 
-`python -m computations.light_return_words` gives $\mathcal{T}_L$ for $L = 2, \ldots, 64$:
+`python -m computations.light_return_words` gives $\mathcal{T}_L$ for $L = 2, \ldots, 64$, and the C program of
+`computations/edge_tree.py` gives the same trees and $\mathcal{T}_{128}$ (which the Python tree, run to the end,
+confirms in about ten minutes):
 
-| $L$ | 2 | 4 | 8 | 16 | 32 | 64 |
-|---|---|---|---|---|---|---|
-| nodes | 1 | 3 | 15 | 31 | 1,055 | 85,887 |
-| depth | 0 | 1 | 3 | 4 | 14 | 103 |
+| $L$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|---|---|
+| nodes | 1 | 3 | 15 | 31 | 1,055 | 85,887 | 71,690,879 |
+| depth | 0 | 1 | 3 | 4 | 14 | 103 | 2,032 |
 
-All six are finite, so by 2 the only nonzero periodic points of period dividing 64 are rain, which agrees with
-[the edge periodic points](edge-periodic-points.md) by a different count. The depths are the transients $T_k$ quoted
-there.
+All seven are finite, so by 2 the only nonzero periodic points of period dividing 128 are rain. To period 64 this
+agrees with [the edge periodic points](edge-periodic-points.md) by a different count; at period 128 it is the
+computation that finding quotes. The depths are the transients $T_k$ quoted there. A deepest walk of
+$\mathcal{T}_{128}$, entered at level 2, spells an odd $y$ with $\Phi^{128}(y) \equiv y \pmod{2^{2035}}$, checked by
+applying $\Phi$.
 
 ## The branching heuristic
 
@@ -98,7 +103,7 @@ branching process. Lemma 3 shows that it is not a branching process with indepen
 children and $|v|$ odd, exactly one child has children, and with $|v|$ even, both children have children or neither
 does. A node with children thus has one child with children, or either zero or two. Criticality would need the two
 outcomes of the even case to be equally frequent. That stays a heuristic; it is consistent with the erratic depths
-(4, 14, 103). A proof has to find structure the coin model lacks.
+(4, 14, 103, 2,032). A proof has to find structure the coin model lacks.
 
 ## Where it stops
 
@@ -115,5 +120,7 @@ reduces each period to the finiteness of the subtrees after a doubling, and that
 
 ```bash
 python -m computations.light_return_words --k-max 6     # trees and Lemma 3 counts to L = 64: a few seconds
-python -m pytest tests/test_light_return_words.py
+python -m computations.edge_tree --periods 2,4,8,16,32,64,128    # the same to L = 128 in C: a few seconds
+python -m computations.edge_tree --walk 128             # the deepest walk of T_128, checked by applying Phi
+python -m pytest tests/test_light_return_words.py tests/test_edge_tree.py
 ```

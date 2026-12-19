@@ -10,8 +10,8 @@ evidence: [computations/edge_periodic_full.py, tests/test_edge_periodic_full.py,
 # The classification of the right-edge map's periodic points for every period stops at reachability; the one-step death of the branch state holds only for period 4, a column of least period 2^j is not always complemented by half its period, and no potential independent of the right edge can work since the full column graph has 99 and 13,875 live states at periods 4 and 8 against the 5 reachable from the edge
 
 **Question.** [Edge periodic points](../../findings/frames/edge-periodic-points.md) shows that, apart from 0, the only
-2-adic integers $y$ with $\Phi^L(y) = y$, $\Phi(y) = y \oplus (2y \lor 4y)$, are $2^m(\pm 1/3)$ when $128 \nmid L$
-(exact computation of the column graph $G_L$; period 4 in Lean, [EdgePeriodFour](../../Rule30Open/Frames/EdgePeriodFour.md)),
+2-adic integers $y$ with $\Phi^L(y) = y$, $\Phi(y) = y \oplus (2y \lor 4y)$, are $2^m(\pm 1/3)$ when $256 \nmid L$
+(exact computation of the column graph $G_L$, and at period 128 of the tree of the branch state; period 4 in Lean, [EdgePeriodFour](../../Rule30Open/Frames/EdgePeriodFour.md)),
 and conjectures it for every $L$. A proof for every $L = 2^k$ would say that no row white to the right of some cell,
 other than the white row and the rain rows, ever comes back moved at the speed of light. Three routes to that proof
 stop at the steps below.
@@ -56,10 +56,11 @@ nothing above it is forced.
 
 **Route 2: copy the period-4 death.** The branch state $(u, u)$ dies at the next step only when $3L/4$ is odd, that
 is only for $L = 4$ (`dead_square_weight`: weights 3, 6, 12, 24 for $L = 4, 8, 16, 32$). For $L \ge 8$ the branch lives
-on, which is where the escape depths $T_3 = 3$, $T_4 = 4$, $T_5 = 14$, $T_6 = 103$ of the finding come from. Every
+on, which is where the escape depths $T_3 = 3$, $T_4 = 4$, $T_5 = 14$, $T_6 = 103$, $T_7 = 2{,}032$ of the finding come
+from. Every
 non-rain walk still passes through $(u, u)$ for every even $L$ (item 3); what fails for $L \ge 8$ is that its subtree
 dies after one step. A proof for every $k$ needs the finiteness of the whole tree from $(u, u)$, whose depths grow
-(1, 3, 4, 14, 103 for $k = 2, \dots, 6$), not the death of one state.
+(1, 3, 4, 14, 103, 2032 for $k = 2, \dots, 7$), not the death of one state.
 
 **Route 3: a potential.** A quantity that strictly decreases, or decreases in a well-founded order, along every walk of
 $G_L$ would kill every infinite walk, including those from states that the start never reaches. But the full graph has

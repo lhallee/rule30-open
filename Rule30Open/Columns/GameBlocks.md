@@ -84,7 +84,8 @@ does not exclude at any width up to 14. The kit's other families, a black run fo
 (`Rule30BlackRunBlocks`) and a white run followed by a tail (`Rule30UniformWhitePadding`, `Rule30ShortTail` and their
 relatives), need runs long enough that every block they exclude has period above 14. So the 32 blocks here are new.
 The block $00000001 = 0^71$ extends the kit's $0^q1$ from $q \ge 9$ to $q = 7$; $q = 8$ stays open, since the game
-excludes no block of period 9 at any width up to 14.
+excludes no block of period 9 at any width up to 14, and the kit's mode certificates cannot reach it at strip widths up
+to 24 ([white end eight](../../negative-results/columns/white-end-eight.md)).
 
 A certificate at width $K$ gives one at every larger width, since a play of the larger game, read on its first $K$
 cells, is a play of the smaller one; so the survey's widths 6, 10 and 14 find every block the game excludes at a width

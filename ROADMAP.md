@@ -100,7 +100,9 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
     blocks](findings/columns/class-blocks.md), [ClassBlocks](Rule30Open/Columns/ClassBlocks.md) and the modules it
     links); the plain game at 15 and 16 cells closes three more blocks of periods 14 to 16, in Lean
     ([GameBlocksWide](Rule30Open/Columns/GameBlocksWide.md)); the kit excludes every
-    $1\,0^q$ with $q \ge 9$ and every block followed by exponentially many white cells. After nine 1s, following the
+    $1\,0^q$ with $q \ge 9$ and every block followed by exponentially many white cells, and its mode certificates
+    cannot reach $q = 8$ at strip widths up to 24, since there cell 1 takes both colors at seven white phases
+    ([white end eight](negative-results/columns/white-end-eight.md)). After nine 1s, following the
     cells beside the column extends the kit's long black runs to every period whose runs of nine or more 1s are
     separated by segments that the possible windows of three cells follow: exactly the 77 blocks with nine 1s in a row
     of period at most 16 that the game excludes, 616 blocks up to period 22, and families such as $1^a 0^b 1 0$, $1^a 0
@@ -234,7 +236,10 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   and only the black block is proved.
 - **Period two through the held column.** *Open, hard.* It reduces to an integer map with the shape of a Collatz problem
   ([HeldColumn](Rule30Open/PeriodTwo/HeldColumn.md)); every integer below $2^{52}$ fails ([left half
-  alone](findings/period-two/left-half-alone.md)), the kit proves its Q01 for starts of width at most 52, against the
+  alone](findings/period-two/left-half-alone.md)), the kit proves its Q01 for starts of width at most 52, here it holds
+  in Lean for every start with at most twelve black cells, at any depths, though the starts that survive a given number
+  of steps grow about 2.4-fold per black cell, so counting black cells alone cannot finish
+  ([FewBlack](Rule30Open/PeriodTwo/FewBlack.md)), against the
   white right half no left half within depth 32,754 keeps the center alternating, in Lean
   ([WhiteRightHalf](Rule30Open/PeriodTwo/WhiteRightHalf.md), the kit's milestone `CQ01Empty` for those widths), and no
   finite certificate exists in the forms tried ([no certificate](negative-results/period-two/no-finite-certificate.md)).
@@ -285,7 +290,9 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   ([the census](findings/period-two/gate-census.md)). The last two exclude period two outright, and the lock does so in
   Lean for every half that enters it, whatever lies beyond column 32 ([SevenLock](Rule30Open/PeriodTwo/SevenLock.md)),
   so `Q01Gap` alone would exclude every configuration whose right half has at most 20 cells when its center starts to
-  alternate.
+  alternate. The kit's main branch makes `Q01Gap` a recursion on the number of black cells, `MassDiverges`, and proves
+  its first case; here its case of forty black cells holds in Lean, with the least horizon 116, though the starts the
+  recursion examines grow about 1.2-fold per black cell ([GapMass](Rule30Open/PeriodTwo/GapMass.md)).
   The kit's main branch also excludes period two from its wedge hypotheses, BWH together with SmallRW. Here BWH alone
   suffices, and so does its weakening to infinitely many depths with any horizon: these imply BinaryCTS, the kit's
   constant-tail separator for binary rather than hard-core streams, and BinaryCTS is exactly the kit's `Q01`, which is
@@ -407,7 +414,7 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   with `evolve` ([LightReturnClassified](Rule30Open/Frames/LightReturnClassified.md)), a row white right of a black
   cell that does so with 64 not dividing $L$ is a rain row, in Lean
   ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md)), and by exact computation the
-  right-edge map has no periodic point of period not divisible by 128 but 0 and the rain pair $\pm 1/3$ with its
+  right-edge map has no periodic point of period not divisible by 256 but 0 and the rain pair $\pm 1/3$ with its
   shifts ([edge periodic points](findings/frames/edge-periodic-points.md)). The cycle data of the right-edge map cannot decide Problem 2, nor Problem 1 if $L_t > t$ for every large $t$: a map
   with every cycle length of Rule 30's, differing from it on a set of small measure, reads any prescribed center column
   except at the times $t$ with $L_t \mid t$ ([diagonal freedom](negative-results/frames/diagonal-freedom.md)).
@@ -638,8 +645,8 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   the transducers of the powers of the right-edge step
   grow at every squaring for $k \le 4$ ([automaton-group sections](negative-results/complexity/automaton-group-sections.md)).
   Apart from 0 and the shifted rain pair $2^m(\pm 1/3)$, the right-edge map $\Phi(y) = y$ xor ($2y$ or $4y$) has no
-  2-adic periodic point of period not divisible by 128: a column-graph reduction plus an exact computation for
-  $L \le 64$, with period 4 in Lean ([EdgePeriodFour](Rule30Open/Frames/EdgePeriodFour.md), [edge periodic
+  2-adic periodic point of period not divisible by 256: a column-graph reduction plus an exact computation for
+  $L \le 128$, with period 4 in Lean ([EdgePeriodFour](Rule30Open/Frames/EdgePeriodFour.md), [edge periodic
   points](findings/frames/edge-periodic-points.md)). Every periodic point has a power-of-two least period, and an odd
   period forces the white row, in Lean on the kit's own map ([EdgeOddPeriods](Rule30Open/Frames/EdgeOddPeriods.md)).
   For every period $L$ not divisible by 32, the only edge codes with a black edge cell that return after $L$ steps are
@@ -654,15 +661,15 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   every period, and its kernel evaluation at period 32 shows that the only codes of period 32 with a black edge cell
   are the rain codes, so a row white right of a black cell that comes back moved at the speed of light after $L$ steps,
   64 not dividing $L$, is a rain row, in Lean
-  ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md)). For periods divisible by 64 but not by 128 the
-  classification rests on the exact computation above. On paper, for every even $L$, every periodic point other than 0
+  ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md)). For periods divisible by 64 but not by 256 the
+  classification rests on the exact computations above. On paper, for every even $L$, every periodic point other than 0
   and $2^m(\pm 1/3)$ passes through one branch state $(P, P)$, up to rotation, so the classification at period $L$ is
   equivalent to the finiteness of one tree $T_L$, and the tree for $L/2$ embeds in it with two antiperiodic children
-  on each leaf; $T_L$ is finite for $L \le 64$ with depths 0, 1, 3, 4, 14, 103 (computed)
+  on each leaf; $T_L$ is finite for $L \le 128$ with depths 0, 1, 3, 4, 14, 103, 2032 (computed)
   ([light-return words](findings/frames/light-return-words.md)). Proving it for every $L = 2^k$ stays open: the full
   column graph has many live states (99 at $L = 4$, 13,875 at $L = 8$), so any proof must use the white right half
   ([edge periodic classification](negative-results/frames/edge-periodic-classification.md)).
-  The escape depth from the rain pair is $T_k = 0, 1, 3, 4, 14, 103$ for $k \le 6$, so the seed-uniform bound
+  The escape depth from the rain pair is $T_k = 0, 1, 3, 4, 14, 103, 2032$ for $k \le 7$, so the seed-uniform bound
   $J_k \le T_k + 2$ is loose from $k = 5$ on and is a dead end for $L_n / n$ ([seed-uniform escape
   depth](negative-results/complexity/seed-uniform-escape-depth.md)). Whether the rain pair is the only periodic point
   at every period is open (conjecture).

@@ -5,8 +5,8 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 220 Lean modules with 1059
-headline theorems, 78 findings and 93 negative results.
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 222 Lean modules with 1067
+headline theorems, 78 findings and 94 negative results.
 
 ## The problems
 
@@ -121,7 +121,7 @@ Proved in Lean:
   $t - 2\lfloor t/9 \rfloor + 2$ ([StripeGrowth](Rule30Open/Complexity/StripeGrowth.md)).
 - **Automaticity.** Rule 90's space-time diagram is 2-automatic in two indices, and Rule 30's is not if its right-edge
   cycles grow faster than linearly ([TwoIndex](Rule30Open/Complexity/TwoIndex.md)). Every periodic point of the
-  right-edge map has a power-of-two least period, and by exact computation for periods not divisible by 128 the only
+  right-edge map has a power-of-two least period, and by exact computation for periods not divisible by 256 the only
   ones are 0 and the rain pair $\pm 1/3$ with its shifts ([EdgeOddPeriods](Rule30Open/Frames/EdgeOddPeriods.md),
   [edge periodic points](findings/frames/edge-periodic-points.md)). In Lean, with `evolve`, a row white right of some
   cell that comes back moved at the speed of light after $L$ steps, 32 not dividing $L$, is white or one of the two

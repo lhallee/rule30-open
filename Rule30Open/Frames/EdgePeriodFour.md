@@ -26,7 +26,7 @@ rows come back after 2 steps already. The Lean theorem covers only the codes wit
 (`Rule30EdgeStaircases.period_two_iff`), which this extends to period 4. Modulo 16 every odd code satisfies $T^4 c
 \equiv c$ (all 8 odd residues, against 8 of the 16 modulo 32; `tests/test_edge_periodic_points.py`), so the content is in the
 higher bits. [Edge periodic points](../../findings/frames/edge-periodic-points.md) extends it by computation to every period not divisible
-by 128.
+by 256.
 
 ## Argument
 

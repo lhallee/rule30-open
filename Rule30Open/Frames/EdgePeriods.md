@@ -36,5 +36,5 @@ to the right, $32 \nmid L$, is white or a translate of a rain row, and the rain 
 For $L = 2$ this is the kit's `Rule30EdgeStaircases.period_two_iff`.
 
 Core Lean only; `#print axioms period_iff` gives `propext` and `Quot.sound`. Periods divisible by 32 and not by 64 are
-covered in Lean by [EdgeTreeCheck](EdgeTreeCheck.md) (`period_32`); periods divisible by 64 and not by 128 only by the exact computation of [edge periodic points](../../findings/frames/edge-periodic-points.md); the
+covered in Lean by [EdgeTreeCheck](EdgeTreeCheck.md) (`period_32`); periods divisible by 64 and not by 256 only by the exact computations of [edge periodic points](../../findings/frames/edge-periodic-points.md); the
 classification for every period is a conjecture ([the routes](../../negative-results/frames/edge-periodic-classification.md)).

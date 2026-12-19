@@ -40,8 +40,8 @@ equals it.
 This is the reduction skeleton of the second lemma of [the light-return words](../../findings/frames/light-return-words.md).
 A periodic code that is not rain passes through a branch state. Both branch states are rotations in time of the one
 state $(P, P)$, with $P = 0101\ldots$. The classification of the codes of period $L$ is therefore the statement that no
-periodic walk of columns starts at that state. For $L \le 64$ that is the finite tree computed in that entry: 1,055
-nodes of depth 14 at $L = 32$, and 85,887 nodes of depth 103 at $L = 64$.
+periodic walk of columns starts at that state. For $L \le 128$ that is the finite tree computed in that entry: 1,055
+nodes of depth 14 at $L = 32$, 85,887 nodes of depth 103 at $L = 64$, and 71,690,879 nodes of depth 2,032 at $L = 128$.
 
 Not in this module:
 - the encoding of columns of an $L$-periodic code as $L$-bit words;
