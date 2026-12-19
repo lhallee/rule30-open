@@ -42,7 +42,8 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
 | 1 | Single blocks through traps | open | 16 of the 56 blocks of period 9, 23 of the 99 of period 10, 53 of the 186 of period 11, 96 of the 335 of period 12, 176 of the 630 of period 13, 334 of the 1,161 of period 14 and 612 of the 2,182 of period 15 come down to entry into some trap of the block, with a trap that every window of 20 cells can reach, in Lean, from walls at the edges of backgrounds periodic in time and space, all of which are known to period 14 and six of period 15, from the closed sets that driven right halves settle into, every block of periods 10 to 14 that a sampled half settles into a trap for (at 13 and 14 with windows of 16 cells), and from every locked window of 16 cells at periods 10 to 15, carried by its chain; for one block each of period 10, 11 and 12 every right half white past its first eight cells, to a bound of 1,610 to 3,058, enters, in Lean, and for two blocks of period 9 every right half white on its first $10^5$ cells or so enters from most phases; one block each of period 5 and 7 has a trap that passes the tests but that small halves almost never enter, and the four traps of the one block of period 6, which share their first 22 cells, fail the test in the game of 22 cells, and none of its windows of up to 22 cells is locked; entry into 360 other traps alone, most of them carried along a background's columns, is false, 184 of them in Lean, among them 48 natural traps that pass the test of reach but that a wider trap of their block is apart from, and the only trap of period 5, and 90 blocks need entry into one of several traps |
 | 1 | Least period four through the right half's lock | lead | every right half of up to 20 cells enters the kit's family by computation, up to 14 cells in Lean; open for the rest |
 | 1 | Least period four through the left half | open | no left half of up to 80 cells meets the kit's `C3`; depth 88 in Lean |
-| 1 | Every period through the left half | open | one statement per block (`LeftLatch`); no left half of up to 37 to 100 cells meets it at the lock-free periods |
+| 1 | Every period through the left half | open | one statement per block (`LeftLatch`); no left half of up to 37 to 100 cells meets it at the lock-free periods; beside a white left half every word of primitive length up to 26 with a black letter fails a black-phase check within 63 steps of its first black letter (computed) |
+| 1 | Every period through western returns | open | under the kit's open `CoprimeReturns` its argument would exclude 8,440 of the 8,798 primitive necklaces of period 2 to 16 (computed), and, under the same hypothesis for 63-cell western words, all but five with a strip of 10 or 12 cells at depth 63, one of which, 101010100, the kit's ambiguity theorem implies no strip separates; white or striped western segments at arbitrarily late times would give the hypothesis (Lean); on the first $2^{22}$ times every cutoff up to 4,060,841 has witnesses for every modulus from 2 to 16, at widths 19, 24 and 32 |
 | 1 | Period two through the held column | open, hard | a map with the shape of a Collatz problem; every integer below $2^{63}$ fails; the condition is a full 2-shift (Lean), whose rational points are preperiodic when the tail is a stripe (the kit) and in every case tried; on the ether no window at the top of a defect bounds it, with or without the condition (Lean, in part); every right half of up to 20 cells enters the kit's gap trap, where the kit's open `Q01Gap` decides it, or the kit's ether family or a new lock of period seven, which exclude it outright (the lock in Lean); BWH alone implies the kit's `Q01`, and one left-only statement `Q01Right(W)` excludes period two with no entry hypothesis (Lean); the map's iterates are 2-adic similarities on residue classes but affine on none, so the affine tools of the 3x+1 problem do not apply (Lean, with the 2-adic step on paper); a slope bound on the white runs of the gap class, open and false without a law of the free bits, implies `Q01Gap`, and with the gap law of the kit's main branch `CQ01Empty` (Lean) |
 | 1 | Least period three | open | $001$ through entry into one of four traps, into one of the four with `trap001b` replaced by `n111`, a trap of 111 cells that holds it, or into some trap, each implying the next, since entry into the kit's alone, false already at a right half of 25 cells, or into one of any three of either list, is false (Lean), $011$ through the left half |
 | 1 | 2-adic frames and exact reformulations | closed as tried | every form stops at a statement about the chaotic region |
@@ -52,7 +53,7 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
 | 2 | Invariant measures and random rows | closed | exact for random rows only |
 | 2 | Conservation laws | closed | none over four steps |
 | 2 | Bounds on runs | open | runs at most linear in their start time; slope 3/13 for black runs if the onset edge gains 2/3 per step (Lean) |
-| 2 | Density in rows and strips | proved in Lean for white cells | white density at least 2/5 in the single cell's triangle and in every strip of at least five columns (sharp in Lean, [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md)), 1/3 for three adjacent columns (sharp) and 5/18 for two, $(2J - 2)/5$ of the first $J$ right diagonals over a period; nothing for the center column alone or for black cells |
+| 2 | Density in rows and strips | proved in Lean for white cells | white density at least 2/5 in the single cell's triangle and in every strip of at least five columns (sharp in Lean, [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md)), 1/3 for three adjacent columns (sharp), 5/18 for two and 11/28 for four (the sharp constants for two and four columns open, in $[5/18, 3/10]$ and $[11/28, 2/5]$, every end in Lean), $(2J - 2)/5$ of the first $J$ right diagonals over a period; nothing for the center column alone or for black cells |
 | 2 | Statistics | no signal | the column passes every test tried |
 | 3 | An upper bound | proved in Lean | a one-tape machine of the kit's model computes $c(n)$ in $2n^2 + 2n \log_2 n + O(n)$ steps, so Problem 3 is the question whether the exponent 2 can fall to 1 |
 | 3 | A lower bound | closed with present methods | it amounts to an exponential lower bound for one explicit function |
@@ -259,9 +260,34 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   $P$, cannot come from that region; constraints have to come from the transients next to the center, which
   `LeftLatch`'s check reads, or from the branch choices of [SkeletonTree](Rule30Open/Diagonals/SkeletonTree.md) past
   depth 53,207, which are not examined ([the settled region and the
-  driver](negative-results/dynamics/settled-region-driver.md)). *Assessment:* each statement is of the kind of period
+  driver](negative-results/dynamics/settled-region-driver.md)). Beside a white left half, no column repeats from time 0
+  a word of primitive length up to 26 with a black letter: a black-phase check, `LeftLatch`'s check, fails within 63
+  steps of its first black letter, whatever lies right of the column. This settles the cases of the pinned kit's `CQ ω`
+  with the white left half for every such $\omega$, and the instances of the main branch's open `UBE` that start from
+  one black cell at $-1$ with a word black at times $-1$ and 0, read cyclically ([white-start
+  checks](findings/columns/white-start-checks.md)). *Assessment:* each statement is of the kind of period
   two and of `C3`; past the half's length the readings fail at the rate of fair coins, so computation settles bounded cases only,
   and only the black block is proved.
+- **Every period through western returns.** *Open.* The kit's main branch at commit 55fc21d asks, in
+  `Rule30WesternPhaseReturns`, whether two phases of a block that the center repeats can sit beside one western word,
+  the cells $-1, \ldots, -n$, and turns its Lean table of the 69 primitive necklaces of period 2 to 8 into a conditional
+  exclusion: under the open hypothesis `CoprimeReturns`, that equal 19-cell western words of the single seed recur
+  after every cutoff at lags with gcd 1, none of them is an eventual period (`no_short_period_of_returns`). The same
+  test separates the phases of 8,440 of the 8,798 primitive necklaces of period 2 to 16 at the kit's sizes, so the
+  kit's argument, run on these divisors, would exclude them under the same hypothesis, and under the hypothesis for
+  63-cell western words, which is stronger, all but five, with a strip of 10 or 12 cells. For one of the five,
+  101010100, the kit's `western_phase_ambiguity` implies that no strip separates its phases, and its
+  `no_two_window_divisor` shows that no comparison of western words between times of different histories can exclude
+  it ([western phase classes](findings/columns/western-phase-classes.md)). A western word returns after one step
+  exactly when it and the cell beyond each end are white or striped, and such segments of the single seed at
+  arbitrarily late times would give `CoprimeReturns`, in Lean ([WesternReturns](Rule30Open/Columns/WesternReturns.md),
+  local forms of the kit's `Rule30Equivalents.PeriodicPoints`). On the first $2^{22}$ times such segments occur at 22
+  times, the last at 3,526,272, and every cutoff up to 4,060,841 has witnesses of the hypothesis for every modulus from
+  2 to 16, at widths 19, 24 and 32, with waits 1.25 to 1.39 times those of uniform words ([western returns on the
+  orbit](findings/columns/western-returns-orbit.md)). *Assessment:* `CoprimeReturns` is a statement about the single
+  seed's western words after every cutoff, of the kind of the problem itself, and on the range computed its waits look
+  like those of uniform words, lengthened by clustered coincidences; for 101010100 an exclusion through equal western
+  words must use that both times lie in the single seed's one history.
 - **Period two through the held column.** *Open, hard.* It reduces to an integer map with the shape of a Collatz problem
   ([HeldColumn](Rule30Open/PeriodTwo/HeldColumn.md)); every integer below $2^{52}$ fails ([left half
   alone](findings/period-two/left-half-alone.md)), the kit proves its Q01 for starts of width at most 52, here it holds
@@ -617,12 +643,19 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   [StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md), from widths 5 to 9 by splitting a wider strip),
   and the orbit of $(11001)^\infty$ attains 2/5 for every $J$ (Lean,
   [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md)). The sharp
-  lower white densities of $J$ adjacent columns over all orbits are: $J = 1$: 0; $J = 2$: open, in $[5/18, 1/3]$;
-  $J = 3$: 1/3; $J = 4$: open, in $[11/28, 2/5]$ (computed); $J \ge 5$: 2/5. So a block of at least five columns
-  around the center column is at least 2/5 white for the single cell, and no argument valid for every orbit gives
-  more. The sharp value for two columns lies between 5/18
-  and 1/3 (open): the minimum cycle mean with free right inputs stays 5/18 for up to 8 remembered columns (computed),
-  and its minimizer is not an orbit at period 9. The center column alone has no such bound from any argument valid
+  lower white densities of $J$ adjacent columns over all orbits are: $J = 1$: 0; $J = 2$: open, in $[5/18, 3/10]$;
+  $J = 3$: 1/3; $J = 4$: open, in $[11/28, 2/5]$; $J \ge 5$: 2/5, every end in Lean
+  ([PairThreeTenths](Rule30Open/Foundations/PairThreeTenths.md),
+  [QuadWhiteDensity](Rule30Open/Foundations/QuadWhiteDensity.md)). So a block of at least five columns around the
+  center column is at least 2/5 white for the single cell, and no argument valid for every orbit gives more. Two
+  columns reach 5/18 exactly when some orbit reads the core pair $x = 011111111$, $y = 110101010$ in two adjacent
+  columns at all times, and are otherwise at least $5/18 + 1/(72 L^*)$ white, with $L^*$ the longest run of times at
+  which any orbit reads it (on paper, from [PairStability](Rule30Open/Foundations/PairStability.md) in Lean); the
+  columns right of such a pair do not all repeat with one common period, and the minimum cycle mean with free right
+  inputs stays 5/18 for up to 85 remembered columns (computed; [two-column white
+  density](findings/foundations/two-column-white-density.md), [the strip density
+  conjecture](findings/foundations/strip-density-conjecture.md)). The center column alone has no such bound from any
+  argument valid
   for every orbit. On every eternal orbit of the left-edge frame, the single cell's shadow included, at least
   $(2J - 4)/5$ of the first $J$ left diagonals are white on average over a period, and along the single cell's own
   orbit the same holds over any time window up to a boundary term of $2J/5$ (Lean,
@@ -897,7 +930,16 @@ In order of the assessment above.
      cells ([what failed](negative-results/columns/missed-traps.md)).
    - *The left half.* For the blocks no trap reaches, one statement per block
      ([LeftLatch](Rule30Open/Columns/LeftLatch.md)), which no small half meets
-     ([every block](findings/columns/left-half-every-block.md)).
+     ([every block](findings/columns/left-half-every-block.md)); beside the white half every word of primitive length
+     up to 26 with a black letter fails a black-phase check within 63 steps, a finite computation per length that
+     wants a Lean proof ([white-start checks](findings/columns/white-start-checks.md)).
+   - *Western phases.* For the four necklaces whose phases no strip of up to 12 cells at depth 63 separates,
+     10110100000, 1111010111100, 1101111011100100 and 1100111110110100, a wider strip or a proof that none separates
+     them, as the kit's ambiguity theorem gives for 101010100; and a Lean form of the divisors of periods 9 to 16,
+     which needs a wider row format than the kit's table and 8,371 more kernel checks
+     ([western phase classes](findings/columns/western-phase-classes.md)). Returns after $l \ge 2$ steps have exactly
+     $4^l$ segments ([WesternReturns](Rule30Open/Columns/WesternReturns.md)); which of them occur on the single
+     seed's orbit is not examined.
    - *The game at 16 cells for periods 19 to 21.* The surveys of these periods stop at 14 cells, and at 16 cells the
      game also excludes $1\,0^8\,1\,0^{10}$ and $1\,0^4\,1\,0^{15}$
      ([BitBlocksLocal](Rule30Open/Columns/BitBlocksLocal.md)). A survey at 16 cells, as [the class
@@ -1003,14 +1045,24 @@ In order of the assessment above.
      ([LightReturnRows](Rule30Open/Frames/LightReturnRows.md),
      [LightReturnClassified](Rule30Open/Frames/LightReturnClassified.md)),
      [StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md),
-     [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md), [EdgeTree](Rule30Open/Frames/EdgeTree.md),
+     [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md),
+     [PairThreeTenths](Rule30Open/Foundations/PairThreeTenths.md),
+     [QuadWhiteDensity](Rule30Open/Foundations/QuadWhiteDensity.md),
+     [PairStability](Rule30Open/Foundations/PairStability.md), [EdgeTree](Rule30Open/Frames/EdgeTree.md),
      [EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md), [RightEdgeDensity](Rule30Open/Frames/RightEdgeDensity.md)
      and [RightEdgeBlack](Rule30Open/Frames/RightEdgeBlack.md) are machine-checked, but their prose has had
      at most one review pass, and [edge pseudo-measures](negative-results/diagonals/edge-pseudo-measures.md) rests on
-     floating-point LP values.
+     floating-point LP values. The proofs on paper of [two-column white
+     density](findings/foundations/two-column-white-density.md) have had one review pass.
    - *Open questions on density, the right edge and source energy.* The sharp lower white densities of two and four
-     adjacent columns, in $[5/18, 1/3]$ and $[11/28, 2/5]$ ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md),
-     [StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md)); the classification of the
+     adjacent columns, in $[5/18, 3/10]$ and $[11/28, 2/5]$ ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md),
+     [PairThreeTenths](Rule30Open/Foundations/PairThreeTenths.md),
+     [QuadWhiteDensity](Rule30Open/Foundations/QuadWhiteDensity.md),
+     [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md)), which [the strip density
+     conjecture](findings/foundations/strip-density-conjecture.md) puts at $5/18$ and $11/28$; for two columns this is
+     whether some orbit reads the core pair of [PairStability](Rule30Open/Foundations/PairStability.md) in two adjacent
+     columns at all times ([two-column white density](findings/foundations/two-column-white-density.md)); the
+     classification of the
      right-edge map's periodic points for periods divisible by 256, in Lean or by computation, and for every period
      at all, which is the
      finiteness of every tree $T_L$ ([light-return words](findings/frames/light-return-words.md)); a bound on the
@@ -1025,6 +1077,22 @@ In order of the assessment above.
      `Rule30PeriodTwoMass`, `Rule30PeriodTwoLadder`, `Rule30PeriodTwoNoFloor`, `Rule30ConeCube`,
      `Rule30RightProfiles` and `Rule30ClosingLaw`. Next: read every module past the pin, fix the credits of the
      entries they overlap, re-pin (item 4), and look for results that combine an entry here with one of them.
+     At commit 55fc21d the main branch also has `Rule30WesternPhaseReturns` (`CoprimeReturns`) and
+     `Rule30WesternPhaseAmbiguity`, read by [western phase classes](findings/columns/western-phase-classes.md) and
+     [western returns on the orbit](findings/columns/western-returns-orbit.md); the return segments of
+     [WesternReturns](Rule30Open/Columns/WesternReturns.md) overlap its `Rule30HorizontalVocabulary` (`ReturnWindows`,
+     `EdgePeriod`), `Rule30WesternReferences` (`Stripe`), `Rule30StrobedBorders` and `Rule30CheckerboardLock`, and
+     [white-start checks](findings/columns/white-start-checks.md) reads its `Rule30BlackPhaseEscape`. It also has
+     `Rule30BulkStationaryDensity`, `Rule30SourceDensityRegion`, `Rule30DensityEscape`, `Rule30NineTenthsRing`,
+     `Rule30ClockEntry`, `Rule30SuperluminalWaves`, `Rule30RingOrbits` and `Rule30MovingWaves`, which bear on the
+     density entries. At the re-pin [PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md) (`two_bound`,
+     `three_bound`), [QuadWhiteDensity](Rule30Open/Foundations/QuadWhiteDensity.md) (`four_bound`) and
+     [PairThreeTenths](Rule30Open/Foundations/PairThreeTenths.md) (`Rule30NineTenthsRing.sharp_ring`, and the row
+     `e15_1` of `Rule30ClockEntry`) become `independent`; [StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md)
+     overlaps `Rule30FiveColumnBound.evol_five_column_bound` and `five_bound` at width 5 and improves
+     `stationary_bulk_bound`; [PairStability](Rule30Open/Foundations/PairStability.md) has no counterpart there, its
+     nearest relatives being `Rule30DensityEscape.tight_columns` and `Rule30NineTenthsRing.aligned_of_bounded` for
+     another count.
    - *Period two, white right half.* Against a white right half the kit's `Rule30GateTrap` puts column 1 in its gap
      trap from step 293, so `CQ01Empty` follows from `Q01Gap` alone; the kit's newest gap-language modules above and
      [the shift model](findings/period-two/shift-model.md) are the materials for an attack on that case. Here `Q01Gap`

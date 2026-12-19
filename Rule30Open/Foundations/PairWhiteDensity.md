@@ -1,5 +1,5 @@
 ---
-title: In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white; the sharp two-column constant lies in [5/18, 1/3] (1/3 attained by a period-12 orbit, computed)
+title: In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white; the sharp two-column constant lies in [5/18, 3/10]
 category: foundations
 problems: [2]
 status: proved
@@ -10,7 +10,7 @@ kit_modules: [Rule30Jen]
 evidence: [computations/strip_cycle_mean.py, tests/test_strip_cycle_mean.py, computations/row_white_density.py]
 ---
 
-# In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white; the sharp two-column constant lies in [5/18, 1/3] (1/3 attained by a period-12 orbit, computed)
+# In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white; the sharp two-column constant lies in [5/18, 3/10]
 
 Let $x_0, x_1, \dots$ be any orbit of Rule 30, from any initial row, and fix adjacent columns.
 
@@ -23,10 +23,14 @@ Let $x_0, x_1, \dots$ be any orbit of Rule 30, from any initial row, and fix adj
 2. *(Two columns.)* The columns $a, a + 1$ have $W$ white cells at the times $0, \dots, n - 1$ with $18 W \ge 10n - 18$
    (`pair_white`). So their lower white density is at least $5/18$.
 
-Both are in Lean. The sharp constant for two columns is open: it lies between $5/18$ (part 2) and $1/3$ (computed).
-No spatially periodic orbit of period at most 12 has two adjacent columns below $1/3$
-(`row_white_density.periodic_strip_min`), and the minimizing cycle that the method below finds for $5/18$ does not
-come from an orbit whose columns repeat with period 9 (`strip_cycle_mean.extends_right`).
+Both are in Lean. The sharp constant for two columns is open: it lies between $5/18$ (part 2) and $3/10$, which the
+orbit of $(100010110100111)^\infty$ attains ([PairThreeTenths](PairThreeTenths.md), in Lean). No spatially periodic
+orbit of period at most 12 has two adjacent columns below $1/3$ (`row_white_density.periodic_strip_min`); the period-15
+row reaches $3/10$. The cycles of mean $5/18$ that the method below finds read the core pair $011111111, 110101010$ of
+period 9 in the columns $a, a + 1$ ([PairStability](PairStability.md)). No orbit reads the core pair in two adjacent
+columns at all times with the columns to their right all repeating with period 9 (`strip_cycle_mean.extends_right`), or
+with any one common period, and $5/18$ is the sharp constant exactly when some orbit reads it in two adjacent columns at
+all times ([the finding on the sharp constant](../../findings/foundations/two-column-white-density.md)).
 
 *Relation to RowWhiteDensity and ColumnTransfer.* [RowWhiteDensity](RowWhiteDensity.md) proves with the same
 telescoping in time that every strip of $J$ adjacent columns is at least $(2J - 2)/(5J)$ white (`strip_white`, $4/15$
@@ -37,7 +41,11 @@ two-column count of a different shape. The triple potential $\varphi$ is new her
 comes from the cycle-mean graph below. The same fixed point, read as $(01)^\infty$, appears in RowWhiteDensity.
 [ColumnTransfer](../Columns/ColumnTransfer.md) bounds black counts of a column by white counts of its neighbors; its
 `transfer_right_white` rearranges to the same three-term count as RowWhiteDensity's `pair_white`, not to the
-bounds here.
+bounds here. The pinned kit has no strip density bound. The kit's main branch, after the pinned commit, proves parts 1
+and 2 as `Rule30BulkStationaryDensity.three_bound` ($B \le 2N + 1$ for the black cells $B$ of three adjacent columns
+over $N$ steps) and `two_bound` ($9B \le 13N + 9$ for two), with its own potentials, together with `four_bound`, the
+bound of [QuadWhiteDensity](QuadWhiteDensity.md), and `five_bound`. Against the main branch parts 1 and 2 are
+independent proofs, so the kit value becomes `independent` when the kit is pinned to the main branch.
 
 *Meaning.* A pair or triple of columns containing the center column has white density at least $5/18$ or $1/3$ in every
 orbit, so in the single cell's orbit. The center column alone has no such bound from any argument valid for every
@@ -74,9 +82,12 @@ free in the graph but constrained in an orbit, so the mean only bounds the densi
 
 (`python -m computations.strip_cycle_mean`, about 10 s; the test checks the Lean table against the 128 cases and the
 Bellman-Ford potential.) For three columns the bound is already sharp with $k = 0$. For two columns it stops at $5/18$
-to $k = 8$, and its minimizing cycle at $k = 4$ (9 steps, 5 white cells in 18) does not extend to the right with
-period 9. No window up to $k = 8$ closes the gap to $1/3$ (computed); this suggests (heuristic) that closing it needs
-a model that constrains the right input.
+to $k = 8$, and its minimizing cycles at $k = 4$ (9 steps, 5 white cells in 18) read the core pair of
+[PairStability](PairStability.md), whose periodic extensions of period 9 to the right have at most 35 columns. The bound
+stays at $5/18$ for every $4 \le k \le 85$
+([the finding on the sharp constant](../../findings/foundations/two-column-white-density.md), computed), so no strip
+graph on at most 87 cells raises it; this suggests (heuristic) that raising it needs a model that constrains the right
+input.
 
 ## Reproduce
 

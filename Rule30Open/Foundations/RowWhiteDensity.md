@@ -63,9 +63,10 @@ $B = J - W$ as in part 3.
 
 For small $J$ there are better bounds. [PairWhiteDensity](PairWhiteDensity.md) proves, for every orbit, that two
 adjacent columns have lower white density at least $5/18$ and three adjacent columns at least $1/3$, which is sharp.
-These beat part 6 at $J = 3$ ($4/15$) and part 7 ($1/4$). So parts 6 and 7 matter as the general form
-$(2J - 2)/(5J)$ for $J \ge 4$ and as a two-column count of a different shape. The pointwise step of part 7 is, for the
-single cell, the kit's `Rule30MaskedJen.left_of_black` at $i = a + 1$, which
+These beat part 6 at $J = 3$ ($4/15$) and part 7 ($1/4$), and [QuadWhiteDensity](QuadWhiteDensity.md) ($11/28$ for
+$J = 4$) and [StripWhiteDensity](StripWhiteDensity.md) ($2/5$ for $J \ge 5$) beat part 6 at every $J \ge 4$. So part 6
+matters as one formula for every width, and part 7 as a two-column count of a different shape. The pointwise step of
+part 7 is, for the single cell, the kit's `Rule30MaskedJen.left_of_black` at $i = a + 1$, which
 [ColumnTransfer](../Columns/ColumnTransfer.md) uses as its pointwise step. Its `transfer_right_white`,
 $N_{i+1}(n) \le W_{i-1}(n) + W_i(n + 1)$, rearranges to $W_{i-1}(n) + W_i(n + 1) + W_{i+1}(n) \ge n$, a white lower
 bound on three columns of the single cell. Part 7 is the transfer for the column offset $a, a + 1$, summed, and it
@@ -73,7 +74,8 @@ holds for every orbit.
 
 On the spatially periodic orbits of period at most 12, the least white fraction of a strip is 0 for $J = 1$ (the fixed
 point $(01)^\infty$), $1/3$ for $J = 2$ and $J = 3$, and $2/5$ for $J = 4, 5, 6$ (`periodic_strip_min`), so parts 6
-and 7 are not sharp for small $J$.
+and 7 are not sharp for small $J$. At period 15 two adjacent columns reach $3/10$
+([PairThreeTenths](PairThreeTenths.md)).
 
 *What this does not give.* Nothing for the center column alone, since the fixed point $(01)^\infty$ has a column that
 is black at every time, and nothing for black cells, whose density no count valid for every orbit can bound below.

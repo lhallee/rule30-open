@@ -5,8 +5,8 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 239 Lean modules with 1181
-headline theorems, 81 findings and 100 negative results.
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 243 Lean modules with 1196
+headline theorems, 86 findings and 100 negative results.
 
 ## The problems
 
@@ -74,6 +74,12 @@ Proved in Lean:
 - **Every period** comes down to one statement about the left half for each block
   ([LeftLatch](Rule30Open/Columns/LeftLatch.md)). Many blocks of period 9 to 15 come down to entry into a trap, while
   entry into 360 other traps alone is false, and so is the kit's own statement of entry into its trap for $001$.
+- **Western returns.** The $n$ cells left of a column return after one step exactly when they and the cell beyond each
+  end are white or striped, and the segment of $n + 2l$ cells of a return after $l$ steps is fixed by its $2l$ cells
+  nearest the column, every choice of which occurs: local forms of the kit's theorems on rows that return as a whole
+  ([WesternReturns](Rule30Open/Columns/WesternReturns.md)). White or striped segments of the single seed at
+  arbitrarily late times would give `CoprimeReturns`, the open hypothesis under which the kit's main branch excludes
+  every eventual period from 2 to 8, since no $g > 1$ divides a lag of 1.
 - **Equal center columns.** On the rows supported in $[-A, B]$ the kit's stripe relation, which joins rows with equal
   center columns, has exactly $2^{A+B} + 3 \cdot 2^{A-1}$ classes, none mixing left parts, so those rows have at most
   that many center columns ([StripeClassCount](Rule30Open/Frames/StripeClassCount.md),
@@ -90,7 +96,15 @@ Proved in Lean:
 Computed: every integer below $2^{63}$ fails the period-two condition of the integer map
 ([the shift model](findings/period-two/shift-model.md)); every right half of up to 20 cells enters the kit's family
 under each period-four word ([the absorption census](findings/columns/absorption-census.md)); no left half of up to 80
-cells meets the kit's left-half statement for one ([the left-half statements](findings/columns/left-half-c3.md)).
+cells meets the kit's left-half statement for one ([the left-half statements](findings/columns/left-half-c3.md));
+beside a white left half, no column repeats from time 0 a word of primitive length up to 26 with a black letter, since
+a black-phase check fails within 63 steps of its first black letter, whatever lies right of the column ([white-start
+checks](findings/columns/white-start-checks.md)). Under `CoprimeReturns` the kit's argument would exclude 8,440 of the
+8,798 primitive necklaces of period 2 to 16, and under the same hypothesis for 63-cell western words all but five; for
+one of the five, 101010100, the kit's ambiguity theorem implies that no strip separates its phases ([western phase
+classes](findings/columns/western-phase-classes.md)). On the single seed's first $2^{22}$ times, every cutoff up to
+4,060,841 has witnesses of `CoprimeReturns` for every modulus from 2 to 16, at western widths 19, 24 and 32 ([western
+returns on the orbit](findings/columns/western-returns-orbit.md)).
 
 Where it stops: `Q01` and `Q01Right`, entry into the traps, and attraction into the period-four family are each open,
 and in every computation the cells they depend on behave like fair coins. The source-energy hypothesis of the kit's
@@ -105,7 +119,11 @@ Three adjacent columns of every orbit are at least 1/3 white, sharp, and two at 
 ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md)), and every strip of at least five adjacent columns of
 every orbit at least 2/5 white ([StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md); sharp in Lean,
 [StripWhiteSharp](Rule30Open/Foundations/StripWhiteSharp.md)), while the sharp constants for two and four columns are open, in
-$[5/18, 1/3]$ and $[11/28, 2/5]$ (the bound 11/28 computed). Over a period at least $(2J - 2)/5$ of the single cell's first $J$ right diagonals
+$[5/18, 3/10]$ and $[11/28, 2/5]$, with every end in Lean ([PairThreeTenths](Rule30Open/Foundations/PairThreeTenths.md),
+[QuadWhiteDensity](Rule30Open/Foundations/QuadWhiteDensity.md)). Two columns reach $5/18$ exactly when some orbit reads
+the core pair of [PairStability](Rule30Open/Foundations/PairStability.md) in them at all times ([two-column white
+density](findings/foundations/two-column-white-density.md)), and [a conjecture](findings/foundations/strip-density-conjecture.md)
+puts both constants at the lower end. Over a period at least $(2J - 2)/5$ of the single cell's first $J$ right diagonals
 are white on average ([RightEdgeDensity](Rule30Open/Frames/RightEdgeDensity.md)), and the doubling diagonals force black density
 at least $(2 + e_N)/(2(N + 1))$ on the first $N + 1$ over their period, with $e_N$ the period exponent
 ([RightEdgeBlack](Rule30Open/Frames/RightEdgeBlack.md)), which stays positive exactly when the period exponents grow

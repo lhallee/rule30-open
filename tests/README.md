@@ -28,6 +28,8 @@ holds the settings and the fixtures that several files share.
   and runs `phase_parameters` only on games of 6 cells. `test_center_rung.py` runs the generator of CenterRung18 on a
   certificate of apex 2,048 against rows stepped one at a time, and prints the level-18 module from the literals in its
   own file instead of recomputing the cone. `test_rung_witnesses.py` checks `center_cells.c` on short columns.
+  `test_pair_density.py` fills the templates of QuadWhiteDensity and PairStability with the tables it computes and
+  checks that each definition and statement it prints is text of the module's file, without comparing whole modules.
 - **Small games.** Games of at most 16 cells, one or two blocks per module, short runs. The claims at 20 and 22 cells
   have a small analog that runs the same function (the natural trap of 0001111110011 at 17 cells for the walls and the
   unreached nodes) and are left to the entries' reproduce commands.
@@ -80,6 +82,13 @@ holds the settings and the fixtures that several files share.
   them, and every module that compiles a C program on first use goes through it (the list is in
   [computations/README.md](../computations/README.md#c-programs));
   `class_certificate.step` keeps the moves that `check` asks twice.
+- **Small cases for the western and white-start programs.** `test_western_phases.py` runs `western_phases.c`
+  against a direct Python version of the kit's western phase test, which tries every western word with rows stepped by
+  `step`, on strips of 1 to 3 cells at depths 5 to 7, and against the kit's own table; `test_western_returns.py`
+  checks the cells that `western_cells.c` writes for the first 400 times against rows stepped with `step`, the waits
+  and the latest coprime returns against searches over pairs on random words of three bits, the continuing pairs over
+  300 times, and the returns after one step on rows with planted segments; `test_white_start.py` checks the first
+  failed black-phase check of every primitive word of length 1 to 11 against the left half stepped in Python.
 - **Tests that run many rows at once.** The brute-force checks in the tests (`test_ring_orbits`, `test_ten_coin`,
   `test_natural_coin`, `test_cut_entries`, the direct runs of `test_ether_descent.py` and `test_run_mechanism.py`, and
   `driven_rows_many` for `test_core_persists_after_entry`, the rings of `test_space_time_periodic`, the right halves of
@@ -133,10 +142,11 @@ them (the command is in `computations/README.md`):
 
 ## Measured
 
-On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 962 tests in one
-file per module on December 19, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 960 passed.
-Serially, on a machine with four cores shared with other jobs, at load averages of 4 to 6, a run took 51 to 65 s of wall
-time, and one of 53.6 s took 52.8 s of processor time. The timings in the rest of this section, except in its last
+On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 984 tests in one
+file per module on December 19, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 982 passed.
+Serially, on an idle machine with four cores, at a load average under 0.5, a run took 49 s of wall time and 43.4 s of
+processor time. With 962 tests, on the same machine shared with other jobs at load averages of 4 to 6, runs took 51 to
+65 s of wall time, and one of 53.6 s took 52.8 s of processor time. The timings in the rest of this section, except in its last
 paragraph, were measured earlier,
 when the tests of the computations were one file, `test_computations.py`. With 824 tests, in an environment without
 `pysat` and `ripser`, where the 2 tests that need them were skipped, the suite took 47 s of wall time. Serially on an

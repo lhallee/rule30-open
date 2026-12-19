@@ -21,6 +21,13 @@ involution, and $\gamma = \zeta c$ is the transform of the center column
 ([BinomialDuality](Rule30Open/Complexity/BinomialDuality.md)). Applied in time to every column it gives `gammaCol`
 ([GammaDomain](Rule30Open/Complexity/GammaDomain.md)).
 
+**Black-phase check.** At a time $t$ at which column 0 is black, Rule 30 at column 0 gives $c(t + 1) = \lnot x_{-1}(t)$,
+whatever lies right of the column. A column and the left half beside it pass the check at $t$ when this holds; a
+driver is admissible exactly when it passes every check. The term is the kit main branch's (`Rule30BlackPhaseEscape`,
+whose open `UBE` asks that every finite nonzero left start fail a check against every periodic word with a black
+letter); [LeftLatch](Rule30Open/Columns/LeftLatch.md) calls it the check ([white-start
+checks](findings/columns/white-start-checks.md)).
+
 **Block.** A finite word that a column repeats forever from some time on, with its length as its period. A block is
 excluded when no column of a row with a leftmost 1 repeats it from any time and in any rotation
 ([FiniteGame](Rule30Open/Columns/FiniteGame.md)).
@@ -48,6 +55,22 @@ wider ([lock chains](findings/columns/lock-chains.md)).
 **Chain of rare times.** For a column and a value $v$, times $x_0 < \dots < x_L$ at which it reads $v$, with the other
 value strictly between consecutive ones and any two consecutive gaps together at least $M$ steps (`SparseGaps.Chain`).
 It is not the chain of a lock ([SparseGaps](Rule30Open/Columns/SparseGaps.md)).
+
+**Column map.** $F(u, v) = (w, u)$ on pairs of words of period $P$, with $w(t) = u(t + 1) \oplus (u(t) \lor v(t))$: by
+left permutivity it carries a pair of adjacent columns $(j, j + 1)$ of an orbit to the pair $(j - 1, j)$. Its cycles
+are the backgrounds of period $P$ ([space-time backgrounds](findings/columns/space-time-backgrounds.md),
+[two-column white density](findings/foundations/two-column-white-density.md)).
+
+**Core pair.** The columns $x = 011111111$ and $y = 110101010$ of period 9 (time 0 first, 1 black), 5 white cells in
+18, that two adjacent columns $a, a + 1$ read along every cycle of mean $5/18$ per cell of the strip graph $G(2, 4)$.
+The core is the critical graph of $G(2, 4)$ at that mean, with 12 core states and 15 core edges. The least white
+density of two adjacent columns over all orbits is $5/18$ exactly when some orbit reads the core pair in two adjacent
+columns at all times ([PairStability](Rule30Open/Foundations/PairStability.md),
+[two-column white density](findings/foundations/two-column-white-density.md)).
+
+**Critical graph.** For a strip graph and its least cycle mean of white cells: the union of the cycles of that mean,
+found as the edges that are tight for a converged Bellman-Ford potential and lie inside a strongly connected part with
+a cycle ([two-column white density](findings/foundations/two-column-white-density.md)).
 
 **Driven half.** A right half run under Rule 30 with the center replaced by a given periodic word from a given phase,
 the kit's `drv` ([absorption census](findings/columns/absorption-census.md)). The driven left half is the left half as
@@ -119,6 +142,8 @@ words mean the same thing.
 **Natural trap.** A trap found where a sampled driven right half settles, as the closure of its window under both values
 of the cell beyond ([natural traps](findings/columns/natural-traps.md)).
 
+**Necklace.** A primitive block up to rotation ([western phase classes](findings/columns/western-phase-classes.md)).
+
 **Onset.** The onset of a left diagonal is the least time from which it repeats ([seed-uniform
 onsets](findings/diagonals/seed-uniform-onsets.md)). The onset of a property of column 1 of the driven halves at the
 steps of some phases, such as the kit's skeleton beside a block of period three, is the least such step from which every
@@ -128,6 +153,17 @@ half in question has the property at every such step: for the kit's `skeleton_00
 **OR-convolution.** $(F \circledast G)(n) = \sum_{u \vee v = n} F(u)\,G(v) \bmod 2$, the sum over the pairs whose
 bitwise OR is $n$ (`GammaDomain.orConv`). The binomial transform turns it into the pointwise product
 ([GammaDomain](Rule30Open/Complexity/GammaDomain.md)).
+
+**Periodic extension.** Of the core pair, of period $P$: a strip of columns of period $P$ whose first two read the core
+pair, whose inner columns obey Rule 30 with their two neighbors, and whose last column has a right neighbor at every
+time. The longest have 35, 39, 40 and 87 columns for $P = 9$, 18, 27 and 36
+([two-column white density](findings/foundations/two-column-white-density.md)).
+
+**Phase divisor.** For a primitive block of period $P$, a strip of $K$ cells right of the column and a depth $n$: the
+gcd of $P$ and of $q - p$ over the pairs of phases $p < q$ that share a western word of $n$ cells under the kit's
+western phase test. The test separates the phases of the block when the divisor exceeds 1, and then every lag between
+equal western words after the onset of the block is a multiple of it ([western phase
+classes](findings/columns/western-phase-classes.md)).
 
 **Q01.** The pinned kit's `Rule30PeriodTwo.Q01`. It says that no start of the zero-driven left half (Rule 30 on the
 columns left of 0, with column 0 held white) whose leftmost black cell is at $-m$, $m \ge 1$, keeps column $-1$ black at
@@ -141,6 +177,12 @@ no hypothesis on where the right half goes, and the kit's `Q01` implies it
 
 **(R).** Every rational 2-adic number in $K$ has an eventually periodic itinerary
 ([the shift model](findings/period-two/shift-model.md)).
+
+**Return segment.** When the western word of $n$ cells left of a column $k$ is the same at times $t$ and $t + l$, a
+return after $l$ steps, its segment is the $n + 2l$ cells $k - n - l, \ldots, k + l - 1$ at time $t$: the western word
+with $l$ cells on each side. The segments of returns after one step are four, white or striped, and those of returns
+after $l$ steps are exactly $4^l$, one for each choice of the $2l$ cells nearest the column
+([WesternReturns](Rule30Open/Columns/WesternReturns.md)).
 
 **Rung.** The first rung of Problem 3 at level $k$: some $m \ge 2^{k-1}$ has $c(m) \ne c(m + 2^k)$. Then the center
 column is not $2^k$-periodic from $2^{k-1}$, and every one-tape machine that computes it takes more than $k$ steps on
@@ -178,6 +220,12 @@ of every column of the gap class has a black cell among the first $k - C$ times 
 `Q01Gap`, and with the gap law of the kit's main branch for the white right half `CQ01Empty`. It is open; for the class
 with no law of the free bits it is false ([GapSlope](Rule30Open/PeriodTwo/GapSlope.md)).
 
+**Strip graph.** $G(J, k)$, whose states are the cells $a, \dots, a + J + k - 1$ at one time, with an edge for each
+value of the cells $a - 1$ and $a + J + k$ beside them, so that every orbit follows a path of it. The least mean of the
+white cells of the columns $a, \dots, a + J - 1$ over its cycles is a lower bound on their lower white density in every
+orbit ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md),
+[two-column white density](findings/foundations/two-column-white-density.md)).
+
 **Stripe.** The alternating background. With white and the kit's ether it is one of the three kinds of background
 under whose edge the column was eventually periodic, among the rows white on the right with a period word of up to 9
 cells and a prefix of up to 2 ([periodic backgrounds](findings/frames/periodic-backgrounds.md)).
@@ -200,6 +248,10 @@ right of a $B_3$ column of the ether, the kit's `wallStates`. A wall state follo
 family ([absorption census](findings/columns/absorption-census.md)). The trap modules also call a trap found at the edge
 of a background a wall ([FarWalls](Rule30Open/Columns/FarWalls.md),
 [space-time backgrounds](findings/columns/space-time-backgrounds.md)).
+
+**Western word.** The $n$ cells $k - 1, \ldots, k - n$ left of a column $k$ at one time; for the kit's
+`CoprimeReturns`, the 19 cells $-1, \ldots, -19$ of the single seed ([WesternReturns](Rule30Open/Columns/WesternReturns.md),
+[western phase classes](findings/columns/western-phase-classes.md)).
 
 **White phase, white step.** A white phase of a block $b$ is a phase $q$ with $b_q = 0$
 ([ReadingWords](Rule30Open/Columns/ReadingWords.md)). Beside an alternating center that is black at the even steps, the

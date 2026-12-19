@@ -7,6 +7,9 @@ public import Rule30Open.Foundations.RowWhiteDensity
 public import Rule30Open.Foundations.PairWhiteDensity
 public import Rule30Open.Foundations.StripWhiteDensity
 public import Rule30Open.Foundations.StripWhiteSharp
+public import Rule30Open.Foundations.PairThreeTenths
+public import Rule30Open.Foundations.QuadWhiteDensity
+public import Rule30Open.Foundations.PairStability
 public import Rule30Open.Seeds.SeedExtensions
 public import Rule30Open.Columns.AdjacentColumns
 public import Rule30Open.Columns.LongRuns
@@ -157,6 +160,7 @@ public import Rule30Open.Columns.ForcedBasin18
 public import Rule30Open.Columns.BackgroundPrefix
 public import Rule30Open.Columns.BackgroundSiblings
 public import Rule30Open.Columns.SkeletonLock
+public import Rule30Open.Columns.WesternReturns
 public import Rule30Open.PeriodTwo.HeldColumn
 public import Rule30Open.PeriodTwo.Domains
 public import Rule30Open.PeriodTwo.WhiteRightHalf
