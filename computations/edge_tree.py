@@ -13,12 +13,16 @@ counts are the same (the tests compare the two), and at L = 128 it visits 1,121,
   weight, and violations.
 * `visits`: the number of paths the walk visits, one per orbit with `orbit`.
 * `deepest_walk`: the words W_2, W_3, ... of one deepest walk, with (W_1, W_2) = (P, P).
+* `deepest_within`: the same for the part of the tree that the walk visits within a budget of paths, for trees too
+  large to finish: T_256 is one, and its walk by orbits reaches depth 5,369 within 10^6 paths, 55,609 within 10^8 and
+  80,191 within 10^9, far beyond the depth 2,032 of T_128.
 * `walk_point`: the odd y modulo 2^n that the walk W_0 = 1...1, W_1 = P, W_2, ..., W_(n-1) spells, and whether
   Phi^L(y) = y modulo 2^n with bit e of Phi^t(y) equal to W_e(t), checked by applying Phi (independent of the tree).
 
     python -m computations.edge_tree --periods 2,4,8,16,32,64,128   # the trees to L = 128: a few seconds
     python -m computations.edge_tree --walk 128                      # the deepest walk of T_128, checked by Phi
     python -m computations.edge_tree --periods 128 --orbit           # the same tree by orbits: under a second
+    python -m computations.edge_tree --walk 256 --orbit --budget 1000000000   # T_256 within 10^9 paths: about 40 s
 """
 
 from __future__ import annotations
@@ -29,6 +33,8 @@ import sys
 
 from functools import cache
 from pathlib import Path
+
+import numpy as np
 
 from tqdm.auto import tqdm
 
@@ -41,9 +47,10 @@ def _binary() -> Path:
 
 
 @cache
-def _run(L: int, limit: int, walk: bool, orbit: bool) -> tuple[str, ...]:
-    """The output lines of the C program."""
+def _run(L: int, limit: int, walk: bool, orbit: bool, budget: int = 0) -> tuple[str, ...]:
+    """The output lines of the C program; with budget > 0 it stops after visiting that many paths."""
     args = [str(_binary()), str(L), str(limit)] + (["walk"] if walk else []) + (["orbit"] if orbit else [])
+    args += [f"budget={budget}"] if budget else []
     run = subprocess.run(args, stdout=subprocess.PIPE, text=True, check=True)
     return tuple(run.stdout.split("\n"))
 
@@ -72,6 +79,13 @@ def deepest_walk(L: int, orbit: bool = False) -> list[int]:
     return [int(line, 16) for line in lines[1:] if line]
 
 
+def deepest_within(L: int, budget: int, orbit: bool = True) -> tuple[bool, list[int]]:
+    """(stopped, words) after a walk of at most `budget` paths: whether the budget stopped the walk before the tree was
+    complete, and the words W_2, W_3, ... of the first walk of the largest depth reached."""
+    lines = _run(L, -1, True, orbit, budget)
+    return lines[0].split()[15] == "1", [int(line, 16) for line in lines[1:] if line]
+
+
 def alternating(L: int) -> int:
     """The word P = 0101... of length L (P(t) = t mod 2)."""
     return sum(1 << t for t in range(1, L, 2))
@@ -84,11 +98,15 @@ def walk_point(L: int, words: list[int]) -> tuple[int, int, bool]:
     full = (1 << L) - 1
     column = [full, alternating(L)] + words
     n = len(column)
-    y = sum((w & 1) << e for e, w in enumerate(column))
+    width = (L + 7) // 8
+    raw = np.frombuffer(b"".join(w.to_bytes(width, "little") for w in column), dtype=np.uint8)
+    bits = np.unpackbits(raw.reshape(n, width), axis=1, bitorder="little")  # (n, 8 * width): bit e, t is W_e(t)
+    rows = [int.from_bytes(np.packbits(bits[:, t], bitorder="little").tobytes(), "little") for t in range(L)]
+    y = rows[0]  # bit e of rows[t] is W_e(t)
     mask = (1 << n) - 1
     z = y
     for t in range(L):
-        if any(((z >> e) & 1) != ((w >> t) & 1) for e, w in enumerate(column)):
+        if z != rows[t]:
             return y, n, False
         z = (z ^ ((z << 1) | (z << 2))) & mask
     return y, n, z == y
@@ -99,13 +117,21 @@ def main() -> None:
     parser.add_argument("--periods", type=str, default="", help="comma-separated word lengths L, at most 512")
     parser.add_argument("--walk", type=int, default=0, help="print and check the deepest walk for this L")
     parser.add_argument("--orbit", action="store_true", help="walk one path of each orbit of the even rotations")
+    parser.add_argument("--budget", type=int, default=0, help="with --walk and --orbit: stop after this many paths")
     args = parser.parse_args()
     for L in tqdm([int(x) for x in args.periods.split(",") if x], desc="periods", file=sys.stderr):
         nodes, leaves, depth = tree(L, orbit=args.orbit)
         inner, odd, bad = fertility(L, orbit=args.orbit)
         tqdm.write(f"L = {L}: nodes {nodes:,}, leaves {leaves:,}, depth {depth:,}; inner nodes {inner:,}, "
                    f"with |v| odd {odd:,}, violations of Lemma 3 {bad}; paths visited {visits(L, orbit=args.orbit):,}")
-    if args.walk:
+    if args.walk and args.budget:
+        stopped, words = deepest_within(args.walk, args.budget, orbit=args.orbit)
+        y, n, ok = walk_point(args.walk, words)
+        print(f"L = {args.walk}: within {args.budget:,} paths the walk {'stopped' if stopped else 'completed the tree'}"
+              f"; its first walk of the largest depth has {len(words) - 1:,} edges from (P, P); the odd y it spells "
+              f"modulo 2^{n:,} (y = {y % 8} modulo 8) has Phi^{args.walk}(y) = y modulo 2^{n:,} with every bit as the "
+              f"walk says: {ok}")
+    elif args.walk:
         words = deepest_walk(args.walk, orbit=args.orbit)
         y, n, ok = walk_point(args.walk, words)
         print(f"L = {args.walk}: deepest walk of {len(words) - 1} edges from (P, P); the odd y it spells modulo 2^{n} "

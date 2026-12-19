@@ -17,7 +17,11 @@
  * |G| / (L / s) = s / 2 paths, so the counts are those of the whole tree; the program also prints how many paths it
  * visited.
  *
- *     edge_tree L [limit] [walk] [orbit]      (L even, at most 512; limit -1 for none)
+ * With `budget=N` it stops after visiting N paths and prints the counts so far, with `stopped 1`; with `walk` it then
+ * prints the first walk of the largest depth reached. The walk is recorded during the one pass: when the depth grows,
+ * the levels of the stack that changed since the last record are copied, so the copying costs at most the walk.
+ *
+ *     edge_tree L [limit] [walk] [orbit] [budget=N]      (L even, at most 512; limit -1 for none)
  */
 #include <stdint.h>
 #include <stdio.h>
@@ -99,7 +103,9 @@ static void print_word(const Word *x) {
 
 static int orbit;
 static long limit;
-static Word *U, *V;
+static unsigned long long budget; /* 0: no budget */
+static int stopped, record, best_len, low;
+static Word *U, *V, *best; /* best: the first walk of the largest depth so far, while record is on */
 static unsigned char *next_child, *both;
 static int *S;
 static unsigned long long nodes, leaves, inner, odd, bad, visited;
@@ -108,13 +114,14 @@ static int depth;
 /* the number of paths a visited path stands for: its orbit under G, or itself without `orbit` */
 static unsigned long long weight(int d) { return orbit ? (unsigned long long)(S[d] / 2) : 1ULL; }
 
-/* Walks the tree depth first from (P, P). With stop >= 0 it returns as soon as the stack reaches depth stop, leaving
- * that walk on the stack; it returns the stack size then, and 0 when the walk is complete. */
-static int walk_tree(const Word *P, int stop) {
+/* Walks the tree depth first from (P, P), until it is complete or `budget` paths are visited (then `stopped` is set).
+ * With `record` it keeps in `best` the first walk of the largest depth: `low` is the lowest level of the stack that may
+ * differ from `best` since the last record. */
+static void walk_tree(const Word *P) {
     int sp = 1;
     U[0] = *P; V[0] = *P; next_child[0] = 0; S[0] = 2;
-    nodes = weight(0); leaves = inner = odd = bad = 0; visited = 1; depth = 0;
-    if (stop == 0) return sp;
+    nodes = weight(0); leaves = inner = odd = bad = 0; visited = 1; depth = 0; stopped = 0;
+    if (record) { best[0] = V[0]; best_len = 1; low = 1; }
     while (sp) {
         int d = sp - 1;
         Word r;
@@ -123,9 +130,14 @@ static int walk_tree(const Word *P, int stop) {
         if (next_child[d] == 0 && (parity(&r) || d == limit)) {
             if (parity(&r)) leaves += weight(d);
             sp--;
+            if (sp < low) low = sp;
             continue;
         }
-        if (next_child[d] == 2 || (next_child[d] == 1 && !both[d])) { sp--; continue; }
+        if (next_child[d] == 2 || (next_child[d] == 1 && !both[d])) {
+            sp--;
+            if (sp < low) low = sp;
+            continue;
+        }
         Word w;
         memset(&w, 0, sizeof w);
         solve(&r, &w);
@@ -152,20 +164,26 @@ static int walk_tree(const Word *P, int stop) {
         U[sp] = V[d]; V[sp] = w; next_child[sp] = 0; S[sp] = both[d] ? S[d] : 2 * S[d]; sp++;
         nodes += weight(sp - 1);
         visited++;
-        if (sp - 1 > depth) depth = sp - 1;
-        if (sp - 1 == stop) return sp;
+        if (sp - 1 > depth) {
+            depth = sp - 1;
+            if (record) {
+                for (int k = low; k < sp; k++) best[k] = V[k];
+                best_len = sp;
+                low = sp;
+            }
+        }
+        if (budget && visited >= budget) { stopped = 1; return; }
     }
-    return 0;
 }
 
 int main(int argc, char **argv) {
-    if (argc < 2) { fprintf(stderr, "usage: edge_tree L [limit] [walk] [orbit]\n"); return 2; }
+    if (argc < 2) { fprintf(stderr, "usage: edge_tree L [limit] [walk] [orbit] [budget=N]\n"); return 2; }
     L = atoi(argv[1]);
     limit = argc > 2 ? atol(argv[2]) : -1;
-    int want_walk = 0;
     for (int a = 3; a < argc; a++) {
-        if (strcmp(argv[a], "walk") == 0) want_walk = 1;
+        if (strcmp(argv[a], "walk") == 0) record = 1;
         else if (strcmp(argv[a], "orbit") == 0) orbit = 1;
+        else if (strncmp(argv[a], "budget=", 7) == 0) budget = strtoull(argv[a] + 7, NULL, 10);
         else { fprintf(stderr, "unknown flag %s\n", argv[a]); return 2; }
     }
     if (L < 2 || L % 2 || L > 64 * NMAX) { fprintf(stderr, "L out of range\n"); return 2; }
@@ -177,14 +195,13 @@ int main(int argc, char **argv) {
 
     U = malloc(sizeof(Word) * MAXD); V = malloc(sizeof(Word) * MAXD);
     next_child = malloc(MAXD); both = malloc(MAXD); S = malloc(sizeof(int) * MAXD);
-    if (!U || !V || !next_child || !both || !S) { fprintf(stderr, "out of memory\n"); return 1; }
+    best = record ? malloc(sizeof(Word) * MAXD) : NULL;
+    if (!U || !V || !next_child || !both || !S || (record && !best)) { fprintf(stderr, "out of memory\n"); return 1; }
 
-    walk_tree(&P, -1);
-    printf("nodes %llu leaves %llu depth %d inner %llu odd %llu violations %llu visited %llu\n", nodes, leaves, depth,
-           inner, odd, bad, visited);
-    if (want_walk) { /* the same walk again, stopped at the first path of the full depth */
-        int target = depth, sp = walk_tree(&P, target);
-        for (int d = 0; d < sp; d++) print_word(&V[d]);
-    }
+    walk_tree(&P);
+    printf("nodes %llu leaves %llu depth %d inner %llu odd %llu violations %llu visited %llu stopped %d\n", nodes,
+           leaves, depth, inner, odd, bad, visited, stopped);
+    if (record)
+        for (int d = 0; d < best_len; d++) print_word(&best[d]);
     return 0;
 }

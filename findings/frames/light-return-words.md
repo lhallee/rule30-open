@@ -103,7 +103,14 @@ All seven are finite, so by 2 the only nonzero periodic points of period dividin
 agrees with [the edge periodic points](edge-periodic-points.md) by a different count; at period 128 it is the
 computation that finding quotes. The depths are the transients $T_k$ quoted there. A deepest walk of
 $\mathcal{T}_{128}$, entered at level 2, spells an odd $y$ with $\Phi^{128}(y) \equiv y \pmod{2^{2035}}$, checked by
-applying $\Phi$. In Lean, the reduction of 2 to one branch state is [EdgeTree](../../Rule30Open/Frames/EdgeTree.md),
+applying $\Phi$.
+
+$\mathcal{T}_{256}$ is beyond reach this way. Its walk by orbits, stopped after $10^6$, $10^8$ and $10^9$ paths
+(`--budget`), has reached depths 5,369, 55,609 and 80,191, against 2,032 for the whole of $\mathcal{T}_{128}$; the
+first walk of depth 80,191 spells an odd $y \equiv 1 \pmod 8$, so neither $1/3$ nor $-1/3$, with
+$\Phi^{256}(y) \equiv y \pmod{2^{80{,}194}}$, checked by applying $\Phi$. So either $\mathcal{T}_{256}$ is infinite and
+rain is not all, or it is finite with depth at least 80,191; the walk did not finish. In Lean, the reduction of 2 to
+one branch state is [EdgeTree](../../Rule30Open/Frames/EdgeTree.md),
 and the trees for $L = 32$ and $L = 64$ are evaluated by the kernel with checkers proved sound for every period
 ([EdgeTreeCheck](../../Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](../../Rule30Open/Frames/EdgeTreeMask.md)),
 and the tree for $L = 128$ by one subtree per orbit of the time rotations
@@ -116,7 +123,9 @@ branching process. Lemma 3 shows that it is not a branching process with indepen
 children and $|v|$ odd, exactly one child has children, and with $|v|$ even, both children have children or neither
 does. A node with children thus has one child with children, or either zero or two. Criticality would need the two
 outcomes of the even case to be equally frequent. That stays a heuristic; it is consistent with the erratic depths
-(4, 14, 103, 2,032). A proof has to find structure the coin model lacks.
+(4, 14, 103, 2,032, and at least 80,191 for $L = 256$): a critical branching tree is finite, but the depth of a
+finite one has a tail of order one over the depth, so the trees grow without a bound that a computation could follow.
+A proof has to find structure the coin model lacks.
 
 ## Where it stops
 
@@ -136,5 +145,6 @@ python -m computations.light_return_words --k-max 6     # trees and Lemma 3 coun
 python -m computations.edge_tree --periods 2,4,8,16,32,64,128    # the same to L = 128 in C: a few seconds
 python -m computations.edge_tree --walk 128             # the deepest walk of T_128, checked by applying Phi
 python -m computations.edge_tree --periods 128 --orbit  # T_128 by orbits of the even rotations: under a second
+python -m computations.edge_tree --walk 256 --orbit --budget 1000000000   # T_256 within 10^9 paths: about 40 s
 python -m pytest tests/test_light_return_words.py tests/test_edge_tree.py
 ```

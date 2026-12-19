@@ -1,5 +1,6 @@
 """Tests of computations.edge_tree: the C tree walk against the Python tree of `light_return_words`, whole for small
-periods and level by level on several limbs, and the deepest walk against Phi applied to the number it spells."""
+periods and level by level on several limbs, and the deepest walk, of the whole tree or within a budget of paths,
+against Phi applied to the number it spells."""
 
 from __future__ import annotations
 
@@ -60,3 +61,19 @@ def test_deepest_walk_spells_a_point_of_the_cycle() -> None:
     assert not broken
     words = module.deepest_walk(64, orbit=True)
     assert len(words) == 104 and module.walk_point(64, words)[2]
+
+
+def test_walk_within_a_budget() -> None:
+    """With a budget larger than the tree the walk completes and gives the deepest walk; at L = 256 a budget of 10^6
+    paths stops it at depth 5,369, beyond the depth 2,032 of T_128, and Phi applied 256 times to the odd y its walk
+    spells gives y back to the last bit, with y = 1 modulo 8, so y is neither 1/3 nor -1/3."""
+    stopped, words = module.deepest_within(64, 10**6)
+    assert not stopped and words == module.deepest_walk(64, orbit=True)
+    stopped, words = module.deepest_within(256, 10**6)
+    assert stopped and len(words) == 5370
+    y, n, ok = module.walk_point(256, words)
+    assert ok and n == 5372 and y % 8 == 1
+    z, mask = y, (1 << n) - 1
+    for _ in range(256):
+        z = (z ^ ((z << 1) | (z << 2))) & mask
+    assert z == y
