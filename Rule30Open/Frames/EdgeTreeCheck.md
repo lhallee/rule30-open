@@ -46,7 +46,7 @@ code is read as the list of its first $L$ values (`seg`).
 
 ## Limits
 
-Period 64 needs fuel greater than the tree depth, 103, at lists of length 64: about 85,887 nodes, about 81 times the nodes of
-period 32 on lists twice as long, so by estimate (not measured) roughly 160 times the work. At the speed of the period-32
-evaluation (seconds) that would by estimate take tens of minutes in the kernel, so it was not
-attempted. Words as Nat bit masks, which the kernel accelerates, would be the way to try it.
+Period 64 needs fuel greater than the tree depth, 103, at lists of length 64: about 85,887 nodes, about 81 times the
+nodes of period 32 on lists twice as long, so by estimate (not measured) roughly 160 times the work, tens of minutes in
+the kernel. [EdgeTreeMask](EdgeTreeMask.md) does it with words as bit masks, which the kernel's arithmetic accelerates,
+in about 45 seconds per branch state, and gives every return time not divisible by 128.

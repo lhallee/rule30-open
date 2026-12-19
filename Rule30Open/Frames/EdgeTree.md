@@ -50,5 +50,5 @@ Not in this module:
 - the kernel-evaluated instances at 32 and 64.
 
 The checker, its soundness and the instance at 32 are in [EdgeTreeCheck](EdgeTreeCheck.md), which gives the classification
-for every return time not divisible by 64. The instance at 64 is missing in Lean; it would give every return time not
-divisible by 128.
+for every return time not divisible by 64. The checker on bit masks, its soundness and the instance at 64 are in
+[EdgeTreeMask](EdgeTreeMask.md), which gives every return time not divisible by 128.

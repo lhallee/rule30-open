@@ -3,7 +3,7 @@ title: Every periodic point of the right-edge map besides 0 and rain leaves rain
 category: frames
 problems: [3]
 status: paper
-formalization: wanted
+formalization: partial
 evidence: [computations/light_return_words.py, computations/edge_tree.py, tests/test_edge_tree.py]
 ---
 
@@ -94,7 +94,9 @@ All seven are finite, so by 2 the only nonzero periodic points of period dividin
 agrees with [the edge periodic points](edge-periodic-points.md) by a different count; at period 128 it is the
 computation that finding quotes. The depths are the transients $T_k$ quoted there. A deepest walk of
 $\mathcal{T}_{128}$, entered at level 2, spells an odd $y$ with $\Phi^{128}(y) \equiv y \pmod{2^{2035}}$, checked by
-applying $\Phi$.
+applying $\Phi$. In Lean, the reduction of 2 to one branch state is [EdgeTree](../../Rule30Open/Frames/EdgeTree.md),
+and the trees for $L = 32$ and $L = 64$ are evaluated by the kernel with checkers proved sound for every period
+([EdgeTreeCheck](../../Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](../../Rule30Open/Frames/EdgeTreeMask.md)).
 
 ## The branching heuristic
 

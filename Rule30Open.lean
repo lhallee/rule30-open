@@ -196,6 +196,7 @@ public import Rule30Open.Frames.EdgeTree
 public import Rule30Open.Frames.EdgeTreeCheck
 public import Rule30Open.Frames.RightEdgeDensity
 public import Rule30Open.Frames.RightEdgeBlack
+public import Rule30Open.Frames.EdgeTreeMask
 public import Rule30Open.Analogs.Rule210
 public import Rule30Open.Analogs.Rule150Descent
 public import Rule30Open.Analogs.SymmetricAxes

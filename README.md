@@ -5,7 +5,7 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 222 Lean modules with 1067
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 223 Lean modules with 1070
 headline theorems, 78 findings and 94 negative results.
 
 ## The problems
@@ -126,8 +126,9 @@ Proved in Lean:
   [edge periodic points](findings/frames/edge-periodic-points.md)). In Lean, with `evolve`, a row white right of some
   cell that comes back moved at the speed of light after $L$ steps, 32 not dividing $L$, is white or one of the two
   rain rows ([LightReturnClassified](Rule30Open/Frames/LightReturnClassified.md)), and a row white right of a black
-  cell that does so with 64 not dividing $L$ is a rain row ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md), whose
-  branch-tree checker is proved sound for every period and evaluated by the kernel at period 32). Every edge code with bit 0 black is a rain code or reaches a branch
+  cell that does so with 128 not dividing $L$ is a rain row ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md) and
+  [EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md), whose branch-tree checkers on lists and on bit masks are proved
+  sound for every period and evaluated by the kernel at periods 32 and 64). Every edge code with bit 0 black is a rain code or reaches a branch
   state, in Lean with no periodicity assumed ([EdgeTree](Rule30Open/Frames/EdgeTree.md)).
 - **A dual form.** The binomial transform over GF(2) exchanges a period $2^a$ from time $2^m$ of the center column
   with a period $2^m$ from $2^a$ of its transform, at the same least witness, and keeps eventual periodicity, so Problem

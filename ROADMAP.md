@@ -412,8 +412,9 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   all have black cells arbitrarily far right, except the white row and the rain rows: a row white right of some cell
   that comes back moved at the speed of light after $L$ steps, 32 not dividing $L$, is white or a rain row, in Lean
   with `evolve` ([LightReturnClassified](Rule30Open/Frames/LightReturnClassified.md)), a row white right of a black
-  cell that does so with 64 not dividing $L$ is a rain row, in Lean
-  ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md)), and by exact computation the
+  cell that does so with 128 not dividing $L$ is a rain row, in Lean
+  ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md)), and by
+  exact computation the
   right-edge map has no periodic point of period not divisible by 256 but 0 and the rain pair $\pm 1/3$ with its
   shifts ([edge periodic points](findings/frames/edge-periodic-points.md)). The cycle data of the right-edge map cannot decide Problem 2, nor Problem 1 if $L_t > t$ for every large $t$: a map
   with every cycle length of Rule 30's, differing from it on a set of small measure, reads any prescribed center column
@@ -661,7 +662,9 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   every period, and its kernel evaluation at period 32 shows that the only codes of period 32 with a black edge cell
   are the rain codes, so a row white right of a black cell that comes back moved at the speed of light after $L$ steps,
   64 not dividing $L$, is a rain row, in Lean
-  ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md)). For periods divisible by 64 but not by 256 the
+  ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md)). The same checker on 64-bit masks, proved sound for every
+  power-of-two period, extends this to period 64 and to every $L$ not divisible by 128, in Lean
+  ([EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md)). For periods divisible by 128 but not by 256 the
   classification rests on the exact computations above. On paper, for every even $L$, every periodic point other than 0
   and $2^m(\pm 1/3)$ passes through one branch state $(P, P)$, up to rotation, so the classification at period $L$ is
   equivalent to the finiteness of one tree $T_L$, and the tree for $L/2$ embeds in it with two antiperiodic children
@@ -909,9 +912,9 @@ In order of the assessment above.
    - *Open questions on density, the right edge and source energy.* The sharp lower white densities of two and four
      adjacent columns, in $[5/18, 1/3]$ and $[11/28, 2/5]$ ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md),
      [StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md)); the classification of the
-     right-edge map's periodic points for periods divisible by 64 in Lean (a checker on 64-bit masks evaluated in
-     the kernel in about 26 s in a scratch run outside the repository; what is missing for period 64 is the soundness
-     proof for that encoding), and for every period at all, which is the
+     right-edge map's periodic points for periods divisible by 128 in Lean (the mask checker of
+     [EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md) would need about ten hours of kernel time per branch state at
+     period 128, by estimate), and for every period at all, which is the
      finiteness of every tree $T_L$ ([light-return words](findings/frames/light-return-words.md)); a bound on the
      longest black run $M_n$ of the rows, which would give black cells positive density in the triangle ([black density
      from row runs](negative-results/structure/black-density-from-row-runs.md)); and a Lean proof that source energy

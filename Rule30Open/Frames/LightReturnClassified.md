@@ -46,4 +46,5 @@ $r'$ (`rightmost_black`) and its code at $r'$ is `rainA` or `rainB`.
 
 When $a = 0$ the hypothesis of `rain_of_return` is impossible ([LightReturnRows](LightReturnRows.md),
 `odd_return_white`), and the theorem holds vacuously. Return times divisible by 32 and not by 64 are covered by
-[EdgeTreeCheck](EdgeTreeCheck.md) (`rain_of_return_64`); return times divisible by 64 are open in Lean.
+[EdgeTreeCheck](EdgeTreeCheck.md) (`rain_of_return_64`), those divisible by 64 and not by 128 by
+[EdgeTreeMask](EdgeTreeMask.md) (`rain_of_return_128`); return times divisible by 128 are open in Lean.
