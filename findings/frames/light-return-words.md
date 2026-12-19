@@ -105,7 +105,9 @@ computation that finding quotes. The depths are the transients $T_k$ quoted ther
 $\mathcal{T}_{128}$, entered at level 2, spells an odd $y$ with $\Phi^{128}(y) \equiv y \pmod{2^{2035}}$, checked by
 applying $\Phi$. In Lean, the reduction of 2 to one branch state is [EdgeTree](../../Rule30Open/Frames/EdgeTree.md),
 and the trees for $L = 32$ and $L = 64$ are evaluated by the kernel with checkers proved sound for every period
-([EdgeTreeCheck](../../Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](../../Rule30Open/Frames/EdgeTreeMask.md)).
+([EdgeTreeCheck](../../Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](../../Rule30Open/Frames/EdgeTreeMask.md)),
+and the tree for $L = 128$ by one subtree per orbit of the time rotations
+([EdgeTreeOrbit](../../Rule30Open/Frames/EdgeTreeOrbit.md)).
 
 ## The branching heuristic
 

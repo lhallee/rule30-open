@@ -37,6 +37,6 @@ For $L = 2$ this is the kit's `Rule30EdgeStaircases.period_two_iff`.
 
 Core Lean only; `#print axioms period_iff` gives `propext` and `Quot.sound`. Periods divisible by 32 and not by 64 are
 covered in Lean by [EdgeTreeCheck](EdgeTreeCheck.md) (`period_32`), periods divisible by 64 and not by 128 by
-[EdgeTreeMask](EdgeTreeMask.md) (`period_64`); periods divisible by 128 and not by 256 only by the exact computations of
-[edge periodic points](../../findings/frames/edge-periodic-points.md); the
+[EdgeTreeMask](EdgeTreeMask.md) (`period_64`), and every period not divisible by 256 by
+[EdgeTreeOrbit](EdgeTreeOrbit.md) (`rain_of_period_256`); the
 classification for every period is a conjecture ([the routes](../../negative-results/frames/edge-periodic-classification.md)).

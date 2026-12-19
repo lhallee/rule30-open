@@ -3,8 +3,8 @@
 Every result in this repository, by category. `python scripts/catalog.py write` generates this page from the
 front matter of the entries; edit the entries, not this page.
 
-224 Lean modules with 1078 headline theorems, 78 findings (proved on paper,
-computed or conjectured) and 94 negative results. Prize problem 1 asks whether the center column
+226 Lean modules with 1087 headline theorems, 78 findings (proved on paper,
+computed or conjectured) and 95 negative results. Prize problem 1 asks whether the center column
 is eventually periodic, 2 whether its density of black cells tends to 1/2, and 3 whether computing its cell `n`
 takes effort of order `n`.
 
@@ -13,9 +13,9 @@ takes effort of order `n`.
 | [Foundations](#foundations) | 7 | 0 | 0 |
 | [Seeds](#seeds) | 1 | 1 | 0 |
 | [Columns](#columns) | 140 | 27 | 20 |
-| [Period two](#period-two) | 20 | 16 | 13 |
+| [Period two](#period-two) | 21 | 16 | 14 |
 | [Diagonals](#diagonals) | 12 | 14 | 14 |
-| [Frames and the seed's past](#frames-and-the-seeds-past) | 18 | 6 | 3 |
+| [Frames and the seed's past](#frames-and-the-seeds-past) | 19 | 6 | 3 |
 | [Sibling rules](#sibling-rules) | 4 | 1 | 1 |
 | [Dynamics of the two halves](#dynamics-of-the-two-halves) | 0 | 1 | 5 |
 | [Hidden structure](#hidden-structure) | 0 | 4 | 8 |
@@ -361,6 +361,7 @@ The first open period of Prize Problem 1, reduced to a question about one intege
 | [Every point of K whose tail from cell 28 on is the ether keeps its defect below cell 28, so (R) holds for it](Rule30Open/PeriodTwo/EtherKTree.md) | [`PeriodTwo.EtherKTree`](Rule30Open/PeriodTwo/EtherKTree.lean) | `ether_k_tail_clear`, `ether_k_tail_eventually_periodic`, `ether_k_tail_itinerary`, `clear_of_etherTree`, `etherLeaf_sound` | 1 | not in the kit |
 | [Every point of K whose tail from cell 32 on is the ether keeps its defect below cell 39, so (R) holds for it](Rule30Open/PeriodTwo/EtherKTree32.md) | [`PeriodTwo.EtherKTree32`](Rule30Open/PeriodTwo/EtherKTree32.lean) | `ether_k_tail_clear32`, `ether_k_tail_eventually_periodic32`, `ether_k_tail_itinerary32`, `ktree32` | 1 | not in the kit |
 | [Q01 holds for every start of the zero-boundary left half with at most twelve black cells, at any depths](Rule30Open/PeriodTwo/FewBlack.md) | [`PeriodTwo.FewBlack`](Rule30Open/PeriodTwo/FewBlack.lean) | `FewBlack.q01_twelve_black`, `FewBlack.not_inX_twelve_black`, `FewBlack.twelve_black_sharp`, `FewBlack.tree_sound` | 1 | not in the kit |
+| [Starts with 117 and 232 black cells keep depth 1 black at every even step below 1000 and 2000, so the horizon of FewBlack exceeds 1000 at 117 black cells and 2000 at 232](Rule30Open/PeriodTwo/FewBlackLong.md) | [`PeriodTwo.FewBlackLong`](Rule30Open/PeriodTwo/FewBlackLong.lean) | `FewBlackLong.black_117_to_1000`, `FewBlackLong.black_232_to_2000`, `FewBlackLong.not_diesBefore_117_1000`, `FewBlackLong.not_diesBefore_232_2000` | 1 | extends a kit result |
 | [The kit's NoMass 40 116 holds, so the gap form of Q01 holds for every start with at most forty black cells, at any depths](Rule30Open/PeriodTwo/GapMass.md) | [`PeriodTwo.GapMass`](Rule30Open/PeriodTwo/GapMass.lean) | `GapMass.noMass_forty`, `GapMass.noMass_forty_sharp`, `GapMass.survivesTo_iff_le`, `GapMass.tree_sound` | 1 | not in the kit |
 | [The held map is a similarity of ratio 2^n on each class modulo 2^n, and onto every residue](Rule30Open/PeriodTwo/HeldClasses.md) | [`PeriodTwo.HeldClasses`](Rule30Open/PeriodTwo/HeldClasses.lean) | `heldNat_repeat_mod_iff`, `heldNat_repeat_onto`, `heldOrbit_agree_iff`, `heldNat_repeat_flip` | 1 | extends a kit result |
 | [Period two reduces to an integer map](Rule30Open/PeriodTwo/HeldColumn.md) | [`PeriodTwo.HeldColumn`](Rule30Open/PeriodTwo/HeldColumn.lean) | `period_two_held`, `period_two_integer`, `center_period_two_integer`, `heldNat_testBit` | 1 | independent proof of a kit result |
@@ -408,6 +409,7 @@ The first open period of Prize Problem 1, reduced to a question about one intege
 | [A bounded defect top does not give (R) for the periodic tails of up to 12 cells beyond the stripes and the ether, since the tops run away, provably on 10 of the 12 backgrounds](negative-results/period-two/front-backgrounds.md) | refuted | 1 |
 | [No forced basin of the double-step game at a fixed width proves that every right half beside an alternating center enters the three closed sets](negative-results/period-two/game-residue.md) | barrier | 1 |
 | [Over the gap shift the inverse diagonal has constant runs as long as a fair coin predicts, 15 at s = 149, so no run bound below 15 holds there and the counts show no sign of a larger one](negative-results/period-two/gap-inverse-runs.md) | refuted | 1 |
+| [No increment bound below 16 holds for the horizon of the recursion on black cells for Q01, and the excess that bounds the increments grows to 46 at twenty black cells](negative-results/period-two/horizon-steps.md) | refuted | 1 |
 | [A descent of the defect's top that uses K at a lag of about twice the top holds head length by head length to 40 cells, but each length is its own census](negative-results/period-two/k-descent-lag.md) | dead end | 1 |
 | [The defect of a point of K with an ether tail is not monotone, and proving that K has no long ether head is a question of the period-two kind](negative-results/period-two/k-ether-monotone.md) | dead end | 1 |
 | [No finite certificate settles period two](negative-results/period-two/no-finite-certificate.md) | dead end | 1 |
@@ -488,6 +490,7 @@ Rule 30 as a bijection of the 2-adic integers, the center column as a trace, and
 | [Every edge code with bit 0 black is a rain code or passes through a branch state, where a column alternates and the next column equals it](Rule30Open/Frames/EdgeTree.md) | [`Frames.EdgeTree`](Rule30Open/Frames/EdgeTree.lean) | `Frames.EdgeTree.rain_or_branch`, `Frames.EdgeTree.next_of_rain`, `Frames.EdgeTree.start` | 3 | extends a kit result |
 | [A checker for the branch tree of the right-edge map is sound for every period, and its kernel evaluation at period 32 classifies the codes of period 32 with a black edge cell and the rows that return at the speed of light after a time not divisible by 64](Rule30Open/Frames/EdgeTreeCheck.md) | [`Frames.EdgeTreeCheck`](Rule30Open/Frames/EdgeTreeCheck.lean) | `Frames.EdgeTreeCheck.dead_sound`, `Frames.EdgeTreeCheck.period_32`, `Frames.EdgeTreeCheck.rain_of_return_64` | 3 | extends a kit result |
 | [The branch-tree checker on bit masks is sound for every power-of-two period, and its kernel evaluation at period 64 classifies the codes of period 64 with a black edge cell and the rows that return at the speed of light after a time not divisible by 128](Rule30Open/Frames/EdgeTreeMask.md) | [`Frames.EdgeTreeMask`](Rule30Open/Frames/EdgeTreeMask.lean) | `Frames.EdgeTreeMask.deadM_sound`, `Frames.EdgeTreeMask.period_64`, `Frames.EdgeTreeMask.rain_of_return_128` | 3 | extends a kit result |
+| [The branch tree walked by orbits of time rotations classifies the codes with a black edge cell of every period not divisible by 256, and the rows that return at the speed of light after such a time](Rule30Open/Frames/EdgeTreeOrbit.md) | [`Frames.EdgeTreeOrbit`](Rule30Open/Frames/EdgeTreeOrbit.lean) | `Frames.EdgeTreeOrbit.deadO_sound`, `Frames.EdgeTreeOrbit.deadOT_sound`, `Frames.EdgeTreeOrbit.period_128`, `Frames.EdgeTreeOrbit.rain_of_period_256`, `Frames.EdgeTreeOrbit.rain_of_return_256` | 3 | extends a kit result |
 | [A row white right of some cell that comes back moved at the speed of light after a number of steps not divisible by 32 is white or a rain row ending at its rightmost black cell](Rule30Open/Frames/LightReturnClassified.md) | [`Frames.LightReturnClassified`](Rule30Open/Frames/LightReturnClassified.lean) | `Frames.LightReturnClassified.white_or_rain_of_return`, `Frames.LightReturnClassified.rain_rows_of_return`, `Frames.LightReturnClassified.rain_of_return_mod`, `Frames.LightReturnClassified.rain_of_return`, `Frames.LightReturnClassified.frozen_T_eq` | 3 | extends a kit result |
 | [A row white right of some cell that comes back after an odd number of steps, moved as many cells right, is white, and one that comes back after 2^a q steps with q odd already comes back after 2^a](Rule30Open/Frames/LightReturnRows.md) | [`Frames.LightReturnRows`](Rule30Open/Frames/LightReturnRows.lean) | `Frames.LightReturnRows.odd_return_white`, `Frames.LightReturnRows.pow_two_return`, `Frames.LightReturnRows.code_evolve` | 3 | extends a kit result |
 | [Over one period of the single cell's first N + 1 right diagonals, the doubling diagonals force at least L (2 + e_N)/2 black cells and L e_N/2 white cells, L = 2^(e_N)](Rule30Open/Frames/RightEdgeBlack.md) | [`Frames.RightEdgeBlack`](Rule30Open/Frames/RightEdgeBlack.lean) | `RightEdgeBlack.doubling_black`, `RightEdgeBlack.strip_black`, `RightEdgeBlack.strip_white` | 2 | extends a kit result |
@@ -515,7 +518,7 @@ Rule 30 as a bijection of the 2-adic integers, the center column as a trace, and
 | Result | Kind | Problems |
 |---|---|---|
 | [The cycle data of the right-edge map fix the center column only at the times t with L_t dividing t, since a map that keeps every cycle length and differs from Rule 30's on a set of measure at most 2^(2 - t0) reads any prescribed word on the diagonal at every other time from t0 on](negative-results/frames/diagonal-freedom.md) | barrier | 1, 2 |
-| [The classification of the right-edge map's periodic points for every period stops at reachability; the one-step death of the branch state holds only for period 4, a column of least period 2^j is not always complemented by half its period, and no potential independent of the right edge can work since the full column graph has 99 and 13,875 live states at periods 4 and 8 against the 5 reachable from the edge](negative-results/frames/edge-periodic-classification.md) | dead end | 3 |
+| [The classification of the right-edge map's periodic points for every period stops at reachability; the one-step death of the branch state holds only for period 4, a column of least period 2^j is not always complemented by half its period, and no potential independent of the right edge can work since the full column graph has 99 and 13,875 live states at periods 4 and 8 against the 5 reachable from the edge, and a list of the light-speed cycles of Rule 30 cannot work either, since at period 16 they include a traveling wave of 128 cells that the edge does not reach](negative-results/frames/edge-periodic-classification.md) | dead end | 3 |
 | [A periodic column does not force a periodic row](negative-results/frames/periodic-column-preperiodic-row.md) | refuted | 1 |
 
 ## Sibling rules

@@ -63,6 +63,7 @@ on numbers does the work, and period 64 comes within reach.
 ## Limits
 
 Period 128 needs fuel above the depth 2,032 of a tree of 71,690,879 nodes ([edge periodic
-points](../../findings/frames/edge-periodic-points.md)), about 835 times the nodes of period 64. At the speed of the
-period-64 evaluation that is about ten hours of kernel time per branch state, by estimate (not measured), so it was
-not attempted; periods divisible by 128 and not by 256 rest on the computation of that finding.
+points](../../findings/frames/edge-periodic-points.md)), about 835 times the nodes of period 64: at the speed of the
+period-64 evaluation, about ten hours of kernel time per branch state, by estimate (not measured), and more memory
+than one kernel check can hold. [EdgeTreeOrbit](EdgeTreeOrbit.md) walks one subtree per orbit of the time rotations,
+1,121,550 nodes, in chunks, and gives period 128 and every return time not divisible by 256.

@@ -47,11 +47,12 @@ $\Sigma_{17}$ are uncountable, and the question is what a right edge leaves of t
    cells to the right, $256 \nmid L$, is all white or a translate of the rain row $\dots 0101011$ or $\dots 010101$ (in
    which case $L$ is even). In particular every row of $\Sigma_{15}$ and $\Sigma_{17}$ other than the white one, and every
    row of $\Sigma_{12}$ other than the white and rain rows, has infinitely many black cells to the right of each cell.
-   In Lean, on the kit's own map, the codes with bit 0 black and period $L$ are the rain codes for $32 \nmid L$
-   ([EdgePeriods](../../Rule30Open/Frames/EdgePeriods.md)) and for $L = 32$ and $L = 64$
-   ([EdgeTreeCheck](../../Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](../../Rule30Open/Frames/EdgeTreeMask.md)),
-   and a row white right of a black cell that comes back moved $L$ cells right after $L$ steps, $128 \nmid L$, is a
-   rain row (`EdgeTreeMask.rain_of_return_128`).
+   In Lean, on the kit's own map, the codes with bit 0 black and period $L$, $256 \nmid L$, are the rain codes
+   ([EdgePeriods](../../Rule30Open/Frames/EdgePeriods.md) for $32 \nmid L$, then
+   [EdgeTreeCheck](../../Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](../../Rule30Open/Frames/EdgeTreeMask.md)
+   and [EdgeTreeOrbit](../../Rule30Open/Frames/EdgeTreeOrbit.md), `rain_of_period_256`), and a row white right of a
+   black cell that comes back moved $L$ cells right after $L$ steps, $256 \nmid L$, is a rain row
+   (`EdgeTreeOrbit.rain_of_return_256`).
 3. **Leaving a short cycle** (exact computation, sharp). Let $T_k$ be the largest number of edges of a walk in $G_{2^k}$
    that starts at a successor of a live state and has no live state. Then $T_k = 0, 1, 3, 4, 14, 103, 2032$ for $k = 1,
    \dots, 7$, and: if $y$ is odd, $y \ne \pm 1/3$, and $m = \max(v_2(y - 1/3), v_2(y + 1/3))$ (so $m \ge 2$), then

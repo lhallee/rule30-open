@@ -167,6 +167,7 @@ public import Rule30Open.PeriodTwo.ChannelLanguage
 public import Rule30Open.PeriodTwo.HeldSimilarity
 public import Rule30Open.PeriodTwo.HeldClasses
 public import Rule30Open.PeriodTwo.FewBlack
+public import Rule30Open.PeriodTwo.FewBlackLong
 public import Rule30Open.PeriodTwo.GapMass
 public import Rule30Open.Diagonals.LeftMemory
 public import Rule30Open.Diagonals.SettledRuns
@@ -198,6 +199,7 @@ public import Rule30Open.Frames.EdgeTreeCheck
 public import Rule30Open.Frames.RightEdgeDensity
 public import Rule30Open.Frames.RightEdgeBlack
 public import Rule30Open.Frames.EdgeTreeMask
+public import Rule30Open.Frames.EdgeTreeOrbit
 public import Rule30Open.Analogs.Rule210
 public import Rule30Open.Analogs.Rule150Descent
 public import Rule30Open.Analogs.SymmetricAxes

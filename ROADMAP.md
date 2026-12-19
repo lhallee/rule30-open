@@ -58,7 +58,7 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
 | 3 | A lower bound | closed with present methods | it amounts to an exponential lower bound for one explicit function |
 | 3 | A space lower bound | open, as hard | space $O(\sqrt{n \log n})$ suffices; needing more than order $\sqrt{n}$ would give the kit's Problem 3 |
 | 3 | A shortcut | no signal | automata, recurrences and learned predictors find none |
-| 3 | Restricted models | open | no automaton below 131,070 states on the range searched; in models fed an arbitrary row, linear bounds that separate Rule 30 from the linear rules (Lean); not 2-automatic in two indices if the right-edge cycles grow superlinearly (Lean); a row white right of a black cell that returns at the speed of light after $L$ steps, 64 not dividing $L$, is a rain row (Lean) |
+| 3 | Restricted models | open | no automaton below 131,070 states on the range searched; in models fed an arbitrary row, linear bounds that separate Rule 30 from the linear rules (Lean); not 2-automatic in two indices if the right-edge cycles grow superlinearly (Lean); a row white right of a black cell that returns at the speed of light after $L$ steps, 256 not dividing $L$, is a rain row (Lean) |
 
 ## Problem 1: is the center column eventually periodic?
 
@@ -243,7 +243,10 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   alone](findings/period-two/left-half-alone.md)), the kit proves its Q01 for starts of width at most 52, here it holds
   in Lean for every start with at most twelve black cells, at any depths, though the starts that survive a given number
   of steps grow about 2.4-fold per black cell, so counting black cells alone cannot finish
-  ([FewBlack](Rule30Open/PeriodTwo/FewBlack.md)), against the
+  ([FewBlack](Rule30Open/PeriodTwo/FewBlack.md)), starts with 117 and 232 black cells keep depth 1 black at every
+  even step below 1000 and 2000, in Lean ([FewBlackLong](Rule30Open/PeriodTwo/FewBlackLong.md)), and the horizon grows
+  by up to 16 steps per black cell, with no smaller bound in sight to twenty black cells ([the increments of the
+  horizon](negative-results/period-two/horizon-steps.md)), against the
   white right half no left half within depth 32,754 keeps the center alternating, in Lean
   ([WhiteRightHalf](Rule30Open/PeriodTwo/WhiteRightHalf.md), the kit's milestone `CQ01Empty` for those widths), and no
   finite certificate exists in the forms tried ([no certificate](negative-results/period-two/no-finite-certificate.md)).
@@ -296,7 +299,9 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   so `Q01Gap` alone would exclude every configuration whose right half has at most 20 cells when its center starts to
   alternate. The kit's main branch makes `Q01Gap` a recursion on the number of black cells, `MassDiverges`, and proves
   its first case; here its case of forty black cells holds in Lean, with the least horizon 116, though the starts the
-  recursion examines grow about 1.2-fold per black cell ([GapMass](Rule30Open/PeriodTwo/GapMass.md)).
+  recursion examines grow about 1.2-fold per black cell ([GapMass](Rule30Open/PeriodTwo/GapMass.md)); its horizon
+  grows by at most 9 steps per black cell to 75 black cells ([the increments of the
+  horizon](negative-results/period-two/horizon-steps.md)).
   The kit's main branch also excludes period two from its wedge hypotheses, BWH together with SmallRW. Here BWH alone
   suffices, and so does its weakening to infinitely many depths with any horizon: these imply BinaryCTS, the kit's
   constant-tail separator for binary rather than hard-core streams, and BinaryCTS is exactly the kit's `Q01`, which is
@@ -416,11 +421,11 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   all have black cells arbitrarily far right, except the white row and the rain rows: a row white right of some cell
   that comes back moved at the speed of light after $L$ steps, 32 not dividing $L$, is white or a rain row, in Lean
   with `evolve` ([LightReturnClassified](Rule30Open/Frames/LightReturnClassified.md)), a row white right of a black
-  cell that does so with 128 not dividing $L$ is a rain row, in Lean
-  ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md)), and by
-  exact computation the
-  right-edge map has no periodic point of period not divisible by 256 but 0 and the rain pair $\pm 1/3$ with its
-  shifts ([edge periodic points](findings/frames/edge-periodic-points.md)). The cycle data of the right-edge map cannot decide Problem 2, nor Problem 1 if $L_t > t$ for every large $t$: a map
+  cell that does so with 256 not dividing $L$ is a rain row, in Lean
+  ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md),
+  [EdgeTreeOrbit](Rule30Open/Frames/EdgeTreeOrbit.md)), and the right-edge map has no periodic point of period not
+  divisible by 256 but 0 and the rain pair $\pm 1/3$ with its shifts, by exact computation ([edge periodic
+  points](findings/frames/edge-periodic-points.md)) and in Lean for the odd points (`EdgeTreeOrbit.rain_of_period_256`). The cycle data of the right-edge map cannot decide Problem 2, nor Problem 1 if $L_t > t$ for every large $t$: a map
   with every cycle length of Rule 30's, differing from it on a set of small measure, reads any prescribed center column
   except at the times $t$ with $L_t \mid t$ ([diagonal freedom](negative-results/frames/diagonal-freedom.md)).
 - **Conservation laws.** *Closed.* Rule 30 conserves no density over four steps, at any window width (the kit;
@@ -668,8 +673,10 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   64 not dividing $L$, is a rain row, in Lean
   ([EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md)). The same checker on 64-bit masks, proved sound for every
   power-of-two period, extends this to period 64 and to every $L$ not divisible by 128, in Lean
-  ([EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md)). For periods divisible by 128 but not by 256 the
-  classification rests on the exact computations above. On paper, for every even $L$, every periodic point other than 0
+  ([EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md)). Rotating a code in time maps the branch tree to itself, and a
+  walk of one subtree per orbit, 1,121,550 nodes of the 71,690,879 at period 128, checked by the kernel in chunks,
+  extends it to period 128 and to every $L$ not divisible by 256, in Lean
+  ([EdgeTreeOrbit](Rule30Open/Frames/EdgeTreeOrbit.md)). On paper, for every even $L$, every periodic point other than 0
   and $2^m(\pm 1/3)$ passes through one branch state $(P, P)$, up to rotation, so the classification at period $L$ is
   equivalent to the finiteness of one tree $T_L$, and the tree for $L/2$ embeds in it with two antiperiodic children
   on each leaf; $T_L$ is finite for $L \le 128$ with depths 0, 1, 3, 4, 14, 103, 2032 (computed)
@@ -916,9 +923,8 @@ In order of the assessment above.
    - *Open questions on density, the right edge and source energy.* The sharp lower white densities of two and four
      adjacent columns, in $[5/18, 1/3]$ and $[11/28, 2/5]$ ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md),
      [StripWhiteDensity](Rule30Open/Foundations/StripWhiteDensity.md)); the classification of the
-     right-edge map's periodic points for periods divisible by 128 in Lean (the mask checker of
-     [EdgeTreeMask](Rule30Open/Frames/EdgeTreeMask.md) would need about ten hours of kernel time per branch state at
-     period 128, by estimate), and for every period at all, which is the
+     right-edge map's periodic points for periods divisible by 256, in Lean or by computation, and for every period
+     at all, which is the
      finiteness of every tree $T_L$ ([light-return words](findings/frames/light-return-words.md)); a bound on the
      longest black run $M_n$ of the rows, which would give black cells positive density in the triangle ([black density
      from row runs](negative-results/structure/black-density-from-row-runs.md)); and a Lean proof that source energy

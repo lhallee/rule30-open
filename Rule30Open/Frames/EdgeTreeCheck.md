@@ -50,3 +50,5 @@ Period 64 needs fuel greater than the tree depth, 103, at lists of length 64: ab
 nodes of period 32 on lists twice as long, so by estimate (not measured) roughly 160 times the work, tens of minutes in
 the kernel. [EdgeTreeMask](EdgeTreeMask.md) does it with words as bit masks, which the kernel's arithmetic accelerates,
 in about 45 seconds per branch state, and gives every return time not divisible by 128.
+[EdgeTreeOrbit](EdgeTreeOrbit.md) walks one subtree per orbit of the time rotations at period 128 and gives every
+return time not divisible by 256.

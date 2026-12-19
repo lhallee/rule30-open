@@ -47,8 +47,10 @@ Not in this module:
 - the encoding of columns of an $L$-periodic code as $L$-bit words;
 - a Boolean check that explores the tree from $(P, P)$;
 - its soundness;
-- the kernel-evaluated instances at 32 and 64.
+- the kernel-evaluated instances at 32, 64 and 128.
 
 The checker, its soundness and the instance at 32 are in [EdgeTreeCheck](EdgeTreeCheck.md), which gives the classification
 for every return time not divisible by 64. The checker on bit masks, its soundness and the instance at 64 are in
-[EdgeTreeMask](EdgeTreeMask.md), which gives every return time not divisible by 128.
+[EdgeTreeMask](EdgeTreeMask.md), which gives every return time not divisible by 128. The walk of one subtree per
+orbit of the time rotations, its soundness and the instance at 128 are in [EdgeTreeOrbit](EdgeTreeOrbit.md), which
+gives every period and every return time not divisible by 256.

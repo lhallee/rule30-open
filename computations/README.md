@@ -170,6 +170,14 @@ The modules run on a laptop, and the Time column gives the time of each command,
 | [edge_pseudo_measures.py](edge_pseudo_measures.py) | [Edge pseudo-measures](../negative-results/diagonals/edge-pseudo-measures.md): the linear programs over locally consistent pseudo-measures of range k on the left-edge frame | `python computations/edge_pseudo_measures.py --table` | up to about a minute per table row with J at least 96 |
 | [light_return_words.py](light_return_words.py) | [Light-return words](../findings/frames/light-return-words.md): the walks of cyclic words, the branch-state trees T_L and their depths to L = 64 | `python -m computations.light_return_words --k-max 6` | a few seconds |
 | [edge_periodic_full.py](edge_periodic_full.py) | [Edge periodic classification](../negative-results/frames/edge-periodic-classification.md): the live states of the full column graph against those reachable from the right edge | `python -m computations.edge_periodic_full` | under a second |
+| [edge_tree.py](edge_tree.py) | [Light-return words](../findings/frames/light-return-words.md), [edge periodic points](../findings/frames/edge-periodic-points.md) and [the seed-uniform escape depth](../negative-results/complexity/seed-uniform-escape-depth.md): the branch-state trees T_L to L = 128 with the C program [edge_tree.c](edge_tree.c), walked whole or by orbits of the even time rotations, and the deepest walk checked by applying the right-edge map | `python -m computations.edge_tree --periods 2,4,8,16,32,64,128`; `--walk 128`; `--periods 128 --orbit` | a few seconds; a few seconds; under a second |
+| [edge_tree_orbit.py](edge_tree_orbit.py) | [EdgeTreeOrbit](../Rule30Open/Frames/EdgeTreeOrbit.md): the orbit walk of T_128 on bit masks, its cuts and their tree, and the text of the Lean module | `python -m computations.edge_tree_orbit`; `--lean > Rule30Open/Frames/EdgeTreeOrbit.lean` | a few seconds |
+| [ring_cycles.py](ring_cycles.py) | [Edge periodic classification](../negative-results/frames/edge-periodic-classification.md), route 4: the cycles of Rule 30 at the speed of light on rings, with [ring_cycles.c](ring_cycles.c), and the cycles of the column graph G_L to L = 16, with [column_cycles.c](column_cycles.c) | `python -m computations.ring_cycles --max 29`; `--columns 16` | about 30 s, 2 GB; about 10 s, 0.8 GB |
+| [few_black.py](few_black.py) | [FewBlack](../Rule30Open/PeriodTwo/FewBlack.md): the death horizon H(M) of the starts of the zero-boundary left half with at most M black cells, the text of the Lean module, and the black cells left of the center | `python -m computations.few_black --max-black 16`; `--lean > Rule30Open/PeriodTwo/FewBlack.lean`; `--left-black 262123` | about 10 s; about 1 s; about 6 s |
+| [few_black_long.py](few_black_long.py) | [FewBlackLong](../Rule30Open/PeriodTwo/FewBlackLong.md): a beam search, with the C program [few_black_long.c](few_black_long.c), for starts with few black cells that keep depth 1 black for long, and the text of the Lean module | `python -m computations.few_black_long --table`; `--lean > Rule30Open/PeriodTwo/FewBlackLong.lean` | 2 to 3 min each |
+| [gap_mass.py](gap_mass.py) | [GapMass](../Rule30Open/PeriodTwo/GapMass.md): the least horizons of the kit's mass recursion for the gap form, and the text of the Lean module | `python -m computations.gap_mass --max-black 48`; `--lean > Rule30Open/PeriodTwo/GapMass.lean` | about 20 s; about 1 s |
+| [horizon_steps.py](horizon_steps.py) | [Horizon steps](../negative-results/period-two/horizon-steps.md): the increments of the horizons of both recursions, the excess of the nodes and the prefixes of the kit's GE2, with the C program [horizon_steps.c](horizon_steps.c) | `python -m computations.horizon_steps k 20`; `gap 75`; `ge2 140` | about 25 s; about 20 s; about 50 s |
+| [mode_certificates.py](mode_certificates.py) | [White end eight](../negative-results/columns/white-end-eight.md): the limit sets of the kit's mode certificates for the words 1 0^q, and the white half driven by 1 0^8 | `python -m computations.mode_certificates --limit 8 --widths 12,14,16,18,20,22,24`; `--white 8 --steps 1000000` | about 5 s; about 50 s |
 
 Several entries quote numbers whose code is not in this repository: the pruned search over seed extensions, the
 period-two searches past support 24, the learned models, the automaton bounds, the coarse-graining closures and the
@@ -184,15 +192,20 @@ model](../findings/period-two/shift-model.md) and [the structure of K](../findin
 | Program | Module | Built with OpenMP |
 |---|---|---|
 | [center_classes_census.c](center_classes_census.c) | [center_classes.py](center_classes.py) | no |
+| [column_cycles.c](column_cycles.c) | [ring_cycles.py](ring_cycles.py) | no |
 | [doubling_gaps.c](doubling_gaps.c) | [doubling_gaps.py](doubling_gaps.py) | no |
+| [edge_tree.c](edge_tree.c) | [edge_tree.py](edge_tree.py) | no |
+| [few_black_long.c](few_black_long.c) | [few_black_long.py](few_black_long.py) | no |
 | [gap_inverse_runs.c](gap_inverse_runs.c) | [gap_inverse_runs.py](gap_inverse_runs.py) | yes |
 | [held_shift_search.c](held_shift_search.c) | [held_shift.py](held_shift.py) and [k_structure.py](k_structure.py) read its output | yes |
+| [horizon_steps.c](horizon_steps.c) | [horizon_steps.py](horizon_steps.py) | no |
 | [letter_words.c](letter_words.c) | [letter_words.py](letter_words.py) | yes |
 | [light_line.c](light_line.c) | [light_line.py](light_line.py) | yes |
 | [query_adversary_sums.c](query_adversary_sums.c) | [query_adversary.py](query_adversary.py) | yes |
 | [query_evasive_sums.c](query_evasive_sums.c) | [query_evasive.py](query_evasive.py) | yes |
 | [relaxed_game.c](relaxed_game.c) | [relaxed_game.py](relaxed_game.py) | no |
 | [right_edge_runs.c](right_edge_runs.c) | [right_edge_runs.py](right_edge_runs.py) | no |
+| [ring_cycles.c](ring_cycles.c) | [ring_cycles.py](ring_cycles.py) | no |
 | [seed_certificate_window.c](seed_certificate_window.c) | [seed_certificate.py](seed_certificate.py) | yes |
 | [seed_onsets_prune.c](seed_onsets_prune.c) | [seed_onsets.py](seed_onsets.py) | yes |
 | [seed_onsets_search.c](seed_onsets_search.c) | [seed_onsets.py](seed_onsets.py) | yes |
