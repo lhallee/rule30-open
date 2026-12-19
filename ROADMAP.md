@@ -195,7 +195,11 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   slow to enter the family are as slow to reach the basin. Under $0001$ every right half reads column 1 as $0^a 1^{4-a}$ on
   each block of four steps, along a graph of 13 transitions, and a repeated value 2 or 3 forces the aligned ether up to
   its first $B_3$ column ([column-one blocks](findings/columns/column-one-blocks.md)); the block graph is in Lean for
-  every driven half, with each of its 13 edges realized ([ColumnOneBlocks](Rule30Open/Columns/ColumnOneBlocks.md)). For a uniformly random infinite
+  every driven half, with each of its 13 edges realized ([ColumnOneBlocks](Rule30Open/Columns/ColumnOneBlocks.md)).
+  Once column 1 shows a block $0011$, every driven half stays in the kit's skeleton, blocks $0011$ and $0111$ with no
+  two $0111$ in a row, and columns 2 to 4 follow the one free cell per block; so the kit's `Lock` for $0001$ weakens to
+  `SkelLock`, that the free cell is eventually periodic for every finite half that reaches the skeleton, or some column
+  is, which still excludes $0001$ ([SkeletonLock](Rule30Open/Columns/SkeletonLock.md)). For a uniformly random infinite
   half the law at each time is exact, uniform on a set of measure $2^{-t}$; almost every infinite half enters exactly
   when entry has a uniform positive chance after every prefix, which is open, and for $0001$ a half stays out for $T$
   steps with chance at least $2^{-(T + 20)}$ ([random halves](findings/columns/random-halves.md)). The exact channel

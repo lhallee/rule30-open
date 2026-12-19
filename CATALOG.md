@@ -3,7 +3,7 @@
 Every result in this repository, by category. `python scripts/catalog.py write` generates this page from the
 front matter of the entries; edit the entries, not this page.
 
-223 Lean modules with 1070 headline theorems, 78 findings (proved on paper,
+224 Lean modules with 1078 headline theorems, 78 findings (proved on paper,
 computed or conjectured) and 94 negative results. Prize problem 1 asks whether the center column
 is eventually periodic, 2 whether its density of black cells tends to 1/2, and 3 whether computing its cell `n`
 takes effort of order `n`.
@@ -12,7 +12,7 @@ takes effort of order `n`.
 |---|---:|---:|---:|
 | [Foundations](#foundations) | 7 | 0 | 0 |
 | [Seeds](#seeds) | 1 | 1 | 0 |
-| [Columns](#columns) | 139 | 27 | 20 |
+| [Columns](#columns) | 140 | 27 | 20 |
 | [Period two](#period-two) | 20 | 16 | 13 |
 | [Diagonals](#diagonals) | 12 | 14 | 14 |
 | [Frames and the seed's past](#frames-and-the-seeds-past) | 18 | 6 | 3 |
@@ -265,6 +265,7 @@ What an eventually periodic column forces on its neighbors, and which eventual p
 | [The cells left of a column count down its runs of 1s](Rule30Open/Columns/RunCountdown.md) | [`Columns.RunCountdown`](Rule30Open/Columns/RunCountdown.lean) | `run_countdown`, `run_bound`, `no_ones_column`, `center_not_eventually_ones` | 1 | extends a kit result |
 | [Under a center column repeating 00001, column 1 at the first white step has isolated 1s and no run of exactly two 0s](Rule30Open/Columns/Runs00001.md) | [`Columns.Runs00001`](Rule30Open/Columns/Runs00001.lean) | `runs_00001`, `runs_00001_evolve`, `no_11_time_00001`, `no_1001_time_00001` | 1 | not in the kit |
 | [Entry into the only trap of period 6 is false](Rule30Open/Columns/SixRefuted.md) | [`Columns.SixRefuted`](Rule30Open/Columns/SixRefuted.lean) | `back_trap001011_check`, `trap001011_not_absorption_back` | 1 | not in the kit |
+| [Beside 0001, the skeleton of column 1 absorbs every right half that shows one 0011 block, and a lock on the skeleton's free bit alone excludes 0001 from the center column](Rule30Open/Columns/SkeletonLock.md) | [`Columns.SkeletonLock`](Rule30Open/Columns/SkeletonLock.lean) | `SkeletonLock.skeleton_absorbing`, `SkeletonLock.skeleton_columns`, `SkeletonLock.column_one_trichotomy`, `SkeletonLock.drv_skeleton_absorbing`, `SkeletonLock.skelLock_iff_lit`, `SkeletonLock.lock_imp_skelLock`, `SkeletonLock.skelLock_excludes`, `SkeletonLock.center_not_0001_of_skelLock` | 1 | extends a kit result |
 | [A right half with at most two black cells among its first cells enters the ether-and-wall family](Rule30Open/Columns/SparseRight.md) | [`Columns.SparseRight`](Rule30Open/Columns/SparseRight.lean) | `inFamily_of_fast`, `stateAt_eq`, `two_absorption`, `sparse_0001`, `sparse_0011`, `sparse_0111`, `oneCell_0011`, `oneCell_0111`, `sparseRight_0001`, `sparseRight_0011`, `sparseRight_0111` | 1 | extends a kit result |
 | [After a white run of at least 22, no column repeats 0^q t for any tail t of one to six cells that starts and ends with 1 but 10101](Rule30Open/Columns/TailFamilies14.md) | [`Columns.TailFamilies14`](Rule30Open/Columns/TailFamilies14.lean) | `cycle_padding_column`, `tail_thresholds_column`, `short_tails_column`, `center_short_tails`, `not_eventually_short_tails` | 1 | extends a kit result |
 | [A right half white past its first ten cells enters the ether-and-wall family, whatever lies beyond the gap](Rule30Open/Columns/TenCells.md) | [`Columns.TenCells`](Rule30Open/Columns/TenCells.lean) | `ten_absorption`, `ten_0001`, `ten_0011`, `ten_0111`, `tenRight_0001`, `tenRight_0011`, `tenRight_0111`, `smallTen_0001`, `smallTen_0011`, `smallTen_0111` | 1 | extends a kit result |

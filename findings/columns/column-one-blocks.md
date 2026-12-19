@@ -58,7 +58,9 @@ No trap for $0001$ disjoint from the family was constructed, and none wider than
   phase 3) and column 3 (black at phase 0). For $a_n \in \{1, 2\}$ these agree with the column-2 table below wherever it
   fixes a value, and with column 3 of Theorem B at $a = 2$, so that part of the table is in the kit for the true
   center. Since `skeleton_0001`
-  eventually excludes $a_n = 3$, for the true center the alignment $(5, 0)$ of (B) is eventually ruled out.
+  eventually excludes $a_n = 3$, for the true center the alignment $(5, 0)$ of (B) is eventually ruled out. For every
+  driven half, a single block $0011$ already forces the skeleton from that block on
+  ([SkeletonLock](../../Rule30Open/Columns/SkeletonLock.md)), with no hypothesis on the center.
 - **Traps of the strip.** The kit's
   [`Rule30EtherTrap`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/932cf8dde039b89b1dcbe9636867bb1b2057fef0/lean/Ruliology/CellularAutomata/Rule30EtherTrap.lean)
   defines a trap (`Trap`) as a set of strip nodes, phase modulo 4, closed under every input, on which column 1 at the

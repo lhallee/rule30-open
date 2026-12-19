@@ -5,7 +5,7 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 223 Lean modules with 1070
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 224 Lean modules with 1078
 headline theorems, 78 findings and 94 negative results.
 
 ## The problems
@@ -47,7 +47,9 @@ Proved in Lean:
   tools of the 3x+1 problem do not apply ([HeldSimilarity](Rule30Open/PeriodTwo/HeldSimilarity.md); Lean at integer
   points, with a one-line step on paper to the 2-adic classes).
 - **Period four.** No finite row whose right half has at most 14 cells has a center repeating a word of period four,
-  and no left half within depth 88 keeps the kit's left-half pattern for one.
+  and no left half within depth 88 keeps the kit's left-half pattern for one. For $0001$ the kit's open lock is needed
+  only for one free cell per block of column 1, on the skeleton that absorbs every right half reaching it
+  ([SkeletonLock](Rule30Open/Columns/SkeletonLock.md)).
 - **Every period** comes down to one statement about the left half for each block
   ([LeftLatch](Rule30Open/Columns/LeftLatch.md)). Many blocks of period 9 to 15 come down to entry into a trap, while
   entry into 360 other traps alone is false, and so is the kit's own statement of entry into its trap for $001$.

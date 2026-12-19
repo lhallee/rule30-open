@@ -60,7 +60,8 @@ entries here whose results the main branch now proves in part.
   refutes a trap can be a lock itself ([what failed](../negative-results/columns/missed-traps.md)). For $001$ that is
   what happens: the kit's `AbsorptionT t001` is false, refuted by a second trap for $001$, and so is entry into one of
   any three of four traps for $001$ pairwise apart, while `Lock` for $001$ stands
-  ([Traps001](../Rule30Open/Columns/Traps001.md)).
+  ([Traps001](../Rule30Open/Columns/Traps001.md)). For $0001$ the lock is needed only for the halves whose column 1
+  reaches the skeleton, and there only for its free cell ([SkeletonLock](../Rule30Open/Columns/SkeletonLock.md)).
 
 ## Period two
 
