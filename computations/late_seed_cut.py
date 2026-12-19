@@ -17,17 +17,24 @@ completion (cells from -t + a on) the number r, and N = 2^a r + P.
   one number (`pack_init`, `pack_step`), run the last m = min(t, ceil(a/2) + Rmax + 1) steps from every value v of the
   left cells after the white stretch, split by the columns as `LeftCut.refineMasks` does.
 * `lean_params` gives the parameters of the module for each a: (lateStart, Rmax, J, p, s0), and `--lean` prints them.
+* `module_text` prints a whole Lean module of these checks for one a from its threshold and its largest least R, which
+  the C scan of `computations/late_seed_scan.py` gives for a beyond the reach of the plain runs here: `--module`
+  printed `LateSeedCut14` (one value of t per kernel check, which keeps one Lean process under about 1.5 GB).
+  `--check-params` runs the mirrored checks with given parameters.
 
     python -m computations.late_seed_cut --scan 2 10 --tmax 80       # t_f(a) and R_a for a = 2 .. 10 (a few seconds)
     python -m computations.late_seed_cut --check 2 10                # the module's checks, mirrored (a few seconds)
     python -m computations.late_seed_cut --edge 64                   # periods and onsets of the left edge, J <= 64
     python -m computations.late_seed_cut --lean 2 10                 # the parameters written into LateSeedCut
     python -m computations.late_seed_cut --below 2 13 --tmax 100     # below the threshold, every single black cell
+    python -m computations.late_seed_cut --module 14 24 20 > Rule30Open/Complexity/LateSeedCut14.lean
+    python -m computations.late_seed_cut --check-params 14 24 20     # the 69 checks of LateSeedCut14, mirrored
 """
 
 from __future__ import annotations
 
 import argparse
+import textwrap
 
 from tqdm.auto import tqdm
 
@@ -215,6 +222,108 @@ def lean_params(a: int, tmax: int) -> tuple[int, int, int, int, int]:
     return tf + 1, Ra, J, p, s0
 
 
+def check_range(a: int, t_a: int, r_max: int) -> tuple[int, int, int, int]:
+    """(J, p, s0, t_end) for the checks of one a: J = 2 r_max + 3, the period data of the low J bits of the left edge,
+    and the checks run at t_a <= t < t_end = s0 + r_max + 1 + ceil(a/2) + p (`lateSep_all`)."""
+    J = 2 * r_max + 3
+    p, s0 = edge_period(J)
+    return J, p, s0, s0 + r_max + 1 + (a + 1) // 2 + p
+
+
+def wrap_code(text: str, width: int = 120) -> str:
+    """Wrap a paragraph at `width` columns without breaking a line inside a `code` span."""
+    parts = text.split("`")  # odd entries are code spans
+    glued = "`".join(part.replace(" ", "\u00a0") if i % 2 else part for i, part in enumerate(parts))
+    return textwrap.fill(glued, width=width).replace("\u00a0", " ")
+
+
+def module_text(a: int, t_a: int, r_max: int, chunk: int = 1) -> str:
+    """The Lean module `LateSeedCut<a>`: the edge period check, `lateCheck a t r_max` at t_a <= t < t_end in groups of
+    `chunk` values of t, `lateSep_<a>` by `lateSep_all`, and the row statements `late_seed_cut_<a>` and
+    `late_seed_width_<a>`. t_a and r_max are the threshold and the largest least R of the scan."""
+    J, p, s0, t_end = check_range(a, t_a, r_max)
+    t0 = t_end - p
+    starts = list(range(t_a, t_end, chunk))  # (number of kernel checks,)
+    cut = f"-(t : Int) + {a}"
+    seed = f"single (j - ((t : Int) - ({a} % 2 : Nat) - 2 * R - d))"
+    black = "t - 2R - d" if a % 2 == 0 else "t - 1 - 2R - d"
+    each = "one value" if chunk == 1 else f"{chunk} values"
+    doc = wrap_code(
+        f"The kernel checks of [LateSeedCut](LateSeedCut.lean) for `a = {a}`. The low `J = {J}` bits of the single "
+        f"cell's left edge repeat with period {p} from `s0 = {s0}` on (`edge_period_{J}`), `lateCheck {a} t {r_max}` "
+        f"passes at every `t` from {t_a} to `t0 + {p - 1} = {t_end - 1}`, where `t0 = s0 + {r_max} + 1 + ⌈{a}/2⌉ = {t0}` "
+        f"(`late_checks_{a}_0` to `late_checks_{a}_{len(starts) - 1}`, {each} of `t` each), and `lateSep_all` gives "
+        f"every `t ≥ {t_a}` (`lateSep_{a}`). The row statements follow from `late_seed_cut_of_sep` and "
+        f"`late_seed_width_of_sep` (`late_seed_cut_{a}`, `late_seed_width_{a}`).")
+    source = wrap_code(
+        f"The module is printed by `python -m computations.late_seed_cut --module {a} {t_a} {r_max}`. The "
+        f"natural-language argument is `LateSeedCut{a}.md`, beside this file.")
+    out = [f"""module
+
+public import Rule30Open.Complexity.LateSeedCut
+
+/-!
+# Late seeds separate the {a} leftmost cells of the cone at every `t ≥ {t_a}`
+
+{doc}
+
+{source}
+-/
+
+@[expose] public section
+
+-- Sequential elaboration: the kernel checks would otherwise run in parallel and stack their memory.
+set_option Elab.async false
+
+namespace Rule30Open
+
+theorem edge_period_{J} : edgeFrame ({s0} + {p}) % 2 ^ {J} = edgeFrame {s0} % 2 ^ {J} := by
+  decide +kernel
+"""]
+    for i, st in enumerate(starts):
+        n = min(chunk, t_end - st)
+        out.append(f"theorem late_checks_{a}_{i} : (List.range' {st} {n}).all (fun t => lateCheck {a} t {r_max}) = true "
+                   f":= by\n  decide +kernel\n")
+    lines = [f"theorem late_checks_{a} : ∀ t, {t_a} ≤ t → t < {t_end} → lateCheck {a} t {r_max} = true := by",
+             "  intro t h1 h2"]
+    for i, st in enumerate(starts):
+        n = min(chunk, t_end - st)
+        step = f"checks_of_all {a} {r_max} {st} {n} late_checks_{a}_{i} t (by omega) (by omega)"
+        if i < len(starts) - 1:
+            lines += [f"  by_cases c{i} : t < {st + n}", f"  · exact {step}"]
+        else:
+            lines.append(f"  exact {step}")
+    out.append("\n".join(lines) + "\n")
+    out.append(f"""/-- **The {a} leftmost cells, every `t ≥ {t_a}`.** The white completion and the late seeds `(R, d)` with
+`R ≤ {r_max}` separate the `2 ^ {a}` settings. -/
+theorem lateSep_{a} : ∀ t, {t_a} ≤ t → LateSep {a} {r_max} t :=
+  lateSep_all {a} {r_max} {J} {p} {s0} {t_a} (by decide) (by decide) edge_period_{J} (by decide) (by decide)
+    (fun t h1 h2 => late_checks_{a} t h1 (by omega))
+
+/-- **Late seeds separate the {a} leftmost cells of the cone, for every `t ≥ {t_a}`**: two rows that differ somewhere on
+the cells `-t .. -t + {a - 1}` have different centers after `t` steps for the white completion from `-t + {a}` on, or for
+the completion white except one black cell at `{black}` with `R ≤ {r_max}`, `d ≤ 1`. -/
+theorem late_seed_cut_{a} (t : Nat) (ht : {t_a} ≤ t) (x y : Int → Bool) (i : Int) (hi1 : -(t : Int) ≤ i)
+    (hi2 : i < {cut}) (hne : x i ≠ y i) :
+    evolve (spliceAt ({cut}) x (fun _ => false)) t 0 ≠
+        evolve (spliceAt ({cut}) y (fun _ => false)) t 0 ∨
+      ∃ R d : Nat, R ≤ {r_max} ∧ d ≤ 1 ∧ R + d + ({a} + 1) / 2 ≤ t ∧
+        evolve (spliceAt ({cut}) x (fun j => {seed})) t 0 ≠
+        evolve (spliceAt ({cut}) y (fun j => {seed})) t 0 :=
+  late_seed_cut_of_sep {a} {r_max} t (lateSep_{a} t ht) x y i hi1 hi2 hne
+
+/-- **Width `2 ^ {a}` at level {a}, every `t ≥ {t_a}`.** Every factorization of the center after `t` steps through
+states at the cut after the {a} leftmost cells of the cone has at least `2 ^ {a}` states. -/
+theorem late_seed_width_{a} (t : Nat) (ht : {t_a} ≤ t) {{S : Type}}
+    (F : (Int → Bool) → S) (G : S → (Int → Bool) → Bool)
+    (hFG : ∀ x z : Int → Bool, evolve (spliceAt ({cut}) x z) t 0 = G (F x) z) :
+    ∀ P Q : Nat, P < 2 ^ {a} → Q < 2 ^ {a} → F (rowN P (-(t : Int))) = F (rowN Q (-(t : Int))) → P = Q :=
+  late_seed_width_of_sep {a} {r_max} t (lateSep_{a} t ht) F G hFG
+
+end Rule30Open""")
+    return "\n".join(out)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--scan", nargs=2, type=int, metavar=("A0", "A1"))
@@ -223,7 +332,17 @@ def main() -> None:
     parser.add_argument("--edge", type=int, metavar="JMAX")
     parser.add_argument("--lean", nargs=2, type=int, metavar=("A0", "A1"))
     parser.add_argument("--below", nargs=2, type=int, metavar=("A0", "A1"))
+    parser.add_argument("--module", nargs=3, type=int, metavar=("A", "TA", "RMAX"))
+    parser.add_argument("--chunk", type=int, default=1)
+    parser.add_argument("--check-params", nargs=3, type=int, metavar=("A", "TA", "RMAX"))
     args = parser.parse_args()
+    if args.module:
+        print(module_text(*args.module, chunk=args.chunk))
+    if args.check_params:
+        a, t_a, r_max = args.check_params
+        J, p, s0, t_end = check_range(a, t_a, r_max)
+        ok = all(late_check(a, t, r_max) for t in tqdm(range(t_a, t_end), desc=f"a={a}", leave=False))
+        print(f"a={a}: J {J}, period {p}, onset {s0}; the checks at t = {t_a} .. {t_end - 1} pass: {ok}")
     if args.below:
         for a in range(args.below[0], args.below[1] + 1):
             tf, _, _ = scan(a, args.tmax)

@@ -1,5 +1,6 @@
 """The finite game checked phase by phase with the images of one block, as `Rule30Open.Columns.LocalPhases` checks it
-in the kernel, and the module `Rule30Open.Columns.BitBlocksLocal` of the three blocks it excludes.
+in the kernel, the module `Rule30Open.Columns.BitBlocksLocal` of the three blocks it excludes, and the modules
+`Rule30Open.Columns.SparseLocalA` to `SparseLocalI` of 34 blocks with two 1s or two 0s in a period.
 
 `BitPhases.phaseCheck` refines, at phase φ, the nodes of phase φ among `D` images of every node. A move of the game
 takes a node of each phase to a node of the next phase, so these nodes are the `D` images of the nodes of phase φ - D,
@@ -12,10 +13,14 @@ where both values stay in every image, the fewest rounds of the refinement of `B
 the images stop changing, with the fewest images after which that many rounds suffice.
 
 `BLOCKS` holds the blocks 1 0^8 1 0^10, 1 0^4 1 0^15 and 1 0^8 1 0^15, each as its least rotation, with the least width
-at which `game.bad_pairs` finds that the game excludes it.
+at which `game.bad_pairs` finds that the game excludes it. `SPARSE` holds, module by module, the 34 blocks
+1 0^a 1 0^b and 0 1^a 0 1^b of `SparsePeriods` that the game excludes and no other exclusion in Lean rules out for the
+center column (`computations/sparse_remaining.py` sorts the blocks), in the same form.
 
     python -m computations.local_phases   # each block's least width and the parameters of every phase, about 45 s
     python -m computations.local_phases --lean BitBlocksLocal > Rule30Open/Columns/BitBlocksLocal.lean   # about 40 s
+    python -m computations.local_phases --module SparseLocalA   # the same as the first for the blocks of SparseLocalA
+    python -m computations.local_phases --lean SparseLocalA > Rule30Open/Columns/SparseLocalA.lean   # a few seconds
 """
 
 from __future__ import annotations
@@ -35,6 +40,28 @@ from computations.cyclic_words import least_rotation
 # The blocks 1 0^8 1 0^10, 1 0^4 1 0^15 and 1 0^8 1 0^15, each as its least rotation, with the least width at which the
 # game excludes it (`game.bad_pairs` is positive at every smaller width).
 BLOCKS = {"00000000001000000001": 16, "000000000000000100001": 16, "0000000000000001000000001": 15}
+# The blocks 1 0^a 1 0^b and 0 1^a 0 1^b of `SparsePeriods` that the game excludes and that no exclusion in Lean of this
+# repository or of the pinned kit rules out for the center column, four to a module in the order of (v, a, b) with the
+# 1s first, each as its least rotation with the least width at which the game excludes it.
+SPARSE = {
+    "SparseLocalA": {"0000000000000001000001": 10, "00000000000000001000001": 10, "000000000000000001000001": 10,
+                     "0000000000000000001000001": 10},
+    "SparseLocalB": {"00000000000000000001000001": 10, "000000000000000000001000001": 10,
+                     "0000000000000000010000001": 8, "00000000000000000010000001": 8},
+    "SparseLocalC": {"000000000000000000010000001": 8, "0000000000000100000001": 8, "00000000000000100000001": 8,
+                     "000000000000000100000001": 8},
+    "SparseLocalD": {"0000000000000000100000001": 8, "00000000000000000100000001": 8,
+                     "000000000000000000100000001": 8, "000000000000000001000000001": 9},
+    "SparseLocalE": {"0000000000010000000001": 8, "00000000000010000000001": 8, "000000000000010000000001": 8,
+                     "0000000000000010000000001": 8},
+    "SparseLocalF": {"00000000000000010000000001": 8, "000000000000000010000000001": 8, "00000000000100000000001": 6,
+                     "000000000000100000000001": 6},
+    "SparseLocalG": {"0000000000000100000000001": 6, "00000000000000100000000001": 6,
+                     "000000000000000100000000001": 6, "0000000000001000000000001": 6},
+    "SparseLocalH": {"00000000000001000000000001": 6, "000000000000001000000000001": 6,
+                     "000000000000010000000000001": 6, "0111101111111111111111": 7},
+    "SparseLocalI": {"01111011111111111111111": 7, "01111111101111111111111": 8},
+}
 # The search fuel of every check, as in the BitPhases modules; `phase_parameters` asks every closure to be shorter.
 FUEL = 300
 
@@ -174,8 +201,10 @@ def lean_block(block: str, width: int, parameters: list[tuple[int, int, int]]) -
 
 
 def runs(block: str) -> str:
-    """The block turned to start at its first 1 and written in runs, as 1 0^8 1 0^10."""
-    start = block.find("1")
+    """The block turned to start at its first rare letter, the 1 when 1s are not more frequent than 0s and the 0
+    otherwise, and written in runs, as 1 0^8 1 0^10 or 0 1^4 0 1^16."""
+    rare = "1" if block.count("1") <= block.count("0") else "0"
+    start = block.find(rare)
     word = block[start:] + block[:start]
     return " ".join(bit if len(run) == 1 else f"{bit}^{len(run)}"
                     for bit, run in ((bit, list(group)) for bit, group in itertools.groupby(word)))
@@ -186,16 +215,28 @@ def listing(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def list_name(module: str) -> str:
+    """The name of the module's list of blocks: `blocksLocal` in BitBlocksLocal, the module's name with a small first
+    letter in the others, as `sparseLocalA`."""
+    return "blocksLocal" if module == "BitBlocksLocal" else module[0].lower() + module[1:]
+
+
 def header(module: str, blocks: dict[str, int]) -> str:
     """The head of the module: imports, docstring, namespace."""
     names = listing([runs(block) for block in blocks])
-    widths = listing([str(width) for width in blocks.values()])
+    widths = (str(next(iter(blocks.values()))) if len(set(blocks.values())) == 1 and len(blocks) > 1
+              else listing([str(width) for width in blocks.values()]))
+    name = list_name(module)
     about = textwrap.fill(
         "[LocalPhases](LocalPhases.md) checks the finite game in the kernel one phase at a time, with the images of "
         "each phase computed on the tables of one block (`localCheck`), and `column_not_local_list` turns a list of "
         f"blocks whose phases all pass into exclusions. Here the checks run on the blocks {names}, which the game "
         f"excludes at {widths} cells and at no smaller width. The checks and their parameters come from "
         "`computations/local_phases.py`.", width=120)
+    exclusions = textwrap.fill(
+        f"* `column_not_{name}`: no column of the orbit of a row with a leftmost 1 eventually repeats any of them, in "
+        f"any rotation. `center_not_{name}`, `not_eventually_{name}`: the same for the center column of the single "
+        "cell, and in the kit's form `EventuallyWord`.", width=120, subsequent_indent="  ")
     return f"""module
 
 public import Rule30Open.Columns.LocalPhases
@@ -206,10 +247,8 @@ public import Rule30Open.Columns.LocalPhases
 {about}
 
 * `w<block>_<φ>`: the check of phase `φ`, with its own numbers of images and rounds; `w<block>` gathers the phases.
-* `blocksLocal`: the blocks, each as its least rotation, with the width of their checks.
-* `column_not_blocksLocal`: no column of the orbit of a row with a leftmost 1 eventually repeats any of them, in any
-  rotation. `center_not_blocksLocal`, `not_eventually_blocksLocal`: the same for the center column of the single cell,
-  and in the kit's form `EventuallyWord`.
+* `{name}`: the blocks, each as its least rotation, with the width of their checks.
+{exclusions}
 
 The natural-language argument is `{module}.md`, beside this file.
 -/
@@ -227,36 +266,46 @@ open Rule30StripCertificateTable (wordOf)
 """
 
 
-def footer(blocks: dict[str, int]) -> str:
-    """The list of the blocks with their widths, the theorem that every entry has its checks, and the exclusions."""
+def footer(blocks: dict[str, int], name: str = "blocksLocal") -> str:
+    """The list `name` of the blocks with their widths, the theorem that every entry has its checks, and the
+    exclusions."""
     entries = [f"(({len(block)}, 0b{block}), {width})" for block, width in blocks.items()]
     alternatives = " | ".join(["rfl"] * len(blocks))
     names = "".join(f"  · exact w{block}\n" for block in blocks)
     return (f"/-- The blocks of this module, each as its least rotation `wordOf n bits`, with the width of its checks. "
-            f"-/\ndef blocksLocal : List ((Nat × Nat) × Nat) := [\n{bit_game.wrap_items(entries)}\n\n"
-            f"theorem blocksLocal_phases : ∀ e ∈ blocksLocal, ∀ φ, φ < e.1.1 → ∃ D rounds fuel,\n"
+            f"-/\ndef {name} : List ((Nat × Nat) × Nat) := [\n{bit_game.wrap_items(entries)}\n\n"
+            f"theorem {name}_phases : ∀ e ∈ {name}, ∀ φ, φ < e.1.1 → ∃ D rounds fuel,\n"
             f"    localCheck (wordOf e.1.1 e.1.2) e.2 D rounds fuel φ = true := by\n"
-            f"  intro e he\n  simp only [blocksLocal, List.mem_cons, List.not_mem_nil, or_false] at he\n"
+            f"  intro e he\n  simp only [{name}, List.mem_cons, List.not_mem_nil, or_false] at he\n"
             f"  rcases he with {alternatives}\n{names}\n"
-            f"theorem blocksLocal_pos : ∀ e ∈ blocksLocal, 1 ≤ e.2 ∧ 1 ≤ e.1.1 := by decide\n\n"
-            f"/-- **No column repeats a block of `blocksLocal`**: in the orbit of a row with a leftmost 1, no column "
+            f"theorem {name}_pos : ∀ e ∈ {name}, 1 ≤ e.2 ∧ 1 ≤ e.1.1 := by decide\n\n"
+            f"/-- **No column repeats a block of `{name}`**: in the orbit of a row with a leftmost 1, no column "
             f"reads the block\n`wordOf n bits` from any time `T` on, from any phase. -/\n"
-            f"theorem column_not_blocksLocal (e : (Nat × Nat) × Nat) (he : e ∈ blocksLocal) (init : Int → Bool) "
+            f"theorem column_not_{name} (e : (Nat × Nat) × Nat) (he : e ∈ {name}) (init : Int → Bool) "
             f"(m : Int)\n    (hm : init m = true) (hz : ∀ x : Int, x < m → init x = false) (k : Int) (T shift : Nat)\n"
             f"    (h : ∀ t : Nat, T ≤ t → evolve init t k = (wordOf e.1.1 e.1.2).getD ((t + shift) % e.1.1) false) : "
             f"False :=\n"
-            f"  column_not_local_list blocksLocal blocksLocal_pos blocksLocal_phases e he init m hm hz k T shift h\n\n"
-            f"/-- **The center column does not eventually repeat a block of `blocksLocal`**, from any time on and in "
+            f"  column_not_local_list {name} {name}_pos {name}_phases e he init m hm hz k T shift h\n\n"
+            f"/-- **The center column does not eventually repeat a block of `{name}`**, from any time on and in "
             f"any\nrotation. -/\n"
-            f"theorem center_not_blocksLocal (e : (Nat × Nat) × Nat) (he : e ∈ blocksLocal) (T shift : Nat)\n"
+            f"theorem center_not_{name} (e : (Nat × Nat) × Nat) (he : e ∈ {name}) (T shift : Nat)\n"
             f"    (h : ∀ t : Nat, T ≤ t → Rule30Prize.center t = (wordOf e.1.1 e.1.2).getD ((t + shift) % e.1.1) "
             f"false) :\n    False :=\n"
-            f"  center_not_local_list blocksLocal blocksLocal_pos blocksLocal_phases e he T shift h\n\n"
+            f"  center_not_local_list {name} {name}_pos {name}_phases e he T shift h\n\n"
             f"/-- The same in the kit's form `Rule30StripCertificates.EventuallyWord`. -/\n"
-            f"theorem not_eventually_blocksLocal (e : (Nat × Nat) × Nat) (he : e ∈ blocksLocal) :\n"
+            f"theorem not_eventually_{name} (e : (Nat × Nat) × Nat) (he : e ∈ {name}) :\n"
             f"    ¬ Rule30StripCertificates.EventuallyWord (wordOf e.1.1 e.1.2) :=\n"
-            f"  local_list_not_eventually blocksLocal blocksLocal_pos blocksLocal_phases e he\n\n"
+            f"  local_list_not_eventually {name} {name}_pos {name}_phases e he\n\n"
             f"end Rule30Open")
+
+
+def module_blocks(module: str) -> dict[str, int]:
+    """The blocks of the module `BitBlocksLocal` or `SparseLocalA` to `SparseLocalI`, with their widths."""
+    if module == "BitBlocksLocal":
+        return BLOCKS
+    if module in SPARSE:
+        return SPARSE[module]
+    raise ValueError(f"no module {module}: BitBlocksLocal or one of {', '.join(SPARSE)}")
 
 
 def lean_module(module: str, blocks: dict[str, int], progress: bool = False) -> str:
@@ -264,18 +313,21 @@ def lean_module(module: str, blocks: dict[str, int], progress: bool = False) -> 
     parts = [header(module, blocks)]
     for block, width in tqdm(blocks.items(), desc="blocks", file=sys.stderr, disable=not progress):
         parts.append(lean_block(block, width, phase_parameters(block, width, progress)))
-    parts.append(footer(blocks))
+    parts.append(footer(blocks, list_name(module)))
     return "\n".join(parts)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--lean", type=str, default="", help="print the module of this name for the blocks of BLOCKS")
+    parser.add_argument("--lean", type=str, default="",
+                        help="print the module of this name, BitBlocksLocal or SparseLocalA to SparseLocalI")
+    parser.add_argument("--module", type=str, default="BitBlocksLocal",
+                        help="print the least widths and the parameters of the blocks of this module")
     args = parser.parse_args()
     if args.lean:
-        print(lean_module(args.lean, BLOCKS, progress=True))
+        print(lean_module(args.lean, module_blocks(args.lean), progress=True))
         return
-    for block, width in BLOCKS.items():
+    for block, width in module_blocks(args.module).items():
         assert least_rotation(block) == block
         least = game.least_width(block, width)
         print(f"{block} ({runs(block)}, period {len(block)}): least width of the game {least}, "

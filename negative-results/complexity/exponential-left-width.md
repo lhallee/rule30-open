@@ -13,9 +13,10 @@ evidence: [computations/letter_words.py, computations/letter_words.c, tests/test
 arbitrary row, and $N_{\mathrm{L}}(t, a)$ for the number of distinct functions of the other cells that the $a$ leftmost
 cells leave (the width at level $a$ of every ordered decision diagram that reads the row from the left). Is there a
 level $a = \Omega(t)$ with $N_{\mathrm{L}}(t, a) \ge 2^{\Omega(t)}$ for every $t$, for instance
-$N_{\mathrm{L}}(t, a) = 2^a$ for every $a \le ct$? [LateSeedCut](../../Rule30Open/Complexity/LateSeedCut.md) and
-[LateSeedCutWide](../../Rule30Open/Complexity/LateSeedCutWide.md) prove $N_{\mathrm{L}}(t, a) = 2^a$ for $a \le 13$ from
-a threshold on in $t$, a constant width; [the left cut](left-cut.md) shows $N_{\mathrm{L}}(t, t - 2) < 2^{t-2}$ from
+$N_{\mathrm{L}}(t, a) = 2^a$ for every $a \le ct$? [LateSeedCut](../../Rule30Open/Complexity/LateSeedCut.md),
+[LateSeedCutWide](../../Rule30Open/Complexity/LateSeedCutWide.md) and
+[LateSeedCut14](../../Rule30Open/Complexity/LateSeedCut14.md) prove $N_{\mathrm{L}}(t, a) = 2^a$ for $a \le 14$ from a
+threshold on in $t$, a constant width; [the left cut](left-cut.md) shows $N_{\mathrm{L}}(t, t - 2) < 2^{t-2}$ from
 $t = 18$.
 
 **Outcome.** No bound that grows with $t$ is proved. The computations place the true range: $N_{\mathrm{L}}(t, a) = 2^a$
@@ -119,7 +120,9 @@ up to $a^*(t) \approx 0.8t$, so at least $2^{a^*(t)}$ at that level, and larger 
 $a = 16$, against $2^{12}$ at $a^*(14) = 12$); the exact count fails only where a stripe ending at the cut screens the
 completion, in every merge computed. A proof would need either a pseudorandomness property of the eventual left edge at depth
 $2.2a$ for every $a$ (the uniform form of [the late seeds](../../Rule30Open/Complexity/LateSeedCut.md)), or a mixing
-statement for the frozen-boundary automaton driven by the words of $W_T$, for settings without long stripes.
+statement for the frozen-boundary automaton driven by the words of $W_T$, for settings without long stripes. [The
+uniform late seeds](late-seed-uniform.md) follows the first of these further: an induction on $a$ leaves the single-cell
+completions, and an edge made white beyond any depth up to 12 breaks separation for some $a \le 11$.
 
 **Reproduce.**
 

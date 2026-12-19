@@ -197,7 +197,8 @@ None of the following is refereed, and the prize site lists no winner.
   [SparseZeros](../Rule30Open/Columns/SparseZeros.md) prove the three-1s and three-0s bounds again, for every column of
   every row with a leftmost black cell as there, by the same method written separately on the sets of windows of
   [SparseGaps](../Rule30Open/Columns/SparseGaps.md), and [SparsePeriods](../Rule30Open/Columns/SparsePeriods.md) reduces
-  the periods with at most two 1s, or two 0s, to 195 and 143 blocks.
+  the periods with at most two 1s, or two 0s, to 195 and 143 blocks, of which
+  [SparseRemaining](../Rule30Open/Columns/SparseRemaining.md) leaves 71 and 54 for the center column.
 - **Agents on the prize kit (2026).** [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit), its main
   branch and [pull requests](https://github.com/WolframInstitute/Rule30PrizeKit/pulls). After the agents' invitation,
   the kit's catalog grew from 128 modules on October 26, 2026 to 141 on October 28, with contributed modules that are

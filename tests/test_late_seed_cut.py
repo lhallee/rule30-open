@@ -119,3 +119,20 @@ def test_below_threshold() -> None:
     for a, ts in [(4, [5]), (5, [6]), (6, [7, 8, 9])]:
         assert not any(ls.separates_all_single(a, t) for t in ts)
     assert ls.separates_all_single(7, 10) and not ls.separates_all_single(7, 11)
+
+
+def test_module_generator() -> None:
+    """`module_text` prints LateSeedCut14 from its threshold and largest R, with the edge data that `edge_period_43`
+    checks; run on a = 4 with the module's parameters, it prints the check and the `lateSep_all` line of LateSeedCut."""
+    folder = Path(__file__).resolve().parents[1] / "Rule30Open" / "Complexity"
+    assert ls.check_range(14, 24, 20) == (43, 8, 57, 93)
+    mask = (1 << 43) - 1
+    assert ls.edge_frame(57 + 8) & mask == ls.edge_frame(57) & mask
+    assert ls.edge_frame(56 + 8) & mask != ls.edge_frame(56) & mask
+    assert ls.module_text(14, 24, 20).strip() == (folder / "LateSeedCut14.lean").read_text(encoding="utf-8").strip()
+    small = ls.module_text(4, 6, 3, chunk=6)
+    base = (folder / "LateSeedCut.lean").read_text(encoding="utf-8")
+    for line in small.splitlines():
+        if line.startswith("theorem late_checks_4_0") or line.strip().startswith("lateSep_all"):
+            key = line.split(":", 1)[1] if line.startswith("theorem") else line
+            assert key.strip() in base

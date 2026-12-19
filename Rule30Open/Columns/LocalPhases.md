@@ -20,7 +20,8 @@ left of the repeating one. It computes the images on tables of all $P$ phases of
 phase $\varphi$ after $D$ images are the $D$ images of the nodes of phase $\varphi - D$, taken one phase at a time.
 This module computes them that way, on tables of one block, $2^{K+2}$ bits (`reachAt`), and proves the exclusion from
 the check that refines them (`localCheck`). [BitBlocksLocal](BitBlocksLocal.md) uses it on three blocks that need 15
-or 16 cells and up to 92 images at a phase.
+or 16 cells and up to 92 images at a phase, and [SparseLocalA](SparseLocalA.md) to SparseLocalI on 34 blocks with two
+1s or two 0s in a period, of periods 22 to 27, at 6 to 10 cells.
 
 ## Statement
 

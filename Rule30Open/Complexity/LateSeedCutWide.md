@@ -47,9 +47,11 @@ at once and splits them with `refineMasks`; the module takes about 4 minutes of 
 ## What it means
 
 With [LateSeedCut](LateSeedCut.md) the width $2^a$ of left-to-right ordered decision diagrams at level $a$ holds for
-every $t \ge t_A(a)$ for every $2 \le a \le 13$. The probes needed grow slowly ($R_a \le 18$), and the least onsets of
-the left edge grow about linearly with the depth $2R_a + 3$ for $J \le 64$ (46 at $J = 37$, 91 at $J = 64$;
-`late_seed_cut.py --edge 64`), so each further $a$ costs a few more checks of twice the size.
+every $t \ge t_A(a)$ for every $2 \le a \le 13$, and [LateSeedCut14](LateSeedCut14.md) adds $a = 14$ from $t = 24$. The
+probes needed grow slowly ($R_a \le 18$ here, $R_a \le 1.55a$ for $a \le 22$ by [the thresholds of late
+seeds](../../findings/complexity/late-seed-thresholds.md)), and the least onsets of the left edge grow about linearly
+with the depth $2R_a + 3$ for $J \le 64$ (46 at $J = 37$, 91 at $J = 64$; `late_seed_cut.py --edge 64`), so each further
+$a$ costs a few more checks of twice the size.
 
 ## Reproduce
 

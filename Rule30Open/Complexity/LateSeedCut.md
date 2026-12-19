@@ -124,10 +124,13 @@ The bound is a constant for each $a$, so it does not by itself give width growin
 $2^{\Omega(t)}$ at level $\Omega(t)$ would follow from a uniform version: for every $a$ the late seeds with $R \le c\,a$
 separate the $2^a$ settings in each class of $t$ modulo the period, and the onset $s_0$ of the low $2ca + 3$ bits of the
 left edge grows at most linearly in $a$, a statement about the frozen-boundary automaton and the eventual blocks of the
-left edge only. The first part holds for $2 \le a \le 13$ with $c = 1.6$ (here and in
-[LateSeedCutWide](LateSeedCutWide.md)); the onsets are computed for $J \le 64$ (`--edge 64`) and are at most 2985 for $J
-\le 399$ (kit main's `Rule30LeftAntiPeriod`). Nothing here bears on the single black cell's own center column, which is
-one row.
+left edge only. The first part holds with $c = 1.6$ for $2 \le a \le 14$ in Lean (here, in
+[LateSeedCutWide](LateSeedCutWide.md) and in [LateSeedCut14](LateSeedCut14.md)) and for $a \le 26$ by computation ([the
+thresholds of late seeds](../../findings/complexity/late-seed-thresholds.md)), while [LateSeedCount](LateSeedCount.md)
+proves that no $c < 1/2$ works for every $a$; [the uniform late
+seeds](../../negative-results/complexity/late-seed-uniform.md) records where the arguments for every $a$ stop. The
+onsets are computed for $J \le 64$ (`--edge 64`) and are at most 2985 for $J \le 399$ (kit main's
+`Rule30LeftAntiPeriod`). Nothing here bears on the single black cell's own center column, which is one row.
 
 The pinned kit's `Rule30ColumnSeparation.left_bits` and `left_periodic` prove that the low 20 bits of the single cell's
 left edge repeat with period 4 from time 20 (`left_cycle` is `edgeFrame (20 + 4) % 2^20 = edgeFrame 20 % 2^20` in this

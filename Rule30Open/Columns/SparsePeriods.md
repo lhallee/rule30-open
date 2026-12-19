@@ -78,5 +78,7 @@ $0\,1^a\,0\,1^b$ for $a = 1, 2, 3$ with $b \ge 9$, which are the blocks $1^b\,0\
 `WallSegments.run_family_column` ([WallSegments](WallSegments.md)). All of these but the two kit modules for 1s hold for
 every column of every row with a leftmost 1. The game modules of this repository exclude more of the blocks, among them
 [GameBlocks](GameBlocks.md), [BitGame](BitGame.md) and [BitBlocksLocal](BitBlocksLocal.md), whose three blocks
-$1\,0^8\,1\,0^{10}$, $1\,0^4\,1\,0^{15}$ and $1\,0^8\,1\,0^{15}$ are in the list of 195 and not among the 77. This
-module does not combine any of these exclusions with the list, and it does not decide which of the blocks remain open.
+$1\,0^8\,1\,0^{10}$, $1\,0^4\,1\,0^{15}$ and $1\,0^8\,1\,0^{15}$ are in the list of 195 and not among the 77.
+[SparseRemaining](SparseRemaining.md) combines these exclusions and those of [SparseLocalA](SparseLocalA.md) to
+SparseLocalI with the lists, and leaves 71 of the 195 blocks for 1s and 54 of the 143 for 0s; [a
+finding](../../findings/columns/sparse-remaining.md) runs the game on those.

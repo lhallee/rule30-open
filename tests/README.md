@@ -25,9 +25,15 @@ holds the settings and the fixtures that several files share.
   `test_bit_blocks` builds the last block of each module. `test_local_phases` reads the images and rounds of every phase
   from BitBlocksLocal.lean, prints the checks from them with `lean_block`, checks with `reach_at` that at each phase of
   $1\,0^8\,1\,0^{15}$ the images show one value of the left column exactly when the module gives the phase no rounds,
-  and runs `phase_parameters` only on games of 6 cells. `test_center_rung.py` runs the generator of CenterRung18 on a
+  and runs `phase_parameters` only on games of 6 to 8 cells: its `test_sparse_local` reads the blocks and widths of
+  SparseLocalA to SparseLocalI, confirms each width with `game.bad_pairs`, and prints with `phase_parameters` the checks
+  of SparseLocalI, whose two blocks need 7 and 8 cells. `test_sparse_remaining.py` compares the C game of
+  `game_components.c` with `game.py` on six small blocks. `test_center_rung.py` runs the generator of CenterRung18 on a
   certificate of apex 2,048 against rows stepped one at a time, and prints the level-18 module from the literals in its
   own file instead of recomputing the cone. `test_rung_witnesses.py` checks `center_cells.c` on short columns.
+  `test_few_black_left.py` prints the certificate of one phase of FewBlack0001 and the block $001$ of
+  FewBlackLatchBlocks and checks that the text is in the modules, and compares the trees of the C program with Python's
+  only up to 3 black cells.
   `test_pair_density.py` fills the templates of QuadWhiteDensity and PairStability with the tables it computes and
   checks that each definition and statement it prints is text of the module's file, without comparing whole modules.
 - **Small games.** Games of at most 16 cells, one or two blocks per module, short runs. The claims at 20 and 22 cells
@@ -142,9 +148,9 @@ them (the command is in `computations/README.md`):
 
 ## Measured
 
-On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 984 tests in one
-file per module on December 19, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 982 passed.
-Serially, on an idle machine with four cores, at a load average under 0.5, a run took 49 s of wall time and 43.4 s of
+On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1004 tests in one
+file per module on December 19, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1002 passed.
+Serially, on an idle machine with four cores, at a load average under 0.5, a run took 45 s of wall time and 44.3 s of
 processor time. With 962 tests, on the same machine shared with other jobs at load averages of 4 to 6, runs took 51 to
 65 s of wall time, and one of 53.6 s took 52.8 s of processor time. The timings in the rest of this section, except in its last
 paragraph, were measured earlier,

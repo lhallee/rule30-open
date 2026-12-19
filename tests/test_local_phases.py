@@ -86,3 +86,23 @@ def test_bit_blocks_local() -> None:
         nodes = one_block(local_phases.reach_at(block, width, steps, phase), width)  # (n,)
         value = cells[(phase + 1) % len(block)] ^ (cells[phase] | first)  # (n,), the left column
         assert (len(set(value[nodes].tolist())) <= 1) == (rounds == 0), phase
+
+
+def test_sparse_local() -> None:
+    """SparseLocalA.lean to SparseLocalI.lean: each lists the blocks of its entry of `SPARSE` with their widths, and
+    `header` and `footer` print its text; the game excludes each of the 34 blocks at its width and not at one cell
+    fewer (`game.bad_pairs`); and the checks of SparseLocalI are those that `lean_block` prints with the images and
+    rounds of `phase_parameters`."""
+    from computations import local_phases
+    for module, blocks in local_phases.SPARSE.items():
+        text = (ROOT / "Rule30Open" / "Columns" / f"{module}.lean").read_text(encoding="utf-8")
+        listed = {bits: int(width) for n, bits, width in re.findall(r"\(\((\d+), 0b([01]+)\), (\d+)\)", text)
+                  if len(bits) == int(n)}
+        assert listed == blocks, module
+        assert text.startswith(local_phases.header(module, blocks))
+        assert text.rstrip().endswith(local_phases.footer(blocks, local_phases.list_name(module)))
+        for block, width in blocks.items():
+            assert game.bad_pairs(block, width) == 0 < game.bad_pairs(block, width - 1), block
+        if module == "SparseLocalI":
+            for block, width in blocks.items():
+                assert local_phases.lean_block(block, width, local_phases.phase_parameters(block, width)) in text

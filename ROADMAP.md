@@ -41,8 +41,8 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
 | 1 | Excluding eventual periods block by block | open | the finite game at up to 14 cells excludes 1,400 blocks of period at most 21, all in Lean, and at 15 or 16 cells more, among them $1\,0^8\,1\,0^{10}$ and $1\,0^4\,1\,0^{15}$, which are in Lean; it reaches no block of period 2, 3, 5, 6, 7 or 9 |
 | 1 | Single blocks through traps | open | 16 of the 56 blocks of period 9, 23 of the 99 of period 10, 53 of the 186 of period 11, 96 of the 335 of period 12, 176 of the 630 of period 13, 334 of the 1,161 of period 14 and 612 of the 2,182 of period 15 come down to entry into some trap of the block, with a trap that every window of 20 cells can reach, in Lean, from walls at the edges of backgrounds periodic in time and space, all of which are known to period 14 and six of period 15, from the closed sets that driven right halves settle into, every block of periods 10 to 14 that a sampled half settles into a trap for (at 13 and 14 with windows of 16 cells), and from every locked window of 16 cells at periods 10 to 15, carried by its chain; for one block each of period 10, 11 and 12 every right half white past its first eight cells, to a bound of 1,610 to 3,058, enters, in Lean, and for two blocks of period 9 every right half white on its first $10^5$ cells or so enters from most phases; one block each of period 5 and 7 has a trap that passes the tests but that small halves almost never enter, and the four traps of the one block of period 6, which share their first 22 cells, fail the test in the game of 22 cells, and none of its windows of up to 22 cells is locked; entry into 360 other traps alone, most of them carried along a background's columns, is false, 184 of them in Lean, among them 48 natural traps that pass the test of reach but that a wider trap of their block is apart from, and the only trap of period 5, and 90 blocks need entry into one of several traps |
 | 1 | Least period four through the right half's lock | lead | every right half of up to 20 cells enters the kit's family by computation, up to 14 cells in Lean; open for the rest |
-| 1 | Least period four through the left half | open | no left half of up to 80 cells meets the kit's `C3`; depth 88 in Lean |
-| 1 | Every period through the left half | open | one statement per block (`LeftLatch`); no left half of up to 37 to 100 cells meets it at the lock-free periods; beside a white left half every word of primitive length up to 26 with a black letter fails a black-phase check within 63 steps of its first black letter (computed) |
+| 1 | Least period four through the left half | open | no left half of up to 80 cells meets the kit's `C3`; depth 88 in Lean, and at most 16 black cells at any depths in Lean |
+| 1 | Every period through the left half | open | one statement per block (`LeftLatch`); no left half of up to 37 to 100 cells meets it at the lock-free periods, nor one with at most 16 black cells at any depths (6 in Lean); beside a white left half every word of primitive length up to 26 with a black letter fails a black-phase check within 63 steps of its first black letter (computed) |
 | 1 | Every period through western returns | open | under the kit's open `CoprimeReturns` its argument would exclude 8,440 of the 8,798 primitive necklaces of period 2 to 16 (computed), and, under the same hypothesis for 63-cell western words, all but five with a strip of 10 or 12 cells at depth 63, one of which, 101010100, the kit's ambiguity theorem implies no strip separates; white or striped western segments at arbitrarily late times would give the hypothesis (Lean); on the first $2^{22}$ times every cutoff up to 4,060,841 has witnesses for every modulus from 2 to 16, at widths 19, 24 and 32 |
 | 1 | Period two through the held column | open, hard | a map with the shape of a Collatz problem; every integer below $2^{63}$ fails; the condition is a full 2-shift (Lean), whose rational points are preperiodic when the tail is a stripe (the kit) and in every case tried; on the ether no window at the top of a defect bounds it, with or without the condition (Lean, in part); every right half of up to 20 cells enters the kit's gap trap, where the kit's open `Q01Gap` decides it, or the kit's ether family or a new lock of period seven, which exclude it outright (the lock in Lean); BWH alone implies the kit's `Q01`, and one left-only statement `Q01Right(W)` excludes period two with no entry hypothesis (Lean); the map's iterates are 2-adic similarities on residue classes but affine on none, so the affine tools of the 3x+1 problem do not apply (Lean, with the 2-adic step on paper); a slope bound on the white runs of the gap class, open and false without a law of the free bits, implies `Q01Gap`, and with the gap law of the kit's main branch `CQ01Empty` (Lean) |
 | 1 | Least period three | open | $001$ through entry into one of four traps, into one of the four with `trap001b` replaced by `n111`, a trap of 111 cells that holds it, or into some trap, each implying the next, since entry into the kit's alone, false already at a right half of 25 cells, or into one of any three of either list, is false (Lean), $011$ through the left half |
@@ -141,8 +141,12 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
     period at most 23, in Lean ([SparsePeriods](Rule30Open/Columns/SparsePeriods.md)). For two 0s the pinned kit's
     long-runs criterion and Theorem B give the bound 99, and its main branch, after the pinned commit, has 23
     (`Rule30FivePairRelay.periodSpan`). Uniform exclusions in Lean rule out 77 of the 195 and 64 of the 143 for the
-    center column, and the game modules rule out more, among them three of the other 118 for 1s
-    ([BitBlocksLocal](Rule30Open/Columns/BitBlocksLocal.md)); none of these is combined with the lists in Lean.
+    center column, and the game modules rule out more. [SparseRemaining](Rule30Open/Columns/SparseRemaining.md)
+    combines them in Lean with the lists and with the 34 blocks of [SparseLocalA](Rule30Open/Columns/SparseLocalA.md)
+    to SparseLocalI, decided phase by phase, and leaves 71 blocks for 1s and 54 for 0s. The game with cyclic classes
+    excludes four of the 71 by computation; at 19 cells the game, its classes and Jen's theorem leave the other 121
+    open, and neither the wall-set test nor the run tests of the kit's main branch reaches the 54 ([the remaining
+    sparse blocks](findings/columns/sparse-remaining.md)).
   - *Where it stops.* The share of blocks the game excludes falls from 2.7% at period 12 to 0.56% at period 20, and
     every exclusion rests on a run of five or more equal values; most blocks do not lock the right half
     ([locking](findings/columns/period-four-locking.md)); column words that fix the cell beside the column without a
@@ -245,7 +249,15 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   [LeftHalfDriven](Rule30Open/Columns/LeftHalfDriven.md) with the checker extended to a boundary that is not white).
   With its free reading constrained by the right channel at 24 cells (0.354 of the bit per period `C3` leaves free), no
   left half of up to 180 cells meets the constrained statement for $0001$, in any phase; margins still grow at the coin
-  rate ([the channel-constrained C3](negative-results/columns/channel-left-c3.md)).
+  rate ([the channel-constrained C3](negative-results/columns/channel-left-c3.md)). Counted by black cells instead,
+  every left half with at most 16 black cells, at any depths, breaks the pattern within 116, 119 and 120 steps for
+  $0001$, $0011$ and $0111$, read from any phase, so none keeps it from a step at which it has at most 16 black cells,
+  in Lean ([FewBlack0001](Rule30Open/Columns/FewBlack0001.md), [FewBlack0011](Rule30Open/Columns/FewBlack0011.md),
+  [FewBlack0111](Rule30Open/Columns/FewBlack0111.md)). In four phases the kit's ether keeps the pattern for ever, so
+  there the horizon for $M$ black cells is at least $7M + 4$ ([FewBlackEther](Rule30Open/Columns/FewBlackEther.md)); the
+  trees grow by a factor near 1.46 per black cell, and the eventual form that follows asks for few black cells at
+  arbitrarily late steps, which no sampled half has ([the few-black left
+  halves](findings/columns/few-black-left-halves.md)).
   *Assessment:* the latest failure outlasts the half's length by about a third of it, and the work of a check doubles
   with every four cells, so checks settle bounded cases only; a proof needs an argument that uses the finiteness of the
   half.
@@ -254,7 +266,11 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   row, meets the check at each 1 with a cell right of the column that latches
   ([LeftLatch](Rule30Open/Columns/LeftLatch.md)). It reaches the periods 3, 5, 6, 7 and 9 that no window lock of up to
   20 cells reaches, and for each of their 91 blocks no left half of at most 37 to 100 cells meets it ([every
-  block](findings/columns/left-half-every-block.md)). Down to depth 53,207, by
+  block](findings/columns/left-half-every-block.md)), nor any half with at most 16 black cells, at any depths, each
+  failing by step 126 ([the few-black left halves](findings/columns/few-black-left-halves.md)); Lean checks it for at
+  most 6 black cells, taking the cell right of the column white wherever the check leaves it free
+  ([FewBlackLatch](Rule30Open/Columns/FewBlackLatch.md),
+  [FewBlackLatchBlocks](Rule30Open/Columns/FewBlackLatchBlocks.md)). Down to depth 53,207, by
   [DrivenSkeleton](Rule30Open/Diagonals/DrivenSkeleton.md), the settled left region keeps of the center column only one
   time shift, fixed by a finite prefix, so an inequality between the onset $T$ and the period $P$, or a condition on
   $P$, cannot come from that region; constraints have to come from the transients next to the center, which
@@ -442,7 +458,12 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   of length 1 or 2 from step 46 on, a finite computation, and under $011$ every half of up to 16 cells reads no two
   whites 1, 2, 4 or 5 apart from step 104 on, so `C3s001` and `C3w` need only exclude free bits in those sets ([reading
   constraints](findings/columns/reading-constraints.md)); the same holds from every state for 15 blocks of period 3 to
-  7, and by census for 8 more.
+  7, and by census for 8 more. Counted by black cells, every left half with at most 16 black cells, at any depths,
+  breaks `C3w w011` within 82 steps and `C3s001` within 92, read from any phase, so none keeps either from a step at
+  which it has at most 16 black cells, and every start with at most 8 turns column $-1$ white at a step $3k$ below 94,
+  as `Q001` asks, in Lean ([FewBlackC3w011](Rule30Open/Columns/FewBlackC3w011.md),
+  [FewBlackC3s001](Rule30Open/Columns/FewBlackC3s001.md), [FewBlackQ001](Rule30Open/Columns/FewBlackQ001.md)); the trees
+  grow by a factor near 1.7 per black cell ([the few-black left halves](findings/columns/few-black-left-halves.md)).
 - **2-adic frames and exact reformulations.** *Closed as tried.* The 2-adic isometry, the seed's unique past and the
   strobed, group and stable-set forms all stop at a statement about the chaotic region
   ([reformulations](negative-results/dynamics/reformulations.md), [frames](CATALOG.md#frames-and-the-seeds-past)), and
@@ -930,9 +951,11 @@ In order of the assessment above.
      cells ([what failed](negative-results/columns/missed-traps.md)).
    - *The left half.* For the blocks no trap reaches, one statement per block
      ([LeftLatch](Rule30Open/Columns/LeftLatch.md)), which no small half meets
-     ([every block](findings/columns/left-half-every-block.md)); beside the white half every word of primitive length
-     up to 26 with a black letter fails a black-phase check within 63 steps, a finite computation per length that
-     wants a Lean proof ([white-start checks](findings/columns/white-start-checks.md)).
+     ([every block](findings/columns/left-half-every-block.md)), nor, at the periods 3, 5, 6, 7 and 9, any half with at
+     most 6 black cells in Lean ([FewBlackLatchBlocks](Rule30Open/Columns/FewBlackLatchBlocks.md)) or 16 by computation,
+     the trees growing by a factor near 1.7 per black cell; beside the white half every word of primitive length up to
+     26 with a black letter fails a black-phase check within 63 steps, a finite computation per length that wants a
+     Lean proof ([white-start checks](findings/columns/white-start-checks.md)).
    - *Western phases.* For the four necklaces whose phases no strip of up to 12 cells at depth 63 separates,
      10110100000, 1111010111100, 1101111011100100 and 1100111110110100, a wider strip or a proof that none separates
      them, as the kit's ambiguity theorem gives for 101010100; and a Lean form of the divisors of periods 9 to 16,
@@ -946,14 +969,15 @@ In order of the assessment above.
      blocks](findings/columns/class-blocks.md) ran for periods 13 to 18, would list the rest, and `localCheck` of
      [LocalPhases](Rule30Open/Columns/LocalPhases.md) checks a block that needs many images one phase at a time, on
      tables of one block.
-   - *Few 1s or 0s in a period.* Combine the 195 and 143 blocks of [SparsePeriods](Rule30Open/Columns/SparsePeriods.md)
-     with the uniform exclusions that already rule out 77 and 64 of them for the center column (the kit's
-     `Rule30WhiteEndNine`, `Rule30WhiteRunEight` and `Rule30FiniteBlackRuns`, and
-     [TailFamilies14](Rule30Open/Columns/TailFamilies14.md), [LongRuns](Rule30Open/Columns/LongRuns.md) and
-     [WallSegments](Rule30Open/Columns/WallSegments.md) here) and with the game modules, whose
-     `bitGame_not_eventuallyWord` applies to `pairBlock` directly, to list in Lean the blocks of each family that
-     remain. The gap check gives no bound below 28 for 1s at 12 cells and four or five levels, and none below 24 for 0s
-     at 7 to 11 cells and one or two levels, at any top class.
+   - *Few 1s or 0s in a period.* [SparseRemaining](Rule30Open/Columns/SparseRemaining.md) leaves 71 blocks for 1s and
+     54 for 0s. The game with cyclic classes excludes four of the 71 at 15 to 21 cells ([the remaining sparse
+     blocks](findings/columns/sparse-remaining.md)), and they need a Lean certificate: `localCheck` of
+     [LocalPhases](Rule30Open/Columns/LocalPhases.md) passes 3.5 GB at single phases of two of them, and the
+     certificate of [ClassGame](Rule30Open/Columns/ClassGame.md), with labels modulo the cyclic period, is untried on
+     them. The other 121 stay open at 19 cells, and the five tried at 20 cells stay open there, so they need an
+     argument beyond the game, the wall sets and the run tests of the kit's main branch. The gap check gives no bound
+     below 28 for 1s at 12 cells and four or five levels, and none below 24 for 0s at 7 to 11 cells and one or two
+     levels, at any top class.
 
    *Assessment:* every family of exclusions rests on long runs, and a typical block of large period has only short
    ones, so exclusions stay thin. The trap reductions reach a quarter to three tenths of each period, but each rests on
@@ -1015,11 +1039,20 @@ In order of the assessment above.
      22; [the left cut](negative-results/complexity/left-cut.md)). A lower bound for every $t$ that allows for stripe
      prefixes, such as $N_{\mathrm{L}}(t, t-2) \ge 2^{t-3}$, which every count to $t = 20$ satisfies, is open. With the
      number $a$ of cells fixed instead, the $2^a$ settings of the $a$ leftmost cells are pairwise distinguishable at
-     every $t \ge a + 2$ for $a \le 10$, and from $t = 19$, 21 and 24 for $a = 11$, 12 and 13, by white and single
-     black cell completions, in Lean: the first left-cut bounds for every $t$
-     ([LateSeedCut](Rule30Open/Complexity/LateSeedCut.md), [LateSeedCutWide](Rule30Open/Complexity/LateSeedCutWide.md)).
-     Width growing with $t$ needs a uniform version, for instance late seeds with $R \le c\,a$ separating the $2^a$
-     settings for every $a$, a statement about the frozen-boundary automaton and the eventual blocks of the left edge.
+     every $t \ge a + 2$ for $a \le 10$, from $t = 19$, 21 and 24 for $a = 11$, 12 and 13, and from $t = 24$ for
+     $a = 14$, by white and single black cell completions, in Lean: the first left-cut bounds for every $t$
+     ([LateSeedCut](Rule30Open/Complexity/LateSeedCut.md), [LateSeedCutWide](Rule30Open/Complexity/LateSeedCutWide.md),
+     [LateSeedCut14](Rule30Open/Complexity/LateSeedCut14.md)). Width growing with $t$ needs a uniform version, for
+     instance late seeds with $R \le c\,a$ separating the $2^a$ settings for every $a$, a statement about the
+     frozen-boundary automaton and the eventual blocks of the left edge. Computed exactly, the late seeds separate from
+     $t_A(a) \le 2a$ on with seeds up to $R_a \le 1.55a$ for $a \le 22$, so $c = 1.6$ holds to $a = 22$, and the level
+     they need at every large $t$ is $1.28a$ to $1.35a$ for $19 \le a \le 26$ ([the thresholds of late
+     seeds](findings/complexity/late-seed-thresholds.md)). For every $a$, separation needs seeds up to at least
+     $(a - 3)/2$ and, for $a \ge 3$, $t \ge a - 1$, in Lean ([LateSeedCount](Rule30Open/Complexity/LateSeedCount.md)),
+     and each seed permutes the cells next to the cut by a map that does not depend on $a$ ([the action of a late
+     seed](findings/complexity/late-seed-probes.md)). An induction on $a$ leaves the single-cell completions, and with
+     the single cell's left edge made white beyond any depth up to 12, separation fails for some $a \le 11$ with every
+     seed cap up to 60 ([the uniform late seeds](negative-results/complexity/late-seed-uniform.md)).
      Computed exactly to $t = 24$, the $2^a$ settings are pairwise distinguishable for $a \le t - 1$, $t - 2$, $t - 3$
      and $t - 4$ from $t = 9$, 13, 18 and 22 on, about $7t/9$, at most one level below what unrestricted letter words
      allow; late completions of any shape give the single cell's eventual left edge at a shifted phase, so they add
@@ -1053,7 +1086,14 @@ In order of the assessment above.
      and [RightEdgeBlack](Rule30Open/Frames/RightEdgeBlack.md) are machine-checked, but their prose has had
      at most one review pass, and [edge pseudo-measures](negative-results/diagonals/edge-pseudo-measures.md) rests on
      floating-point LP values. The proofs on paper of [two-column white
-     density](findings/foundations/two-column-white-density.md) have had one review pass.
+     density](findings/foundations/two-column-white-density.md) have had one review pass. The numbers of [the few-black
+     left halves](findings/columns/few-black-left-halves.md), [the remaining sparse
+     blocks](findings/columns/sparse-remaining.md) and the late-seed entries ([LateSeedCount](Rule30Open/Complexity/LateSeedCount.md),
+     [LateSeedCut14](Rule30Open/Complexity/LateSeedCut14.md), [the action of a late
+     seed](findings/complexity/late-seed-probes.md), [the thresholds of late
+     seeds](findings/complexity/late-seed-thresholds.md), [the uniform late
+     seeds](negative-results/complexity/late-seed-uniform.md)) were re-derived by an independent program, but their
+     prose, and that of the FewBlack and SparseLocal modules, has had no review pass.
    - *Open questions on density, the right edge and source energy.* The sharp lower white densities of two and four
      adjacent columns, in $[5/18, 3/10]$ and $[11/28, 2/5]$ ([PairWhiteDensity](Rule30Open/Foundations/PairWhiteDensity.md),
      [PairThreeTenths](Rule30Open/Foundations/PairThreeTenths.md),

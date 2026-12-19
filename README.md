@@ -5,8 +5,8 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 243 Lean modules with 1196
-headline theorems, 86 findings and 100 negative results.
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 265 Lean modules with 1284
+headline theorems, 90 findings and 101 negative results.
 
 ## The problems
 
@@ -40,7 +40,9 @@ Proved in Lean:
   three 1s, and one of 24 or more at least three 0s, so a column with at most two 1s in a period repeats one of 195
   blocks and one with at most two 0s one of 143 ([SparsePeriods](Rule30Open/Columns/SparsePeriods.md)). The two bounds
   and their method are from [skryl/rule30](https://github.com/skryl/rule30), which states them in Lean for every column
-  of every row with a leftmost black cell.
+  of every row with a leftmost black cell. For the center column, exclusions in Lean leave 71 of the blocks for 1s and
+  54 for 0s ([SparseRemaining](Rule30Open/Columns/SparseRemaining.md)), and the game with cyclic classes excludes four
+  of the 71 by computation ([the remaining sparse blocks](findings/columns/sparse-remaining.md)).
 - **Blocks one at a time.** A finite game at up to 14 cells excludes 1,400 blocks of period at most 21, hundreds of
   them beyond the kit ([game blocks](findings/columns/game-blocks.md)), and more at 15 or 16 cells, among them
   $1\,0^8\,1\,0^{10}$ of period 20, $1\,0^4\,1\,0^{15}$ of period 21 and $1\,0^8\,1\,0^{15}$ of period 25
@@ -67,13 +69,16 @@ Proved in Lean:
   [PhaseZero001](Rule30Open/Columns/PhaseZero001.md) checks it in Lean, so the kit's `skeleton_001` holds from a known
   time. $001$ still needs entry into a trap ([Traps001](Rule30Open/Columns/Traps001.md)) or, on the left, the kit's open
   `C3s001` or the weaker `C3r001` ([ConstrainedLeft001](Rule30Open/Columns/ConstrainedLeft001.md)).
-- **Period four.** No finite row whose right half has at most 14 cells has a center repeating a word of period four,
-  and no left half within depth 88 keeps the kit's left-half pattern for one. For $0001$ the kit's open lock is needed
-  only for one free cell per block of column 1, on the skeleton that absorbs every right half reaching it
+- **Period four.** No finite row whose right half has at most 14 cells has a center repeating a word of period four, and
+  no left half within depth 88, or with at most 16 black cells at any depths, keeps the kit's left-half pattern for one
+  ([FewBlack0001](Rule30Open/Columns/FewBlack0001.md) and its siblings). For $0001$ the kit's open lock is needed only
+  for one free cell per block of column 1, on the skeleton that absorbs every right half reaching it
   ([SkeletonLock](Rule30Open/Columns/SkeletonLock.md)).
 - **Every period** comes down to one statement about the left half for each block
-  ([LeftLatch](Rule30Open/Columns/LeftLatch.md)). Many blocks of period 9 to 15 come down to entry into a trap, while
-  entry into 360 other traps alone is false, and so is the kit's own statement of entry into its trap for $001$.
+  ([LeftLatch](Rule30Open/Columns/LeftLatch.md)), which no half with at most 6 black cells meets for the 91 blocks of
+  the periods 3, 5, 6, 7 and 9 ([FewBlackLatchBlocks](Rule30Open/Columns/FewBlackLatchBlocks.md)). Many blocks of period
+  9 to 15 come down to entry into a trap, while entry into 360 other traps alone is false, and so is the kit's own
+  statement of entry into its trap for $001$.
 - **Western returns.** The $n$ cells left of a column return after one step exactly when they and the cell beyond each
   end are white or striped, and the segment of $n + 2l$ cells of a return after $l$ steps is fixed by its $2l$ cells
   nearest the column, every choice of which occurs: local forms of the kit's theorems on rows that return as a whole
@@ -185,10 +190,14 @@ Proved in Lean:
   bound of WideWindow gives $k \le 17$ ([PairReading](Rule30Open/Complexity/PairReading.md)), and a kernel run of the
   past light cone of $c(393{,}216)$ on the step laws of [PackedCone](Rule30Open/Complexity/PackedCone.md) gives
   $k = 18$ ([CenterRung18](Rule30Open/Complexity/CenterRung18.md)).
-- **Reading the row from the left, for every $t$.** For $a \le 13$ an ordered decision diagram that reads the row from
+- **Reading the row from the left, for every $t$.** For $a \le 14$ an ordered decision diagram that reads the row from
   the left needs $2^a$ nodes at level $a$ at every $t$ from a threshold on, since white and single black cell
   completions tell the $2^a$ settings of the $a$ leftmost cells apart
-  ([LateSeedCut](Rule30Open/Complexity/LateSeedCut.md), [LateSeedCutWide](Rule30Open/Complexity/LateSeedCutWide.md)).
+  ([LateSeedCut](Rule30Open/Complexity/LateSeedCut.md), [LateSeedCutWide](Rule30Open/Complexity/LateSeedCutWide.md),
+  [LateSeedCut14](Rule30Open/Complexity/LateSeedCut14.md)). By computation they do so for $a \le 22$ from $t = 2a$ on,
+  with seeds up to $1.55a$ ([the thresholds of late seeds](findings/complexity/late-seed-thresholds.md)), and for every
+  $a$ they need seeds up to at least $(a - 3)/2$ ([LateSeedCount](Rule30Open/Complexity/LateSeedCount.md)); an argument
+  for every $a$ is open ([the uniform late seeds](negative-results/complexity/late-seed-uniform.md)).
 
 Computed: no automaton under 131,070 states computes the column; linear complexity $n/2$; no learned shortcut; the
 first rung holds for $k \le 23$, and every one-tape machine reads every digit and one more cell on every $n < 2^{19}$
