@@ -42,6 +42,7 @@
 
 - id: structure
   title: Hidden structure
+  lean: Structure
   summary: Exact searches for invariants, coarse-grainings, automata and algebraic relations in the center column.
 
 - id: random-rows

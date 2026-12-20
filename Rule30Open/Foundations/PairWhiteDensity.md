@@ -84,9 +84,9 @@ free in the graph but constrained in an orbit, so the mean only bounds the densi
 Bellman-Ford potential.) For three columns the bound is already sharp with $k = 0$. For two columns it stops at $5/18$
 to $k = 8$, and its minimizing cycles at $k = 4$ (9 steps, 5 white cells in 18) read the core pair of
 [PairStability](PairStability.md), whose periodic extensions of period 9 to the right have at most 35 columns. The bound
-stays at $5/18$ for every $4 \le k \le 85$
+stays at $5/18$ for every $4 \le k \le 157$
 ([the finding on the sharp constant](../../findings/foundations/two-column-white-density.md), computed), so no strip
-graph on at most 87 cells raises it; this suggests (heuristic) that raising it needs a model that constrains the right
+graph on at most 159 cells raises it; this suggests (heuristic) that raising it needs a model that constrains the right
 input.
 
 ## Reproduce

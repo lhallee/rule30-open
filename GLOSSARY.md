@@ -156,8 +156,9 @@ bitwise OR is $n$ (`GammaDomain.orConv`). The binomial transform turns it into t
 
 **Periodic extension.** Of the core pair, of period $P$: a strip of columns of period $P$ whose first two read the core
 pair, whose inner columns obey Rule 30 with their two neighbors, and whose last column has a right neighbor at every
-time. The longest have 35, 39, 40 and 87 columns for $P = 9$, 18, 27 and 36
-([two-column white density](findings/foundations/two-column-white-density.md)).
+time. The longest have 35, 39, 40, 87, 49, 88, 159, 119, 89, 79, 141, 137 and 87 columns for $P = 9$, 18, 27, ...,
+117 ([two-column white density](findings/foundations/two-column-white-density.md)), and the core pair has none of
+every period at once ([PairNoPeriodicExtension](Rule30Open/Foundations/PairNoPeriodicExtension.md)).
 
 **Phase divisor.** For a primitive block of period $P$, a strip of $K$ cells right of the column and a depth $n$: the
 gcd of $P$ and of $q - p$ over the pairs of phases $p < q$ that share a western word of $n$ cells under the kit's

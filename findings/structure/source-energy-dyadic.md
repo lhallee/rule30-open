@@ -3,7 +3,7 @@ title: The kit's source-energy hypothesis gives density 1/2 on every progression
 category: structure
 problems: [1, 2]
 status: paper
-formalization: wanted
+formalization: partial
 evidence: [computations/source_energy.py, tests/test_source_energy.py]
 ---
 
@@ -34,6 +34,10 @@ strong at every frequency $a / (2^k p)$ with $p = 1$ or $p$ an odd prime. So the
    hypothesis is a joint sufficient condition for Problems 1 and 2, and a proof of it must exclude every eventual period.
 5. **Strictly stronger than density 1/2.** As a property of 0/1 sequences the hypothesis is strictly stronger than density
    1/2: $c(t) = t \bmod 2$ has density 1/2 and $E_{\mathrm{src}}(n) \ge \frac34 \, 2^n (n-2)^2$.
+
+   [SourceEnergyDyadic](../../Rule30Open/Structure/SourceEnergyDyadic.md) proves item 3 for the moduli $2^k$ and
+   $3 \cdot 2^k$ (the integer bound, and density 1/2 on every class, for every sequence), item 4 and item 5 in Lean,
+   with the definitions of the kit's main branch restated over the pinned kit.
 6. **Not every progression.** The moduli of item 3 cannot include 9 on the hypothesis alone: for $0 < \delta \le 1$,
    independent cells black at $t$ with probability $(1 - \delta\cos(2\pi t/9))/2$ satisfy `SourceEnergySmallO` almost
    surely and have black fraction $(1 - \delta)/2$ on $t \equiv 0 \pmod 9$ (and $1/2$ overall and on every class mod 3).
@@ -115,7 +119,8 @@ the sequence $k \mapsto c(r + 2^a k)$ has period $q$ from some point on, so amon
 number $wK/q + O(q + T)$, with $w$ the black cells in one period. As $q$ is odd, $w/q \ne 1/2$, against item 3 at
 modulus $2^a$; for $a = 0$ this is the density 1/2 of Problem 2. $\square$ The kit's main branch has the same last step as
 `Rule30P2Bridge.problem1_of_dyadic_subseq_densityHalf` (density 1/2 on one class mod $2^a$ for every $a \ge 1$ gives
-Problem 1); the step from `SourceEnergySmallO` to those classes is items 1 and 3.
+Problem 1); the step from `SourceEnergySmallO` to those classes is items 1 and 3. In Lean the class is that of $0$ mod
+$2^a$ (`not_eventuallyPeriodic_of_dyadic` in SourceEnergyDyadic).
 
 **Item 5.** For $z(t) = (-1)^t$ and $u < N - 2^{n-2}$ every shift is in range, $z(u + 1) = -z(u)$ and $z(u + 2^j) = z(u)$
 for $j \ge 1$, so $Z(u) = (n - 2) z(u)$ and $E_{\mathrm{src}}(n) \ge \frac34 N (n-2)^2$. More generally, by items 1 and 2, if

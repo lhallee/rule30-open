@@ -10,6 +10,8 @@ public import Rule30Open.Foundations.StripWhiteSharp
 public import Rule30Open.Foundations.PairThreeTenths
 public import Rule30Open.Foundations.QuadWhiteDensity
 public import Rule30Open.Foundations.PairStability
+public import Rule30Open.Foundations.PairLongExtensions
+public import Rule30Open.Foundations.PairNoPeriodicExtension
 public import Rule30Open.Seeds.SeedExtensions
 public import Rule30Open.Columns.AdjacentColumns
 public import Rule30Open.Columns.LongRuns
@@ -239,6 +241,7 @@ public import Rule30Open.Analogs.Rule210
 public import Rule30Open.Analogs.Rule150Descent
 public import Rule30Open.Analogs.SymmetricAxes
 public import Rule30Open.Analogs.LightLike180
+public import Rule30Open.Structure.SourceEnergyDyadic
 public import Rule30Open.RandomRows.LeftWindow
 public import Rule30Open.RandomRows.LightLikeEntropy
 public import Rule30Open.RandomRows.LightLine

@@ -3,14 +3,14 @@
 Every result in this repository, by category. `python scripts/catalog.py write` generates this page from the
 front matter of the entries; edit the entries, not this page.
 
-267 Lean modules with 1297 headline theorems, 90 findings (proved on paper,
+270 Lean modules with 1317 headline theorems, 90 findings (proved on paper,
 computed or conjectured) and 101 negative results. Prize problem 1 asks whether the center column
 is eventually periodic, 2 whether its density of black cells tends to 1/2, and 3 whether computing its cell `n`
 takes effort of order `n`.
 
 | Category | Lean modules | Findings | Negative results |
 |---|---:|---:|---:|
-| [Foundations](#foundations) | 10 | 2 | 0 |
+| [Foundations](#foundations) | 12 | 2 | 0 |
 | [Seeds](#seeds) | 1 | 1 | 0 |
 | [Columns](#columns) | 171 | 34 | 22 |
 | [Period two](#period-two) | 22 | 17 | 16 |
@@ -18,7 +18,7 @@ takes effort of order `n`.
 | [Frames and the seed's past](#frames-and-the-seeds-past) | 19 | 6 | 3 |
 | [Sibling rules](#sibling-rules) | 4 | 1 | 1 |
 | [Dynamics of the two halves](#dynamics-of-the-two-halves) | 0 | 1 | 5 |
-| [Hidden structure](#hidden-structure) | 0 | 4 | 8 |
+| [Hidden structure](#hidden-structure) | 1 | 4 | 8 |
 | [Random rows](#random-rows) | 3 | 2 | 2 |
 | [Statistics](#statistics) | 0 | 0 | 4 |
 | [Learned models](#learned-models) | 0 | 0 | 2 |
@@ -57,7 +57,6 @@ approach stopped.
 - [No row with its leftmost 1 within 120 cells has an alternating center](findings/period-two/alternating-within-120.md): problem 1
 - [Rows of radius up to 26 keep an alternating center from time 0 for at most 36 steps, with no law like the constant center's radius plus 2](findings/period-two/condrey-carryover.md): problem 1
 - [A measure invariant under the shift and Rule 30 that is ergodic for the light-like map is uniform or has zero entropy, the entropy of a cell given the cells to its right can only grow rightward, and Problem 1 holds if one limit point of the single cell's averages keeps that entropy positive](findings/random-rows/lightlike-rigidity.md): problems 2, 1
-- [The kit's source-energy hypothesis gives density 1/2 on every progression mod 2^k p, hence Problem 1 too](findings/structure/source-energy-dyadic.md): problems 1, 2
 
 **Findings proved in Lean in part**
 
@@ -96,7 +95,7 @@ approach stopped.
 - [To depth 200,000 the single cell's onset front, the edge of the pattern against its translate by the period, gains 0.752 depth per step and moves with the frequencies of the damage edge of random rows and of backgrounds of period 32, within 2.1 combined standard errors; in a game where the settled cells are fair coins, no transient that keeps four or more cells right of the edge holds the gain at 2/3](findings/diagonals/onset-edge.md): problem 2
 - [To depth 250,000 the settled skeletons of the rows white left of a black cell form a tree of 8 branches that leave the single cell's at 53,207; no branch doubles its period before the single cell's, but their antiphase alternations reach 11 against its 9 and their walks advance 1.99 to 2.02 per depth](findings/diagonals/skeleton-tree.md): problem 2
 - [Information reaches the center from the left at speed 1, from the right at about 0.4](findings/dynamics/one-way-valve.md): problems 1, 2
-- [The least white density of two adjacent Rule 30 columns over all orbits is 5/18 exactly when some orbit reads the core pair (011111111, 110101010) in two adjacent columns at all times, and at least 5/18 + 1/(72 L*) otherwise; such an orbit has no time-periodic right side, and the strip graphs stay at 5/18 to 87 cells](findings/foundations/two-column-white-density.md): problem 2
+- [The least white density of two adjacent Rule 30 columns over all orbits is 5/18 exactly when some orbit reads the core pair (011111111, 110101010) in two adjacent columns at all times, and at least 5/18 + 1/(72 L*) otherwise; such an orbit has no time-periodic right side, and the strip graphs stay at 5/18 to 159 cells](findings/foundations/two-column-white-density.md): problem 2
 - [On every box [-A, B] of up to 21 cells two rows have the same center column exactly when the kit's stripe relation at time 0 or 1 joins them, so the box reaches the Lean bound of 2^(A+B) + 3 · 2^(A-1) center columns (A, B ≥ 1) and rows with equal center columns have equal left parts](findings/frames/center-classes.md): problem 1
 - [The right-edge map has no periodic 2-adic points of period dividing 128 other than 0 and the shifts of the rain pair ±1/3, so a row with a white right half that comes back after L steps moved L cells right, 256 not dividing L, is white or a rain row; an odd seed agreeing with ±1/3 to exactly m bits leaves every cycle of length dividing 2^k by level m + T_k + 2, sharp for every m ≥ 2, with T_k = 0, 1, 3, 4, 14, 103, 2032 for k = 1, ..., 7](findings/frames/edge-periodic-points.md): problem 3
 - [Every periodic point of the right-edge map besides 0 and rain leaves rain through one state up to a time rotation, so the conjecture that rain is all is, for each even period, the finiteness of one tree; the two children of a node have children with the parity of the node's last word, the tree for period L contains the tree for L/2 with two children hung on each leaf, and it is finite to period 128 with depths 0, 1, 3, 4, 14, 103, 2032](findings/frames/light-return-words.md): problem 3
@@ -116,6 +115,7 @@ approach stopped.
 - [Rule 30's light-like map is invertible and not exact, has entropy at most 0.68 bits, and its correlations fall below 10^-4 by lag 48 in every test, while Rule 180's has the same shape and is not ergodic](findings/random-rows/lightlike-mixing.md): problem 2
 - [No other right extension up to 40 cells keeps the center column](findings/seeds/no-other-extensions.md): problems 1, 2, 3
 - [On a ring of W cells Rule 30 reaches all but (p_W + 1)/2 - [3 | W] rows, p_W the power sums of the roots of x³ - x² - 2, so one step loses about 0.85^W bits](findings/structure/ring-images.md): problem 3
+- [The kit's source-energy hypothesis gives density 1/2 on every progression mod 2^k p, hence Problem 1 too](findings/structure/source-energy-dyadic.md): problems 1, 2
 
 ## Foundations
 
@@ -127,6 +127,8 @@ The definitions every module uses, the bridge to the prize's official statements
 |---|---|---|---|---|
 | [Rule 30 from any row, and its one-step facts](Rule30Open/Foundations/Evolve.md) | [`Foundations.Evolve`](Rule30Open/Foundations/Evolve.lean) | `left_cell`, `left_edge`, `left_of_one`, `left_of_alternating` | 1, 2, 3 | extends a kit result |
 | [The bridge to the official definitions](Rule30Open/Foundations/Official.md) | [`Foundations.Official`](Rule30Open/Foundations/Official.lean) | `evolve_single_eq_cell`, `evolve_single_center` | 1, 2, 3 | connects to the kit |
+| [Time-periodic strips of 88 to 160 columns, of periods 36, 54, 63 and 72, start with the core pair x = 011111111, y = 110101010 and obey Rule 30 in all their inner columns, so the strip graphs of two columns keep a cycle of white mean 5/18 up to 159 cells](Rule30Open/Foundations/PairLongExtensions.md) | [`Foundations.PairLongExtensions`](Rule30Open/Foundations/PairLongExtensions.lean) | `PairLongExtensions.ext63_rule`, `PairLongExtensions.ext63_left`, `PairLongExtensions.ext72_rule`, `PairLongExtensions.ext72_left`, `PairLongExtensions.ext54_rule`, `PairLongExtensions.ext54_left`, `PairLongExtensions.ext36_rule`, `PairLongExtensions.ext36_left` | 2 | not in the kit |
+| [No Rule 30 orbit whose columns a, a + 1 read the core pair x = 011111111, y = 110101010 from some time on has its columns a, a + 1, a + 2, ... periodic in time with one common period from some time on](Rule30Open/Foundations/PairNoPeriodicExtension.md) | [`Foundations.PairNoPeriodicExtension`](Rule30Open/Foundations/PairNoPeriodicExtension.lean) | `PairNoPeriodicExtension.no_eventually_periodic_right_extension`, `PairNoPeriodicExtension.no_periodic_right_extension`, `PairNoPeriodicExtension.never_returns`, `PairNoPeriodicExtension.cycle` | 2 | not in the kit |
 | [In every Rule 30 orbit two adjacent columns with W white cells in their first n rows step off the cycles that read the pair x = 011111111, y = 110101010 of period 9 at most 36W - 20n + 43 times](Rule30Open/Foundations/PairStability.md) | [`Foundations.PairStability`](Rule30Open/Foundations/PairStability.lean) | `PairStability.pair_stability`, `PairStability.core_run`, `PairStability.core_edge_layer`, `PairStability.core_state_pair` | 2 | not in the kit |
 | [Some Rule 30 orbit has two adjacent columns exactly 3/10 white, so the least white density of two adjacent columns over all orbits is at most 3/10](Rule30Open/Foundations/PairThreeTenths.md) | [`Foundations.PairThreeTenths`](Rule30Open/Foundations/PairThreeTenths.lean) | `PairThreeTenths.q15_step`, `PairThreeTenths.pair_three_tenths`, `PairThreeTenths.pair_density_le_three_tenths` | 2 | not in the kit |
 | [In every Rule 30 orbit three adjacent columns are at least 1/3 white, sharp at the fixed point (10)^infinity, and two adjacent columns at least 5/18 white; the sharp two-column constant lies in [5/18, 3/10]](Rule30Open/Foundations/PairWhiteDensity.md) | [`Foundations.PairWhiteDensity`](Rule30Open/Foundations/PairWhiteDensity.lean) | `PairWhiteDensity.triple_white`, `PairWhiteDensity.alt_triple`, `PairWhiteDensity.pair_white`, `PairWhiteDensity.pair_step` | 2 | not in the kit |
@@ -141,7 +143,7 @@ The definitions every module uses, the bridge to the prize's official statements
 | Result | Status | Problems | Formalization |
 |---|---|---|---|
 | [Conjecture: the least white density over all Rule 30 orbits is 5/18 for two adjacent columns and 11/28 for four, the values the strip graphs give at every computed width](findings/foundations/strip-density-conjecture.md) | conjecture | 2 | wanted |
-| [The least white density of two adjacent Rule 30 columns over all orbits is 5/18 exactly when some orbit reads the core pair (011111111, 110101010) in two adjacent columns at all times, and at least 5/18 + 1/(72 L*) otherwise; such an orbit has no time-periodic right side, and the strip graphs stay at 5/18 to 87 cells](findings/foundations/two-column-white-density.md) | proved on paper | 2 | partial |
+| [The least white density of two adjacent Rule 30 columns over all orbits is 5/18 exactly when some orbit reads the core pair (011111111, 110101010) in two adjacent columns at all times, and at least 5/18 + 1/(72 L*) otherwise; such an orbit has no time-periodic right side, and the strip graphs stay at 5/18 to 159 cells](findings/foundations/two-column-white-density.md) | proved on paper | 2 | partial |
 
 ## Seeds
 
@@ -634,6 +636,12 @@ How information crosses the center column, and reformulations of Problem 1 that 
 
 Exact searches for invariants, coarse-grainings, automata and algebraic relations in the center column.
 
+**Proved in Lean**
+
+| Result | Module | Headline theorems | Problems | Kit |
+|---|---|---|---|---|
+| [The source-energy estimate of the kit's main branch gives density 1/2 on every class mod 2^a and mod 3 · 2^a of a sequence, hence Problem 1 as well as Problem 2 on the center column, and is strictly stronger than density 1/2](Rule30Open/Structure/SourceEnergyDyadic.md) | [`Structure.SourceEnergyDyadic`](Rule30Open/Structure/SourceEnergyDyadic.lean) | `SourceEnergyDyadic.problems_of_sourceEnergySmallO`, `SourceEnergyDyadic.problem1_of_sourceEnergySmallO`, `SourceEnergyDyadic.weighted_transfer_of`, `SourceEnergyDyadic.dyadic_densityHalf_of`, `SourceEnergyDyadic.three_dyadic_densityHalf_of`, `SourceEnergyDyadic.not_eventuallyPeriodic_of_dyadic`, `SourceEnergyDyadic.sourceEnergy_strictly_stronger`, `SourceEnergyDyadic.parity_energy` | 1, 2 | not in the kit |
+
 **Findings**
 
 | Result | Status | Problems | Formalization |
@@ -641,7 +649,7 @@ Exact searches for invariants, coarse-grainings, automata and algebraic relation
 | [The center cell has degree exactly 2t - 1 over GF(2)](findings/structure/center-degree.md) | proved on paper | 3 | proved in the kit |
 | [The center column as a sum over adjacent black pairs](findings/structure/duhamel.md) | proved on paper | 1, 2, 3 | proved in the kit |
 | [On a ring of W cells Rule 30 reaches all but (p_W + 1)/2 - [3 | W] rows, p_W the power sums of the roots of x³ - x² - 2, so one step loses about 0.85^W bits](findings/structure/ring-images.md) | proved on paper | 3 | partial |
-| [The kit's source-energy hypothesis gives density 1/2 on every progression mod 2^k p, hence Problem 1 too](findings/structure/source-energy-dyadic.md) | proved on paper | 1, 2 | wanted |
+| [The kit's source-energy hypothesis gives density 1/2 on every progression mod 2^k p, hence Problem 1 too](findings/structure/source-energy-dyadic.md) | proved on paper | 1, 2 | partial |
 
 **Negative results**
 

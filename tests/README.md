@@ -36,6 +36,9 @@ holds the settings and the fixtures that several files share.
   only up to 3 black cells.
   `test_pair_density.py` fills the templates of QuadWhiteDensity and PairStability with the tables it computes and
   checks that each definition and statement it prints is text of the module's file, without comparing whole modules.
+  `test_pair_extensions.py` compares the lengths of the level-by-level search with the breadth-first search of
+  `pair_density_extension.c` at the periods 9, 18 and 27 only, and checks the four strips of PairLongExtensions with
+  the Rule 30 step and the file against the text printed from its own masks.
 - **Small games.** Games of at most 16 cells, one or two blocks per module, short runs. The claims at 20 and 22 cells
   have a small analog that runs the same function (the natural trap of 0001111110011 at 17 cells for the walls and the
   unreached nodes) and are left to the entries' reproduce commands.
@@ -151,9 +154,9 @@ them (the command is in `computations/README.md`):
 
 ## Measured
 
-On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1009 tests in one
-file per module on December 20, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1007 passed.
-Serially, on a machine with four cores running one other job, a run took 47 s of wall time and 46.7 s of processor
+On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1012 tests in one
+file per module on December 20, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1010 passed.
+Serially, on a machine with four cores and no other job, a run took 52 s of wall time and 52.3 s of processor
 time; with 1004 tests, on the idle machine at a load average under 0.5, a run took 45 s of wall time and 44.3 s of
 processor time. With 962 tests, on the same machine shared with other jobs at load averages of 4 to 6, runs took 51 to
 65 s of wall time, and one of 53.6 s took 52.8 s of processor time. The timings in the rest of this section, except in its last

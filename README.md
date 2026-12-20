@@ -5,7 +5,7 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 267 Lean modules with 1297
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 270 Lean modules with 1317
 headline theorems, 90 findings and 101 negative results.
 
 ## The problems
@@ -114,7 +114,8 @@ returns on the orbit](findings/columns/western-returns-orbit.md)).
 
 Where it stops: `Q01` and `Q01Right`, entry into the traps, and attraction into the period-four family are each open,
 and in every computation the cells they depend on behave like fair coins. The source-energy hypothesis of the kit's
-main branch, which gives Problem 2, would also give Problem 1, on paper ([source
+main branch, which gives Problem 2, would also give Problem 1, in Lean with its definitions restated
+([SourceEnergyDyadic](Rule30Open/Structure/SourceEnergyDyadic.md), [source
 energy](findings/structure/source-energy-dyadic.md)).
 
 ### Problem 2: does each color occur equally often?
@@ -128,8 +129,9 @@ every orbit at least 2/5 white ([StripWhiteDensity](Rule30Open/Foundations/Strip
 $[5/18, 3/10]$ and $[11/28, 2/5]$, with every end in Lean ([PairThreeTenths](Rule30Open/Foundations/PairThreeTenths.md),
 [QuadWhiteDensity](Rule30Open/Foundations/QuadWhiteDensity.md)). Two columns reach $5/18$ exactly when some orbit reads
 the core pair of [PairStability](Rule30Open/Foundations/PairStability.md) in them at all times ([two-column white
-density](findings/foundations/two-column-white-density.md)), and [a conjecture](findings/foundations/strip-density-conjecture.md)
-puts both constants at the lower end. Over a period at least $(2J - 2)/5$ of the single cell's first $J$ right diagonals
+density](findings/foundations/two-column-white-density.md)), and then the columns to its right do not all repeat in time
+with one common period ([PairNoPeriodicExtension](Rule30Open/Foundations/PairNoPeriodicExtension.md)); [a
+conjecture](findings/foundations/strip-density-conjecture.md) puts both constants at the lower end. Over a period at least $(2J - 2)/5$ of the single cell's first $J$ right diagonals
 are white on average ([RightEdgeDensity](Rule30Open/Frames/RightEdgeDensity.md)), and the doubling diagonals force black density
 at least $(2 + e_N)/(2(N + 1))$ on the first $N + 1$ over their period, with $e_N$ the period exponent
 ([RightEdgeBlack](Rule30Open/Frames/RightEdgeBlack.md)), which stays positive exactly when the period exponents grow

@@ -1,13 +1,13 @@
 ---
-title: The least white density of two adjacent Rule 30 columns over all orbits is 5/18 exactly when some orbit reads the core pair (011111111, 110101010) in two adjacent columns at all times, and at least 5/18 + 1/(72 L*) otherwise; such an orbit has no time-periodic right side, and the strip graphs stay at 5/18 to 87 cells
+title: The least white density of two adjacent Rule 30 columns over all orbits is 5/18 exactly when some orbit reads the core pair (011111111, 110101010) in two adjacent columns at all times, and at least 5/18 + 1/(72 L*) otherwise; such an orbit has no time-periodic right side, and the strip graphs stay at 5/18 to 159 cells
 category: foundations
 problems: [2]
 status: paper
 formalization: partial
-evidence: [computations/pair_density.py, computations/periodic_strips.py, tests/test_pair_density.py, tests/test_periodic_strips.py]
+evidence: [computations/pair_density.py, computations/pair_extensions.py, computations/periodic_strips.py, tests/test_pair_density.py, tests/test_pair_extensions.py, tests/test_periodic_strips.py]
 ---
 
-# The least white density of two adjacent Rule 30 columns over all orbits is 5/18 exactly when some orbit reads the core pair (011111111, 110101010) in two adjacent columns at all times, and at least 5/18 + 1/(72 L*) otherwise; such an orbit has no time-periodic right side, and the strip graphs stay at 5/18 to 87 cells
+# The least white density of two adjacent Rule 30 columns over all orbits is 5/18 exactly when some orbit reads the core pair (011111111, 110101010) in two adjacent columns at all times, and at least 5/18 + 1/(72 L*) otherwise; such an orbit has no time-periodic right side, and the strip graphs stay at 5/18 to 159 cells
 
 Write $f_t(p)$ for the cell $p$ at the time $t$ of an orbit of Rule 30 from any initial row, $W_a(n)$ for the white
 cells of the columns $a, a + 1$ at the times $0, \dots, n - 1$, and $D_2$ for the least lower white density of two
@@ -20,7 +20,7 @@ mean $5/18$ per cell of the strip graph $G(2, 4)$, and [PairStability](../../Rul
 proves in Lean that steps off these cycles cost white cells (`pair_stability`: $20n + B \le 36 W_a(n) + 43$, with $B$
 the steps that do not move along a core edge) and that runs of steps on core edges read the core pair (`core_run`).
 
-**Proved on paper** (1 and 3 from the Lean theorems of PairStability).
+**Proved on paper** (1 and 3 from the Lean theorems of PairStability; 2 also in Lean).
 
 1. *Dichotomy.* Let $L^*$ be the supremum of the lengths $m$ for which some orbit, column $a$, time $t_0$ and phase
    $\varphi$ have $(f_{t_0+i}(a), f_{t_0+i}(a+1)) = (x(\varphi + i), y(\varphi + i))$ for $0 \le i < m$. If
@@ -31,6 +31,8 @@ the steps that do not move along a core edge) and that runs of steps on core edg
 2. *No time-periodic right side.* No orbit whose columns $a, a + 1$ read the core pair at all times from some time on
    has its columns $a, a + 1, a + 2, \dots$ periodic in time, with one common period, from some time on. The proof uses
    one computation: the orbit of the core pair under the column map has preperiod 12.
+   [PairNoPeriodicExtension](../../Rule30Open/Foundations/PairNoPeriodicExtension.md) proves it in Lean
+   (`no_eventually_periodic_right_extension`).
 3. *Consequence.* If the columns $a, a + 1, a + 2, \dots$ of an orbit are periodic in time with one common period from
    some time on, the columns $a, a + 1$ have white density above $5/18$. So an orbit whose two adjacent columns have
    lower white density $5/18$ has columns to their right that do not all repeat in time with one common period.
@@ -40,7 +42,7 @@ the steps that do not move along a core edge) and that runs of steps on core edg
 
 4. *Strip graphs.* The least mean of the white cells of the columns $a, a + 1$ over the cycles of the strip graph
    $G(2, k)$ (its states are the cells $a, \dots, a + k + 1$) is $1/4$ per cell for $k \le 3$ and exactly $5/18$ for
-   every $4 \le k \le 85$. So no potential of the kind in PairWhiteDensity on at most 87 adjacent cells proves more
+   every $4 \le k \le 157$. So no potential of the kind in PairWhiteDensity on at most 159 adjacent cells proves more
    than $5/18$.
 5. *Critical graphs.* The cycles of mean $5/18$ of $G(2, k)$ form a nonempty graph at every level $k$ from 4 to 49,
    with 12, 11, 10, 15, 18, 27, 32, 23, 22, 14, 21, 31, 34, 53, 83, 122, 175 states for $k = 4, \dots, 20$, 526,082 at
@@ -53,7 +55,9 @@ the steps that do not move along a core edge) and that runs of steps on core edg
    $34 \le k \le 37$, 27 for $k = 38$ and 36 for $39 \le k \le 85$. A *periodic extension* of the core pair, of period
    $P$, is a strip of columns of period $P$ whose first two read the core pair, whose inner columns obey Rule 30 with
    their two neighbors, and whose last column has a right neighbor at every time. The longest periodic extensions of
-   the periods $P = 9, 18, 27, 36$ have 35, 39, 40 and 87 columns.
+   the periods $P = 9, 18, 27, \dots, 117$ have 35, 39, 40, 87, 49, 88, 159, 119, 89, 79, 141, 137 and 87 columns.
+   [PairLongExtensions](../../Rule30Open/Foundations/PairLongExtensions.md) checks in Lean the ones of the periods 36,
+   54, 63 and 72, each with one more column on its right.
 7. *Backgrounds and moving rows.* Write $\Phi$ for Rule 30 on rows and $\sigma^s(r)_i = r_{i+s}$. No background of
    period at most 17 (an orbit whose columns all repeat with one period $P \le 17$), no orbit of spatial period at most
    31, and no orbit of a row $r$ with $\Phi^p(r) = \sigma^s(r)$, for $|s| > p$ and $|s| + p \le 22$, for
@@ -125,15 +129,22 @@ So the least cycle mean never decreases with $k$, a cycle of mean $A/B$ at the l
 edges, and every cycle made of lifts of critical edges has mean $A/B$. The critical graph of the level $k + 1$ is the
 critical part of the graph of the lifts of the critical edges of the level $k$; a nonempty lift proves that the least
 cycle mean of $G(J, k + 1)$ is still $A/B$, and projections of the critical states onto the first $m$ columns can only
-shrink with the level. For $k$ up to 85, a cycle comes from the periodic extension of 87 columns of period 36 in
-`pair_density.EXTENSION36`, which satisfies Rule 30 in every inner column and in its last column for some right
-neighbor; it is a cycle of mean $5/18$ of $G(2, k)$ for every $k \le 85$.
+shrink with the level. For $k$ up to 157, a cycle comes from the periodic extension of 159 columns of period 63 that
+`computations/pair_extensions.py` finds and PairLongExtensions checks in Lean, which satisfies Rule 30 in every inner
+column and in its last column for some right neighbor; its first $k + 2$ columns are a cycle of mean $5/18$ of
+$G(2, k)$ for every $k \le 157$ (for $k \le 85$ the extension of 87 columns of period 36 in
+`pair_density.EXTENSION36` does the same).
 
 The periodic extensions of item 6 are found by breadth-first search over the pairs of columns of period $P$, starting
 from the core pair; a pair is kept at a depth when its last column has a right neighbor of period $P$ with which it
 satisfies Rule 30. Every critical graph is layered modulo 9 by its projection onto the core, so its cycles have lengths
 divisible by 9, and a cycle of length $P$ of $G(2, k)$ is a periodic extension of period $P$ of $k + 2$ columns (in
-some phase of the core pair). That gives item 6.
+some phase of the core pair). That gives item 6 for $P \le 36$. For the longer periods,
+[computations/pair_extensions.c](../../computations/pair_extensions.c) searches level by level in the column
+direction: the states of the level $N$ are the time slices of the columns $2, \dots, N$ with the phase, an extension
+of period $P$ of $N + 1$ columns is a closed walk of length $P$ through the time 0, and the program keeps the states on
+such walks and lifts them one column at a time until none is left. The tests compare the two programs at the periods
+9, 18 and 27.
 
 The families of item 7 are cycles of finite maps (`periodic_strips.c`). A background of period $P$ is a cycle of the
 column map on pairs of words of period $P$; space-time backgrounds lists every background to period 14 and cites the
@@ -184,7 +195,7 @@ $k$ (its path has bounded total slack over the potential, so it leaves the tight
 in one strongly connected part with a cycle). By item 5 at the level 24 its columns $a, \dots, a + 14$ are then
 periodic with period 9 from some time on, while by 2 its columns to the right are not all periodic with one common
 period. An empty critical graph at some level would prove $D_2 > 5/18$ with a finite potential; through the level 49
-none is empty, and by item 4 no potential on at most 87 cells can prove it. The same reading for four columns lacks
+none is empty, and by item 4 no potential on at most 159 cells can prove it. The same reading for four columns lacks
 the analog of `pair_stability`.
 
 ## Reproduce
@@ -198,6 +209,9 @@ python -m computations.pair_density direct 2 4 20 10 18        # items 4 and 5 f
 python -m computations.pair_density levels 2 4 49 10 18        # item 5, 2 minutes and 3.5 GB
 python -m computations.pair_density right 9 18 27              # item 6, 2 s
 python -m computations.pair_density right 36 --path            # item 6 and EXTENSION36, 1 minute and 1.7 GB
+python -m computations.pair_extensions 9 18 27 36 45 54 63 72  # item 6 to P = 72 and item 4 to k = 157, 15 s
+python -m computations.pair_extensions 81 90 99 108 117        # item 6 to P = 117, 15 minutes
+python -m computations.pair_extensions --lean                  # the text of PairLongExtensions, 15 s
 python -m computations.periodic_strips columns 1 15            # item 7, 40 s
 python -m computations.periodic_strips columns 16 17           # 6 minutes and 2 GB
 python -m computations.periodic_strips rings 1 31              # 6 minutes
