@@ -16,6 +16,10 @@ counts are the same (the tests compare the two), and at L = 128 it visits 1,121,
 * `deepest_within`: the same for the part of the tree that the walk visits within a budget of paths, for trees too
   large to finish: T_256 is one, and its walk by orbits reaches depth 5,369 within 10^6 paths, 55,609 within 10^8 and
   80,191 within 10^9, far beyond the depth 2,032 of T_128.
+* `walk_in_tasks`: the walk by orbits split among threads with OpenMP tasks by the C program
+  `computations/edge_tree_tasks.c`, with the counts of `tree` and `visits` when it completes (the tests compare them),
+  and lower bounds for them when a time limit stops it first. On four threads, T_256 stopped after 7 h 45 min at
+  1.23 * 10^12 paths, standing for 1.57 * 10^14 nodes, and depth 4,200,755.
 * `walk_point`: the odd y modulo 2^n that the walk W_0 = 1...1, W_1 = P, W_2, ..., W_(n-1) spells, and whether
   Phi^L(y) = y modulo 2^n with bit e of Phi^t(y) equal to W_e(t), checked by applying Phi (independent of the tree).
 * `doubling_subtrees`: the subtrees of T_L that start at a period doubling (a word that is not L/2-periodic under a
@@ -25,23 +29,27 @@ counts are the same (the tests compare the two), and at L = 128 it visits 1,121,
 * `predicted_size`: a quantile of the size of T_(2L) if its doubling subtrees, one per orbit, were independent critical
   binary Galton-Watson trees (a heuristic): T_L plus L times the sum over the 2 leaves(T_L) / L orbits, whose sum of
   n sizes is about n^2 times a Levy variable of scale 1 (the stable law of index 1/2).
+* `predicted_tail`: the chance under the same heuristic that T_(2L) has at least a given number of nodes.
 
     python -m computations.edge_tree --periods 2,4,8,16,32,64,128   # the trees to L = 128: a few seconds
     python -m computations.edge_tree --walk 128                      # the deepest walk of T_128, checked by Phi
     python -m computations.edge_tree --periods 128 --orbit           # the same tree by orbits: under a second
     python -m computations.edge_tree --walk 256 --orbit --budget 1000000000   # T_256 within 10^9 paths: about 40 s
     python -m computations.edge_tree --doublings 32,64,128          # doubling subtrees against the model: under a second
+    python -m computations.edge_tree --tasks 256 --seconds 3600 --report 10000000000   # T_256 in threads: an hour
 """
 
 from __future__ import annotations
 
 import argparse
 import math
+import os
 import subprocess
 import sys
 
 from functools import cache
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 
@@ -96,6 +104,39 @@ def deepest_within(L: int, budget: int, orbit: bool = True) -> tuple[bool, list[
     return lines[0].split()[15] == "1", [int(line, 16) for line in lines[1:] if line]
 
 
+@cache
+def _tasks_binary() -> Path:
+    """computations/edge_tree_tasks.c, compiled once with OpenMP and kept for later processes."""
+    from computations.c_programs import compiled
+    return compiled("edge_tree_tasks", ("-O2", "-fopenmp", "-w"))
+
+
+class TaskWalk(NamedTuple):
+    """The counts of a walk by orbits in threads: those of the whole tree when `stopped` is false, else lower bounds."""
+
+    nodes: int
+    leaves: int
+    depth: int
+    visited: int
+    stopped: bool
+    seconds: float
+
+
+def walk_in_tasks(L: int, split: int = 1 << 22, seconds: float = 0, threads: int = 0, report: int = 0) -> TaskWalk:
+    """The walk of T_L by orbits, split among threads with OpenMP tasks: a task gives away the shallowest second child
+    waiting on its stack after every `split` paths it visits. It stops after about `seconds` seconds when that is
+    positive; `threads` = 0 leaves the number of threads to OpenMP; with `report` > 0 the counts so far go to stderr
+    after about every `report` paths."""
+    args = [str(_tasks_binary()), str(L), f"split={split}"]
+    args += [f"seconds={seconds}"] if seconds else []
+    args += [f"report={report}"] if report else []
+    env = {**os.environ, "OMP_NUM_THREADS": str(threads)} if threads else None
+    fields = subprocess.run(args, stdout=subprocess.PIPE, text=True, check=True, env=env).stdout.split()
+    value = dict(zip(fields[::2], fields[1::2]))
+    return TaskWalk(int(value["nodes"]), int(value["leaves"]), int(value["depth"]), int(value["visited"]),
+                    value["stopped"] == "1", float(value["seconds"]))
+
+
 def alternating(L: int) -> int:
     """The word P = 0101... of length L (P(t) = t mod 2)."""
     return sum(1 << t for t in range(1, L, 2))
@@ -143,6 +184,15 @@ def predicted_size(L: int, q: float) -> float:
     return nodes + L * n * n * levy_quantile(q)
 
 
+def predicted_tail(L: int, size: float) -> float:
+    """The chance, under the heuristic of `predicted_size`, that T_(2L) has at least `size` nodes: P(Y >= y) =
+    erf(1 / sqrt(2 y)) for the Levy variable Y and the y that gives `size`."""
+    nodes, leaves, _ = tree(L, orbit=True)
+    n = 2 * leaves / L
+    y = (size - nodes) / (L * n * n)
+    return 1.0 if y <= 0 else math.erf(1 / math.sqrt(2 * y))
+
+
 def walk_point(L: int, words: list[int]) -> tuple[int, int, bool]:
     """(y, n, ok) for the walk W_0 = 1...1, W_1 = P, then `words` (W_2 first): y has bit e equal to W_e(0), n is the
     number of words, and ok says that bit e of Phi^t(y) is W_e(t) for every e < n and t < L and that Phi^L(y) = y
@@ -171,7 +221,21 @@ def main() -> None:
     parser.add_argument("--orbit", action="store_true", help="walk one path of each orbit of the even rotations")
     parser.add_argument("--budget", type=int, default=0, help="with --walk and --orbit: stop after this many paths")
     parser.add_argument("--doublings", type=str, default="", help="comma-separated L: doubling subtrees and the model")
+    parser.add_argument("--tasks", type=int, default=0, help="walk the tree of this L by orbits in OpenMP threads")
+    parser.add_argument("--seconds", type=float, default=0, help="with --tasks: stop after about this many seconds")
+    parser.add_argument("--report", type=int, default=0, help="with --tasks: print the counts after every N paths")
     args = parser.parse_args()
+    if args.tasks:
+        run = walk_in_tasks(args.tasks, seconds=args.seconds, report=args.report)
+        state = f"stopped after {run.seconds:,.0f} s" if run.stopped else f"complete in {run.seconds:,.0f} s"
+        print(f"L = {args.tasks}: the walk by orbits in threads, {state}, visited {run.visited:,} paths, which stand "
+              f"for {run.nodes:,} nodes and {run.leaves:,} leaves, and reached depth {run.depth:,}"
+              + ("; these are lower bounds for the tree" if run.stopped else ""))
+        if run.stopped and args.tasks % 4 == 0 and args.tasks <= 256:
+            half = args.tasks // 2
+            print(f"  heuristic chance that T_{args.tasks} has at least {run.nodes:.3e} nodes: "
+                  f"{predicted_tail(half, run.nodes):.3f}; at least four times as many: "
+                  f"{predicted_tail(half, 4 * run.nodes):.3f}")
     for L in [int(x) for x in args.doublings.split(",") if x]:
         subtrees = doubling_subtrees(L)
         roots = sum(m for _, _, m in subtrees)

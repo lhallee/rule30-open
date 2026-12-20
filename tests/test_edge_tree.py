@@ -1,7 +1,7 @@
 """Tests of computations.edge_tree: the C tree walk against the Python tree of `light_return_words`, whole for small
 periods and level by level on several limbs, the deepest walk, of the whole tree or within a budget of paths, against
-Phi applied to the number it spells, and the subtrees at period doublings against a walk in Python and the model's
-laws against exact values."""
+Phi applied to the number it spells, the walk in threads against the walk on one thread, and the subtrees at period
+doublings against a walk in Python and the model's laws against exact values."""
 
 from __future__ import annotations
 
@@ -82,6 +82,19 @@ def test_walk_within_a_budget() -> None:
     assert z == y
 
 
+def test_walk_in_tasks() -> None:
+    """Split among one or four threads, with splits small enough that tasks are given away often, the walk by orbits
+    gives the counts of the walk on one thread for whole trees of one to three limbs; a walk of T_256 with a time limit
+    says that it stopped, and its counts are those of some paths of the tree."""
+    for L, split in ((16, 1), (32, 2), (64, 5), (96, 3), (128, 64), (160, 7)):
+        for threads in (1, 4):
+            run = module.walk_in_tasks(L, split, threads=threads)
+            assert (run.nodes, run.leaves, run.depth) == module.tree(L, orbit=True)
+            assert run.visited == module.visits(L, orbit=True) and not run.stopped
+    run = module.walk_in_tasks(256, 1 << 16, seconds=0.1, threads=2)
+    assert run.stopped and 0 < run.depth < run.visited <= run.nodes and run.leaves < run.nodes
+
+
 def python_doublings(L: int) -> list[tuple[int, int]]:
     """(size, depth) of each subtree of T_L that starts at a word that is not L/2-periodic under a state whose two words
     are, by a recursive walk in Python with `children`."""
@@ -113,7 +126,8 @@ def python_doublings(L: int) -> list[tuple[int, int]]:
 def test_doubling_subtrees() -> None:
     """At L = 32 the subtrees at period doublings are those of a walk in Python; at L = 64 the walk by orbits gives the
     subtrees of the walk of every node, and with the copy of T_32 they hold every node of T_64; the model's tail, the
-    exact law of the critical binary tree, and the median of the Levy law agree with known values."""
+    exact law of the critical binary tree, and the median of the Levy law agree with known values, and the model's
+    chance of a size is one minus the quantile that gives it."""
     assert sorted((z, d) for z, d, m in module.doubling_subtrees(32, orbit=False)) == sorted(python_doublings(32))
     by_orbit = sorted((z, d) for z, d, m in module.doubling_subtrees(64) for _ in range(m))
     assert by_orbit == sorted((z, d) for z, d, _ in module.doubling_subtrees(64, orbit=False))
@@ -122,3 +136,5 @@ def test_doubling_subtrees() -> None:
     assert math.isclose(module.critical_tail_exact(5), 3 / 8)
     assert math.isclose(module.critical_tail_exact(10001), module.critical_tail(10001), rel_tol=1e-3)
     assert math.isclose(module.levy_quantile(0.5), 2.19811, rel_tol=1e-4)
+    for q in (0.25, 0.5, 0.75):
+        assert math.isclose(module.predicted_tail(32, module.predicted_size(32, q)), 1 - q, rel_tol=1e-6)

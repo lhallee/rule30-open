@@ -196,5 +196,6 @@ program is tested against the Python tree on whole trees for $L \le 64$ and $L =
 $L = 128, 192, 320$; the Python tree run to the end at $L = 128$, `branch_tree(128, limit=10**9)`, gives the same
 71,690,879 nodes and depth 2,032 in about ten minutes; the walk by orbits of the even rotations gives the same counts,
 compared with the whole walk on whole trees to $L = 160$ and on the first levels to $L = 512$; and the deepest walk
-is checked against $\Phi$ itself. For $L = 256$ the walk does not finish: within $10^9$ paths it reaches depth 80,191
-([light-return words](light-return-words.md)), so $T_8$, if finite, is at least that.
+is checked against $\Phi$ itself. For $L = 256$ the walk does not finish: within $10^9$ paths it reaches depth 80,191,
+and split among four threads it was stopped after $1.23 \times 10^{12}$ paths at depth 4,200,755 ([light-return
+words](light-return-words.md)), so $T_8$, if finite, is at least that.

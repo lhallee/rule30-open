@@ -61,8 +61,8 @@ from. Every
 non-rain walk still passes through $(u, u)$ for every even $L$ (item 3); what fails for $L \ge 8$ is that its subtree
 dies after one step. A proof for every $k$ needs the finiteness of the whole tree from $(u, u)$, whose depths grow
 (1, 3, 4, 14, 103, 2032 for $k = 2, \dots, 7$, and for $k = 8$ a walk of 80,191 edges, found within $10^9$
-paths without the tree finishing, by [light-return words](../../findings/frames/light-return-words.md)), not the death
-of one state.
+paths, and one of 4,200,755 edges, found by a walk in threads within $1.23 \times 10^{12}$ paths, without the tree
+finishing, by [light-return words](../../findings/frames/light-return-words.md)), not the death of one state.
 
 **Route 3: a potential.** A quantity that strictly decreases, or decreases in a well-founded order, along every walk of
 $G_L$ would kill every infinite walk, including those from states that the start never reaches. But the full graph has

@@ -1126,8 +1126,10 @@ In order of the assessment above.
      columns at all times ([two-column white density](findings/foundations/two-column-white-density.md)); the
      classification of the
      right-edge map's periodic points for periods divisible by 256, in Lean or by computation, and for every period
-     at all, which is the
-     finiteness of every tree $T_L$ ([light-return words](findings/frames/light-return-words.md)); a bound on the
+     at all, which is the finiteness of every tree $T_L$ ([light-return words](findings/frames/light-return-words.md):
+     a walk of $T_{256}$ in four threads, `edge_tree --tasks`, was stopped after 7 h 45 min past $1.5 \times 10^{14}$
+     nodes and depth 4,200,755, and the critical branching model gives it about even odds of finishing within four
+     times as many nodes); a bound on the
      longest black run $M_n$ of the rows, which would give black cells positive density in the triangle ([black density
      from row runs](negative-results/structure/black-density-from-row-runs.md)); and the moduli $2^k p$ for odd primes
      $p > 3$ of [source energy](findings/structure/source-energy-dyadic.md) in Lean, which need the Gauss periods of

@@ -108,9 +108,14 @@ applying $\Phi$.
 $\mathcal{T}_{256}$ is beyond reach this way. Its walk by orbits, stopped after $10^6$, $10^8$ and $10^9$ paths
 (`--budget`), has reached depths 5,369, 55,609 and 80,191, against 2,032 for the whole of $\mathcal{T}_{128}$; the
 first walk of depth 80,191 spells an odd $y \equiv 1 \pmod 8$, so neither $1/3$ nor $-1/3$, with
-$\Phi^{256}(y) \equiv y \pmod{2^{80{,}194}}$, checked by applying $\Phi$. So either $\mathcal{T}_{256}$ is infinite and
-rain is not all, or it is finite with depth at least 80,191; the walk did not finish. In Lean, the reduction of 2 to
-one branch state is [EdgeTree](../../Rule30Open/Frames/EdgeTree.md),
+$\Phi^{256}(y) \equiv y \pmod{2^{80{,}194}}$, checked by applying $\Phi$. Split among four threads with OpenMP tasks
+(`--tasks`, [edge_tree_tasks.c](../../computations/edge_tree_tasks.c)), the same walk was stopped after 7 h 45 min,
+having visited 1,230,271,514,857 paths, which stand for 157,474,685,722,431 nodes, and reached depth 4,200,755. The run
+used a version of the program that kept all three words of a state on its stack, with the same counts on every
+complete tree; which paths a stopped walk in threads has visited depends on the order in which the threads ran, and
+its deepest walk is not checked by $\Phi$. So either $\mathcal{T}_{256}$ is infinite and rain is not all, or it is
+finite with more than $1.5 \times 10^{14}$ nodes and depth at least 4,200,755; neither walk finished. In Lean, the
+reduction of 2 to one branch state is [EdgeTree](../../Rule30Open/Frames/EdgeTree.md),
 and the trees for $L = 32$ and $L = 64$ are evaluated by the kernel with checkers proved sound for every period
 ([EdgeTreeCheck](../../Rule30Open/Frames/EdgeTreeCheck.md), [EdgeTreeMask](../../Rule30Open/Frames/EdgeTreeMask.md)),
 and the tree for $L = 128$ by one subtree per orbit of the time rotations
@@ -123,7 +128,7 @@ branching process. Lemma 3 shows that it is not a branching process with indepen
 children and $|v|$ odd, exactly one child has children, and with $|v|$ even, both children have children or neither
 does. A node with children thus has one child with children, or either zero or two. Criticality would need the two
 outcomes of the even case to be equally frequent. That stays a heuristic; it is consistent with the erratic depths
-(4, 14, 103, 2,032, and at least 80,191 for $L = 256$): a critical branching tree is finite, but the depth of a
+(4, 14, 103, 2,032, and at least 4,200,755 for $L = 256$): a critical branching tree is finite, but the depth of a
 finite one has a tail of order one over the depth, so the trees grow without a bound that a computation could follow.
 A proof has to find structure the coin model lacks.
 
@@ -139,7 +144,10 @@ stable law of index 1/2), and $\mathcal{T}_{2L}$ has $|\mathcal{T}_L| + L\,n^2 Y
 are $2.7 \times 10^4$, $7.8 \times 10^4$ and $3.4 \times 10^5$ nodes, against 85,887, and for $\mathcal{T}_{128}$ from
 $\mathcal{T}_{64}$ they are $8.7 \times 10^7$, $2.5 \times 10^8$ and $1.1 \times 10^9$, against 71,690,879. For
 $\mathcal{T}_{256}$ they are $3.0 \times 10^{13}$, $8.8 \times 10^{13}$ and $4.0 \times 10^{14}$ nodes, so the model
-puts $\mathcal{T}_{256}$ near $10^{14}$ nodes, about $10^{12}$ paths by orbits. Since $2\,\#\text{leaves}
+puts $\mathcal{T}_{256}$ near $10^{14}$ nodes, about $10^{12}$ paths by orbits. The walk in threads passed the median
+without finishing: the model gives $\mathcal{T}_{256}$ at least its $1.57 \times 10^{14}$ nodes with probability 0.39,
+and at least four times as many with probability 0.20 (`predicted_tail`), so a walk that visits four times as many
+nodes would finish about half the time if the model held. Since $2\,\#\text{leaves}
 (\mathcal{T}_L)$ is about $|\mathcal{T}_L|$, the model gives $|\mathcal{T}_{2L}| \approx |\mathcal{T}_L|^2 Y / L$: the
 size about squares at each doubling. Under the model every $\mathcal{T}_L$ is finite with probability 1, which is the
 conjecture that rain is all; it gives no proof, and it predicts that no computation of this kind decides the
@@ -165,5 +173,6 @@ python -m computations.edge_tree --walk 128             # the deepest walk of T_
 python -m computations.edge_tree --periods 128 --orbit  # T_128 by orbits of the even rotations: under a second
 python -m computations.edge_tree --walk 256 --orbit --budget 1000000000   # T_256 within 10^9 paths: about 40 s
 python -m computations.edge_tree --doublings 32,64,128   # doubling subtrees against the critical model: under a second
+python -m computations.edge_tree --tasks 256 --seconds 27900 --report 10000000000  # T_256 in threads: 7 h 45 min
 python -m pytest tests/test_light_return_words.py tests/test_edge_tree.py
 ```

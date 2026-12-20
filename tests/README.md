@@ -154,17 +154,17 @@ them (the command is in `computations/README.md`):
 
 ## Measured
 
-On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1016 tests in one
-file per module on December 20, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1014 passed.
-Serially, on a machine with four cores and no other job, a run took 56 s of wall time and 55.9 s of processor
-time; with 1004 tests, on the idle machine at a load average under 0.5, a run took 45 s of wall time and 44.3 s of
-processor time. With 962 tests, on the same machine shared with other jobs at load averages of 4 to 6, runs took 51 to
-65 s of wall time, and one of 53.6 s took 52.8 s of processor time. The timings in the rest of this section, except in its last
-paragraph, were measured earlier,
-when the tests of the computations were one file, `test_computations.py`. With 824 tests, in an environment without
-`pysat` and `ripser`, where the 2 tests that need them were skipped, the suite took 47 s of wall time. Serially on an
-idle machine with four cores the 737 tests it had before took about 38 s of wall time. With 647 tests, on one core of a
-machine with four at a load average of 2 to 3, it took 45 to 49 s of wall time; the per-test durations sum to 43 to
+On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1017 tests in one
+file per module on December 20, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1015 passed.
+Serially, on a machine with four cores and no other job, two runs took 57 and 48 s of wall time, the second 48.0 s of
+processor time; with 1016 tests a run took 56 s of wall time and 55.9 s of processor time; with 1004 tests, on the idle
+machine at a load average under 0.5, a run took 45 s of wall time and 44.3 s of processor time. With 962 tests, on the
+same machine shared with other jobs at load averages of 4 to 6, runs took 51 to 65 s of wall time, and one of 53.6 s
+took 52.8 s of processor time. The timings in the rest of this section, except in its last paragraph, were measured
+earlier, when the tests of the computations were one file, `test_computations.py`. With 824 tests, in an environment
+without `pysat` and `ripser`, where the 2 tests that need them were skipped, the suite took 47 s of wall time. Serially
+on an idle machine with four cores the 737 tests it had before took about 38 s of wall time. With 647 tests, on one core
+of a machine with four at a load average of 2 to 3, it took 45 to 49 s of wall time; the per-test durations sum to 43 to
 46 s, and collection and imports take the other 2 to 3 s, of which importing `ripser` and `sklearn` for
 `test_persistence.py` is about 0.9 s. The spread between runs is the machine's, which runs one fixed computation in
 anywhere from 0.47 to 1.1 s.
