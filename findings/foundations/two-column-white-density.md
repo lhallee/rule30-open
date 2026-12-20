@@ -57,7 +57,10 @@ the steps that do not move along a core edge) and that runs of steps on core edg
    their two neighbors, and whose last column has a right neighbor at every time. The longest periodic extensions of
    the periods $P = 9, 18, 27, \dots, 117$ have 35, 39, 40, 87, 49, 88, 159, 119, 89, 79, 141, 137 and 87 columns.
    [PairLongExtensions](../../Rule30Open/Foundations/PairLongExtensions.md) checks in Lean the ones of the periods 36,
-   54, 63 and 72, each with one more column on its right.
+   54, 63 and 72, each with one more column on its right. Two more facts were computed outside the repository, by a
+   threaded copy of the same search and a count of the walks of its last level: the periodic extensions of period 126
+   reach at least 83 columns (the run was stopped there, with 152,856 states still on closed walks), and every longest
+   periodic extension of period 54 has the same first 86 of its 87 columns, up to a time shift by a multiple of 9.
 7. *Backgrounds and moving rows.* Write $\Phi$ for Rule 30 on rows and $\sigma^s(r)_i = r_{i+s}$. No background of
    period at most 17 (an orbit whose columns all repeat with one period $P \le 17$), no orbit of spatial period at most
    31, and no orbit of a row $r$ with $\Phi^p(r) = \sigma^s(r)$, for $|s| > p$ and $|s| + p \le 22$, for

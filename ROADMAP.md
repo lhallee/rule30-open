@@ -992,10 +992,13 @@ In order of the assessment above.
      blocks](findings/columns/sparse-remaining.md)), and they need a Lean certificate: `localCheck` of
      [LocalPhases](Rule30Open/Columns/LocalPhases.md) passes 3.5 GB at single phases of two of them, and the
      certificate of [ClassGame](Rule30Open/Columns/ClassGame.md), with labels modulo the cyclic period, is untried on
-     them. The other 121 stay open at 19 cells, and the five tried at 20 cells stay open there, so they need an
-     argument beyond the game, the wall sets and the run tests of the kit's main branch. The gap check gives no bound
-     below 28 for 1s at 12 cells and four or five levels, and none below 24 for 0s at 7 to 11 cells and one or two
-     levels, at any top class.
+     them. A checker whose kernel cost is linear in its certificate is also untried: the C program would supply, for
+     each phase, a set of nodes closed under that phase's move, in chunks small enough for the kernel, and one theorem
+     per chunk would check closure, with soundness proved against the game semantics of `LocalPhases.play_reachAt`.
+     The other 121 stay open at 19 cells, and the five tried at 20 cells stay open there, so they need an argument
+     beyond the game, the wall sets and the run tests of the kit's main branch. The gap check gives no bound below 28
+     for 1s at 12 cells and four or five levels, and none below 24 for 0s at 7 to 11 cells and one or two levels, at
+     any top class.
 
    *Assessment:* every family of exclusions rests on long runs, and a typical block of large period has only short
    ones, so exclusions stay thin. The trap reductions reach a quarter to three tenths of each period, but each rests on
