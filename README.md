@@ -268,6 +268,16 @@ to under a minute ([tests/README.md](tests/README.md)).
 Proofs, findings, and negative results are all welcome, and a well-documented dead end saves the next person weeks.
 [CONTRIBUTING.md](CONTRIBUTING.md#first-contribution) walks through a first contribution.
 
+## Contributors
+
+Each person below contributed a result through a pull request, whether that pull request merged or the same result
+reached the repository another way. [CONTRIBUTING.md](CONTRIBUTING.md#credit) says when a contributor is added.
+
+- [xgbtxy](https://github.com/xgbtxy), in [pull request 7](https://github.com/lhallee/rule30-open/pull/7): the row
+  $(110100111100010)^\infty$, which Rule 30 moves three cells to the left at each step, and whose columns 0 and 1
+  together are exactly 3/10 white. The pull request improved the upper bound on the sharp constant for two adjacent
+  columns from 1/3 to 3/10, and [PairThreeTenths](Rule30Open/Foundations/PairThreeTenths.md) later added the same orbit.
+
 ## License and citation
 
 Apache-2.0 ([LICENSE](LICENSE)). The prize kit is a separate repository with its own terms and is not copied here.

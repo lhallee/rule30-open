@@ -239,6 +239,13 @@ heuristic is labeled as one. State results, not history. An entry says what is t
 who found it, when, and in what order, because git history records that. A result that builds on another, inside or
 outside this repository, cites it in the body.
 
+## Credit
+
+The [contributors list](README.md#contributors) in README.md credits each person whose result reaches the repository
+through a pull request, with a link to that pull request. A result counts whether its pull request merges or the same
+result lands another way, and the reviewer adds the line in either case. Entries leave out who found a result (see
+[Writing](#writing)), so that list and git history hold the credit.
+
 ## What is checked
 
 The tools enforce the rules in the first table. CI runs `python scripts/catalog.py check` on every push and pull
@@ -276,3 +283,4 @@ A reviewer checks the rest, which no tool does:
 | Claims stay inside their evidence, and the writing follows [Writing](#writing) | reviewer |
 | ROADMAP.md reflects a changed route status | reviewer |
 | The counts in README.md match the first paragraph of CATALOG.md | reviewer |
+| A contributor whose result landed has a line in the [contributors list](README.md#contributors) | reviewer |
