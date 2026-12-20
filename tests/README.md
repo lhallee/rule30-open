@@ -154,9 +154,9 @@ them (the command is in `computations/README.md`):
 
 ## Measured
 
-On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1012 tests in one
-file per module on December 20, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1010 passed.
-Serially, on a machine with four cores and no other job, a run took 52 s of wall time and 52.3 s of processor
+On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1016 tests in one
+file per module on December 20, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1014 passed.
+Serially, on a machine with four cores and no other job, a run took 56 s of wall time and 55.9 s of processor
 time; with 1004 tests, on the idle machine at a load average under 0.5, a run took 45 s of wall time and 44.3 s of
 processor time. With 962 tests, on the same machine shared with other jobs at load averages of 4 to 6, runs took 51 to
 65 s of wall time, and one of 53.6 s took 52.8 s of processor time. The timings in the rest of this section, except in its last

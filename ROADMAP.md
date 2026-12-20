@@ -703,8 +703,10 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   53,200 (computed) keep at least 9 of every 48 cells black on three consecutive diagonals ([depth
   register](negative-results/diagonals/depth-register-density.md)). For telescoping certificates of range $k \le 6$ on
   the left-edge frame, the best provable black count on diagonals $0..J-1$ levels off near 3.9 to 26.5 for $J$ up to
-  48 to 160 (computed, floating point; boundedness in $J$ is not proved), so a black-density proof there likely needs
-  nonlocal input (a heuristic reading; [edge pseudo-measures](negative-results/diagonals/edge-pseudo-measures.md)).
+  48 to 160 (computed, floating point); for range 1 its supremum over $J$ is $(65 - \sqrt 5)/16$ exactly, and the
+  values are not bounded uniformly in the range (on paper). So a black-density proof there likely needs nonlocal input
+  or a range that grows with $J$ (a heuristic reading; [edge
+  pseudo-measures](negative-results/diagonals/edge-pseudo-measures.md)).
 - **Transfer between columns.** *Proved in Lean, weak.* Left permutivity bounds the black cells of column $i - 1$
   by those of columns $i$ (twice) and $i + 1$, and likewise by their white cells, so upper densities satisfy
   $\bar d_{i-1} \le 2 \bar d_i + \bar d_{i+1}$, and rightward $\bar d_{i+1} \le \bar d_{i-1} + \bar d_i$
@@ -1101,7 +1103,11 @@ In order of the assessment above.
      [EdgeTreeCheck](Rule30Open/Frames/EdgeTreeCheck.md), [RightEdgeDensity](Rule30Open/Frames/RightEdgeDensity.md)
      and [RightEdgeBlack](Rule30Open/Frames/RightEdgeBlack.md) are machine-checked, but their prose has had
      at most one review pass, and [edge pseudo-measures](negative-results/diagonals/edge-pseudo-measures.md) rests on
-     floating-point LP values. The proofs on paper of [two-column white
+     floating-point LP values beyond range 1; its bounds on $\sup_J B_k(J)$ for $2 \le k \le 7$ come from exact
+     certificates computed outside the repository. Bringing them in needs an exact solver for the large programs
+     (an optimal basis from HiGHS with the diagonals scaled by the square root of a geometric fit of their nonwhite
+     mass, then exact rational reconstruction of the vertex and its dual) and a way to store or regenerate heads of
+     up to 2 MB. The proofs on paper of [two-column white
      density](findings/foundations/two-column-white-density.md) have had one review pass. The numbers of [the few-black
      left halves](findings/columns/few-black-left-halves.md), [the remaining sparse
      blocks](findings/columns/sparse-remaining.md) and the late-seed entries ([LateSeedCount](Rule30Open/Complexity/LateSeedCount.md),
