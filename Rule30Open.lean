@@ -181,6 +181,7 @@ public import Rule30Open.Columns.BackgroundPrefix
 public import Rule30Open.Columns.BackgroundSiblings
 public import Rule30Open.Columns.SkeletonLock
 public import Rule30Open.Columns.WesternReturns
+public import Rule30Open.Columns.NoSharedReadings
 public import Rule30Open.PeriodTwo.HeldColumn
 public import Rule30Open.PeriodTwo.Domains
 public import Rule30Open.PeriodTwo.WhiteRightHalf

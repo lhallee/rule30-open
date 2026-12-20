@@ -3,7 +3,7 @@
 Every result in this repository, by category. `python scripts/catalog.py write` generates this page from the
 front matter of the entries; edit the entries, not this page.
 
-266 Lean modules with 1292 headline theorems, 90 findings (proved on paper,
+267 Lean modules with 1297 headline theorems, 90 findings (proved on paper,
 computed or conjectured) and 101 negative results. Prize problem 1 asks whether the center column
 is eventually periodic, 2 whether its density of black cells tends to 1/2, and 3 whether computing its cell `n`
 takes effort of order `n`.
@@ -12,7 +12,7 @@ takes effort of order `n`.
 |---|---:|---:|---:|
 | [Foundations](#foundations) | 10 | 2 | 0 |
 | [Seeds](#seeds) | 1 | 1 | 0 |
-| [Columns](#columns) | 170 | 34 | 22 |
+| [Columns](#columns) | 171 | 34 | 22 |
 | [Period two](#period-two) | 22 | 17 | 16 |
 | [Diagonals](#diagonals) | 12 | 14 | 14 |
 | [Frames and the seed's past](#frames-and-the-seeds-past) | 19 | 6 | 3 |
@@ -47,7 +47,7 @@ approach stopped.
 - [Beside 0001, the free bit of column 1's skeleton is eventually 0 whenever it is eventually periodic with period at most 18](findings/columns/periodic-free-bits.md): problem 1
 - [A random right half driven by a period-four word, the exact law of its row and a zero-one reduction of entry](findings/columns/random-halves.md): problem 1
 - [Windows of 20 cells exclude 0^q 10101 for every q of at least 26 and give every tail of up to eight cells but 1100001 a least white run; 1100001 has one, 37, at 22 cells](findings/columns/tail-families.md): problem 1
-- [The kit's western phase test separates the phases of 8,440 of the 8,798 primitive necklaces of period 2 to 16 at its own sizes and of all but five with a strip of 10 or 12 cells at depth 63, and for one of the five the kit's ambiguity theorem implies that no strip separates its phases](findings/columns/western-phase-classes.md): problem 1
+- [The kit's western phase test separates the phases of 8,440 of the 8,798 primitive necklaces of period 2 to 16 at its own sizes, of all but five with a strip of 10 or 12 cells at depth 63 and of all but 101010100 with a strip of at most 31 cells at depth at most 227, and for 101010100 the kit's ambiguity theorem implies that no strip separates its phases](findings/columns/western-phase-classes.md): problem 1
 - [Beside a white left half, a column that repeats from time 0 a word of primitive length up to 26 with a black letter fails a black-phase check within 63 steps of its first black letter, whatever lies right of it](findings/columns/white-start-checks.md): problem 1
 - [A late seed (R, d) acts on the a leftmost cells of the cone by a permutation of the 2(R + d + 1) cells next to the cut that does not depend on a, and for even a the first two seeds give the same centers and change the white center of exactly 2^(a/2) of the 2^a settings, so late-seed separation needs a ≤ 2 Rmax for even a ≥ 4](findings/complexity/late-seed-probes.md): problem 3
 - [From almost every left half every admissible driver has black cells of upper density at most d* = 0.77291, the root of h(d) = d, and the driver-density conjecture S_B is a large-deviation bound for the center column with column 1 random; from the white half the admissible words with b black cells number at most 1.35 times their mean count over random left halves for n from 20 to 150, and at most 0.69 times it when b ≥ 0.68 (n - 1)](findings/diagonals/driver-first-moment.md): problem 2
@@ -291,6 +291,7 @@ What an eventually periodic column forces on its neighbors, and which eventual p
 | [Natural traps for 60 blocks of periods 10 to 14 whose wall traps fail the test of reach](Rule30Open/Columns/NaturalTrapsWalls.md) | [`Columns.NaturalTrapsWalls`](Rule30Open/Columns/NaturalTrapsWalls.lean) | `naturalTrapsWalls_check`, `naturalTrapsWalls_blocks`, `naturalWalls_absorption_excludes`, `natw00101101111_excludes`, `natw00101101111_0_not_absorption` | 1 | not in the kit |
 | [Traps for 22 of the 56 blocks of period 9, from two walls of period nine that driven right halves enter](Rule30Open/Columns/NineTraps.md) | [`Columns.NineTraps`](Rule30Open/Columns/NineTraps.lean) | `nineTraps_check`, `nineTraps_blocks`, `nine_absorption_excludes`, `trap001010011_check`, `not_eventually_001010011_of_absorption` | 1 | not in the kit |
 | [Right halves white on their first 91,129 to 201,172 cells enter the walls of period 9](Rule30Open/Columns/NineWhite.md) | [`Columns.NineWhite`](Rule30Open/Columns/NineWhite.lean) | `highRightW_of_entry`, `white_first_wall`, `white_first_wall_eight`, `white_second_wall`, `white_second_wall_zero` | 1 | not in the kit |
+| [For the four blocks of period 11 to 16 whose phases no strip of up to 12 cells separates at depth 63, and three more of period 17 and 19, two Rule 30 histories whose centers repeat the block from different phases never agree on the strict west at every date](Rule30Open/Columns/NoSharedReadings.md) | [`Columns.NoSharedReadings`](Rule30Open/Columns/NoSharedReadings.lean) | `NoSharedReadings.no_shared_west`, `NoSharedReadings.phases_congruent`, `NoSharedReadings.readings_of_west`, `NoSharedReadings.clocks_separated`, `NoSharedReadings.not_sep_kit` | 1 | not in the kit |
 | [The period-four certificates are traps, and entry into one excludes its word](Rule30Open/Columns/PeriodFourCertificate.md) | [`Columns.PeriodFourCertificate`](Rule30Open/Columns/PeriodFourCertificate.lean) | `cert0001_check`, `cert0011_check`, `cert0111_check`, `not_eventually_0001_of_certificate`, `not_eventually_0011_of_certificate`, `not_eventually_0111_of_certificate` | 1 | not in the kit |
 | [Under a center column repeating 001, column 1 is white at every first white step from step 23 on, for every right half, and the bound is sharp](Rule30Open/Columns/PhaseZero001.md) | [`Columns.PhaseZero001`](Rule30Open/Columns/PhaseZero001.lean) | `PhaseZero001.phase_zero_white`, `PhaseZero001.free_bit`, `PhaseZero001.phase_zero_sharp`, `PhaseZero001.phase_zero_evolve`, `PhaseZero001.col_m1_evolve`, `PhaseZero001.skeleton_001_from`, `PhaseZero001.col_m1_001_from` | 1 | extends a kit result |
 | [Refuting entry into a trap from the few windows that can reach it](Rule30Open/Columns/ReachRefuted.md) | [`Columns.ReachRefuted`](Rule30Open/Columns/ReachRefuted.lean) | `pre_move`, `not_absorption_back`, `not_absorption_fwd`, `tw0_40_not_absorption_back`, `fo0_46_not_absorption_back` | 1 | not in the kit |
@@ -373,7 +374,7 @@ What an eventually periodic column forces on its neighbors, and which eventual p
 | [For 72 blocks of period at most 12, every window of 13 cells can be steered into a lock](findings/columns/steerable-locks.md) | computed | 1 | partial |
 | [Every right half of up to 20 cells enters the kit's trap for 001, the latest after 300,980 steps](findings/columns/t001-census.md) | computed | 1 | partial |
 | [Windows of 20 cells exclude 0^q 10101 for every q of at least 26 and give every tail of up to eight cells but 1100001 a least white run; 1100001 has one, 37, at 22 cells](findings/columns/tail-families.md) | computed | 1 | wanted |
-| [The kit's western phase test separates the phases of 8,440 of the 8,798 primitive necklaces of period 2 to 16 at its own sizes and of all but five with a strip of 10 or 12 cells at depth 63, and for one of the five the kit's ambiguity theorem implies that no strip separates its phases](findings/columns/western-phase-classes.md) | computed | 1 | wanted |
+| [The kit's western phase test separates the phases of 8,440 of the 8,798 primitive necklaces of period 2 to 16 at its own sizes, of all but five with a strip of 10 or 12 cells at depth 63 and of all but 101010100 with a strip of at most 31 cells at depth at most 227, and for 101010100 the kit's ambiguity theorem implies that no strip separates its phases](findings/columns/western-phase-classes.md) | computed | 1 | wanted |
 | [On the single seed's first 2^22 times, every cutoff up to 4,060,841 has witnesses of the kit's return hypothesis for every modulus from 2 to 16, at western widths 19, 24 and 32, with waits 1.25 to 1.39 times those of uniform words, at width 19 near what clustered coincidences predict](findings/columns/western-returns-orbit.md) | computed | 1 | not applicable |
 | [Beside a white left half, a column that repeats from time 0 a word of primitive length up to 26 with a black letter fails a black-phase check within 63 steps of its first black letter, whatever lies right of it](findings/columns/white-start-checks.md) | computed | 1 | wanted |
 

@@ -5,7 +5,7 @@ proved in Lean against the prize's official statements and comes with its argume
 computational finding comes with the code that reproduces it. And every approach that failed is written down with
 the reason it failed, so the next person can start where it stopped instead of repeating it.
 
-None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 266 Lean modules with 1292
+None of the three problems is solved here. [CATALOG.md](CATALOG.md) lists every result: 267 Lean modules with 1297
 headline theorems, 90 findings and 101 negative results.
 
 ## The problems
@@ -105,9 +105,10 @@ cells meets the kit's left-half statement for one ([the left-half statements](fi
 beside a white left half, no column repeats from time 0 a word of primitive length up to 26 with a black letter, since
 a black-phase check fails within 63 steps of its first black letter, whatever lies right of the column ([white-start
 checks](findings/columns/white-start-checks.md)). Under `CoprimeReturns` the kit's argument would exclude 8,440 of the
-8,798 primitive necklaces of period 2 to 16, and under the same hypothesis for 63-cell western words all but five; for
-one of the five, 101010100, the kit's ambiguity theorem implies that no strip separates its phases ([western phase
-classes](findings/columns/western-phase-classes.md)). On the single seed's first $2^{22}$ times, every cutoff up to
+8,798 primitive necklaces of period 2 to 16, under the same hypothesis for 63-cell western words all but five, and for
+227-cell western words all but 101010100, for which the kit's ambiguity theorem implies that no strip separates its
+phases ([western phase classes](findings/columns/western-phase-classes.md)); for the other four, two histories that
+agree left of column 0 at every date cannot carry two phases ([NoSharedReadings](Rule30Open/Columns/NoSharedReadings.md)). On the single seed's first $2^{22}$ times, every cutoff up to
 4,060,841 has witnesses of `CoprimeReturns` for every modulus from 2 to 16, at western widths 19, 24 and 32 ([western
 returns on the orbit](findings/columns/western-returns-orbit.md)).
 

@@ -48,8 +48,8 @@ the pair inequality exactly over all 8 triples.
 | 6 | 128 | 26.4951 (still rising slowly) | about 0.92 |
 
 The increments shrink as $J$ grows; for example $B_5(96) = 24.1691$, $B_5(128) = 24.1797$, $B_5(160) = 24.1801$
-(increments $0.0106$ and $0.0004$), and $B_2(48) = 6.3676$, $B_2(96) = 6.3677$. For $k = 6$ the value was still
-rising at $J = 128$. The tail ratio for $k = 1$ is the successive ratio $\mu_{d+1}[R_{d+1} = 1] / \mu_d[R_d = 1]$,
+(increments $0.0105$ and $0.0004$ before rounding), and $B_2(48) = 6.3676$, $B_2(96) = 6.3677$. For $k = 6$ the
+value was still rising at $J = 128$. The tail ratio for $k = 1$ is the successive ratio $\mu_{d+1}[R_{d+1} = 1] / \mu_d[R_d = 1]$,
 which equals $0.618034$ for $d = 12..16$ (`successive_ratios`). For $k \ge 2$ the tail ratios are least-squares fits of
 $\log \mu_d[R_d = 1]$ over the diagonals where it lies between $10^{-6}$ and $0.03$ (`tail_ratio`); they are rough. For white cells the program grows linearly with
 slope $0.4$ (for $k = 1$, $B(32) - B(24) = 3.201$): the $2/5$ white bound carries over to the left-edge frame, as it

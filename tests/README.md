@@ -88,13 +88,16 @@ holds the settings and the fixtures that several files share.
   them, and every module that compiles a C program on first use goes through it (the list is in
   [computations/README.md](../computations/README.md#c-programs));
   `class_certificate.step` keeps the moves that `check` asks twice.
-- **Small cases for the western and white-start programs.** `test_western_phases.py` runs `western_phases.c`
-  against a direct Python version of the kit's western phase test, which tries every western word with rows stepped by
-  `step`, on strips of 1 to 3 cells at depths 5 to 7, and against the kit's own table; `test_western_returns.py`
-  checks the cells that `western_cells.c` writes for the first 400 times against rows stepped with `step`, the waits
-  and the latest coprime returns against searches over pairs on random words of three bits, the continuing pairs over
-  300 times, and the returns after one step on rows with planted segments; `test_white_start.py` checks the first
-  failed black-phase check of every primitive word of length 1 to 11 against the left half stepped in Python.
+- **Small cases for the western and white-start programs.** `test_western_phases.py` runs `western_phases.c` against a
+  direct Python version of the kit's western phase test, which tries every western word with rows stepped by `step`,
+  on strips of 1 to 3 cells at depths 5 to 7, and against the kit's own table; `test_western_joint.py` checks the
+  pairs that `western_joint.c` keeps against `western_phases.c` on every pair of phases of nine blocks at strips of 3
+  to 12 cells, that strips of 11 to 14 cells agree at depth 11, and the two separations at 13 cells;
+  `test_western_returns.py` checks the cells that `western_cells.c` writes for the first 400 times against rows
+  stepped with `step`, the waits and the latest coprime returns against searches over pairs on random words of three
+  bits, the continuing pairs over 300 times, and the returns after one step on rows with planted segments;
+  `test_white_start.py` checks the first failed black-phase check of every primitive word of length 1 to 11 against
+  the left half stepped in Python.
 - **Tests that run many rows at once.** The brute-force checks in the tests (`test_ring_orbits`, `test_ten_coin`,
   `test_natural_coin`, `test_cut_entries`, the direct runs of `test_ether_descent.py` and `test_run_mechanism.py`, and
   `driven_rows_many` for `test_core_persists_after_entry`, the rings of `test_space_time_periodic`, the right halves of
@@ -148,9 +151,10 @@ them (the command is in `computations/README.md`):
 
 ## Measured
 
-On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1004 tests in one
-file per module on December 19, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1002 passed.
-Serially, on an idle machine with four cores, at a load average under 0.5, a run took 45 s of wall time and 44.3 s of
+On Linux, with a C compiler and without the `topology` and `sat` extras, `python -m pytest` collected 1009 tests in one
+file per module on December 20, 2026: the 2 tests that need `ripser` and `pysat` were skipped and the other 1007 passed.
+Serially, on a machine with four cores running one other job, a run took 47 s of wall time and 46.7 s of processor
+time; with 1004 tests, on the idle machine at a load average under 0.5, a run took 45 s of wall time and 44.3 s of
 processor time. With 962 tests, on the same machine shared with other jobs at load averages of 4 to 6, runs took 51 to
 65 s of wall time, and one of 53.6 s took 52.8 s of processor time. The timings in the rest of this section, except in its last
 paragraph, were measured earlier,

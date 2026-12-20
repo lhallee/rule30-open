@@ -294,7 +294,10 @@ from their front matter, and the numbered items of [next steps](#next-steps) bel
   63-cell western words, which is stronger, all but five, with a strip of 10 or 12 cells. For one of the five,
   101010100, the kit's `western_phase_ambiguity` implies that no strip separates its phases, and its
   `no_two_window_divisor` shows that no comparison of western words between times of different histories can exclude
-  it ([western phase classes](findings/columns/western-phase-classes.md)). A western word returns after one step
+  it. Strips of 13 to 31 cells separate the phases of the other four at depths 59 to 227, though at depth 19 no strip
+  does ([western phase classes](findings/columns/western-phase-classes.md)), and for them the kit's kind of witness,
+  two histories that agree left of column 0 at every date, does not exist
+  ([NoSharedReadings](Rule30Open/Columns/NoSharedReadings.md)). A western word returns after one step
   exactly when it and the cell beyond each end are white or striped, and such segments of the single seed at
   arbitrarily late times would give `CoprimeReturns`, in Lean ([WesternReturns](Rule30Open/Columns/WesternReturns.md),
   local forms of the kit's `Rule30Equivalents.PeriodicPoints`). On the first $2^{22}$ times such segments occur at 22
@@ -958,13 +961,20 @@ In order of the assessment above.
      the trees growing by a factor near 1.7 per black cell; beside the white half every word of primitive length up to
      26 with a black letter fails a black-phase check within 63 steps, a finite computation per length that wants a
      Lean proof ([white-start checks](findings/columns/white-start-checks.md)).
-   - *Western phases.* For the four necklaces whose phases no strip of up to 12 cells at depth 63 separates,
-     10110100000, 1111010111100, 1101111011100100 and 1100111110110100, a wider strip or a proof that none separates
-     them, as the kit's ambiguity theorem gives for 101010100; and a Lean form of the divisors of periods 9 to 16,
-     which needs a wider row format than the kit's table and 8,371 more kernel checks
-     ([western phase classes](findings/columns/western-phase-classes.md)). Returns after $l \ge 2$ steps have exactly
-     $4^l$ segments ([WesternReturns](Rule30Open/Columns/WesternReturns.md)); which of them occur on the single
-     seed's orbit is not examined.
+   - *Western phases.* Strips of 13 to 31 cells separate the phases of the four necklaces of period 11 to 16 that
+     strips of 12 cells leave at depth 63, at depths 59 to 227, while at depth 19 no strip does
+     ([western phase classes](findings/columns/western-phase-classes.md)), and
+     [NoSharedReadings](Rule30Open/Columns/NoSharedReadings.md) excludes for them the kind of witness the kit builds
+     for 101010100. Of periods 17 to 20 only 1011000111111100000 keeps $d = 1$ at the widths tried, 24 cells at depth
+     600; a wider strip, or a witness whose rows agree left of column 0 at date 0 only, would settle it. A Lean form of
+     the separations at 13 cells needs a checker that runs the test one pair of phases at a time, with sets of
+     $2^{13}$ states and at most two western words per step, and soundness lemmas for two phases, since the kit's
+     (`scan_ok`, `recover_ok`, `covers`, `separate`) are private; the ones at 28 and 31 cells, with sets of $2^{28}$
+     and $2^{31}$ states, are beyond a kernel check. A Lean form of the divisors of periods 9 to 16 needs a wider row
+     format than the kit's table and 8,371 more kernel checks. The separations use returns of western words of 53 to
+     227 cells, a stronger hypothesis than the kit's 19-cell `CoprimeReturns`. Returns after $l \ge 2$ steps have
+     exactly $4^l$ segments ([WesternReturns](Rule30Open/Columns/WesternReturns.md)); which of them occur on the
+     single seed's orbit is not examined.
    - *The game at 16 cells for periods 19 to 21.* The surveys of these periods stop at 14 cells, and at 16 cells the
      game also excludes $1\,0^8\,1\,0^{10}$ and $1\,0^4\,1\,0^{15}$
      ([BitBlocksLocal](Rule30Open/Columns/BitBlocksLocal.md)). A survey at 16 cells, as [the class
